@@ -3,7 +3,7 @@ import {c, t} from './zastitiTheme';
 /**
  * The three doors as accent overrides. An audience theme extends `zastiti`
  * and swaps only the accent family, so a page inside a door paints its links,
- * selected nav item and header mark in that door's colour (AGENTS.md: SOS =
+ * selected nav item and icons in that door's colour (AGENTS.md: SOS =
  * coral, parents = teal, kids = sun). Everything else stays the brand theme.
  */
 type Accent = {
@@ -22,17 +22,6 @@ export function accentTokens(a: Accent) {
     '--color-accent-muted': t(a.tint),
   };
 }
-
-/** The door's colour as a 4px mark along the top of the header. */
-export const headerMark = {
-  'app-shell-header': {
-    base: {
-      borderTopWidth: '4px',
-      borderTopStyle: 'solid',
-      borderTopColor: 'var(--color-accent)',
-    },
-  },
-} as const;
 
 export const accents = {
   parents: {

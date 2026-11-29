@@ -14,7 +14,10 @@ export type Mail = {
   html: string;
   /** The sender's own address, so the team can answer with Reply. */
   replyTo?: string;
+  attachments?: Attachment[];
 };
+
+export type Attachment = {filename: string; type: string; content: Uint8Array};
 
 /**
  * Local testing only: `MAIL_DRY_RUN=1 npm run dev` accepts every mail and

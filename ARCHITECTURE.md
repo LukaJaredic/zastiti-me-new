@@ -117,15 +117,16 @@ Built so far:
 - the About page (`/o-nama`): rows built from the theme's inner-page Section variants (`row`, `split`, `split-lead`, `split-lead-hero`, `band-muted`, `band-brand`), whose two halves are `components/Split.tsx`. Split rows are 5:7 on desktop (7:5 for the `-lead` ones, the page's opening and closing rows beside a picture), equal halves on tablets (600-1023px) and stacked on phones, text first in the markup at every width. Its illustrations are jigsaw pieces pre-cut with transparent edges, and its four activities have cut-paper icons (`public/images/about/`). The team (grouped by field) and the partners come from `content/team.ts` and `content/partners.ts`; partners are a logo wall, one white sheet split by hairlines (Card `logo-wall`, cells ClickableCard `logo`), each cell linking to the partner's site, the logos taken from each partner's own site into `public/images/partners/`
 - the Aplikacija page (`/aplikacija`): the client's text about the parents' app, in the same split rows and bands as the About page (7:5 to open and close, 5:7 between); its list items are cut-paper icons beside a title (`components/IconList.tsx`, icons in `public/images/app/`). The header's links are Aplikacija, Aktivnosti, Biblioteka, O nama and Kontakt: the two doors are the home page itself
 - the Kontakt page (`/kontakt`): the team's details beside the message form (`components/ContactForm.tsx`, on a Card `sheet`); each way to reach the team is a cut-paper icon beside a link (`public/images/contact/`), the address opening Google Maps. Its Server Action (`app/[locale]/kontakt/actions.ts`) validates with the rules in `lib/reports.ts` and hands the mail to `lib/email.ts`. No email provider is chosen yet, so `lib/email.ts` delivers nothing: the form shows the approved "not working yet" notice and its button is off
+- the report page (`/sos`, Prijavi nasilje): the form the header's SOS button leads to (`components/ReportForm.tsx`), in the SOS accent. Only the description is required; up to 5 pictures of 4 MB may be attached (`reportLimits` in `lib/reports.ts`, with `serverActions.bodySizeLimit` in `next.config.ts` set just above), and a report is anonymous unless the visitor picks "leave contact". Its Server Action (`app/[locale]/sos/actions.ts`) validates again and mails through `lib/email.ts`, so it waits on the same provider as the contact form
 - the bilingual global 404
 - the header (`components/SiteHeader.tsx`, in AppShell's top nav, with a ME/EN link that keeps the current path); below 1024px its menu button opens `components/MobileMenu.tsx`, a paper sheet from the top (an Astryx `Dialog`; AppShell's own drawer is unused) and footer (`components/SiteFooter.tsx`); their links live in `components/siteNav.ts`
 - audience colours: `components/AudienceTheme.tsx` wraps the header and page in a nested Astryx theme by URL (`/roditelji` teal, `/djeca` sun, `/sos` coral; shared pages keep brand green). The three themes in `src/themes/zastiti-{roditelji,djeca,sos}/` extend `zastiti` and swap only the accent family
 
 Not built yet:
 - `content/` collections other than the About page's team and partners
-- every page except the home, About, Aplikacija, Šta znači and Kontakt pages
+- every page except the home, About, Aplikacija, Šta znači, Kontakt and report pages
 - a remembered language choice (Montenegrin stays the default; the header switch only swaps the locale segment)
-- the SOS report form, and mail delivery for both forms (the provider's call in `lib/email.ts`)
+- mail delivery for both forms (the provider's call in `lib/email.ts`)
 - the logo as SVG (the header and footer use the old site's PNG, `public/images/logo.png`, through `components/Logo.tsx`)
 - social links (the footer shows none until the client sends the real profile URLs)
 - Montenegrin strings for Astryx's own labels ("Skip to content", "Open navigation"); they fall back to English
@@ -134,7 +135,6 @@ Open decisions:
 - the email provider
 - whether to keep the Starko ticketing and chat widget
 - the hosting platform
-- the attachment limits for the SOS form
 - analytics (if any)
 
 ## Further reading

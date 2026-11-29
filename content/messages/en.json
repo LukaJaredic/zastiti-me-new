@@ -567,6 +567,8 @@
     },
     "fileUpload": {
       "label": "Attach files – screenshots, images (optional)",
+      "limits": "Up to 5 images, 4 MB each.",
+      "remove": "Remove",
       "button": "Choose files"
     },
     "footer": {
@@ -632,7 +634,7 @@
     },
     "reportForm": {
       "descriptionLabel": "Describe the problem",
-      "descriptionPlaceholder": "Tell us what happened...",
+      "descriptionPlaceholder": "e.g. Someone keeps sending me threatening messages on Instagram.",
       "fileUploadLabel": "Attach files",
       "anonymousOption": {
         "anonymousLabel": "Send anonymously",
@@ -640,11 +642,11 @@
       },
       "contactInfoHeader": "Contact information (optional)",
       "nameLabel": "Name",
-      "namePlaceholder": "Your name",
+      "namePlaceholder": "e.g. Ana",
       "emailLabel": "Email",
-      "emailPlaceholder": "you@example.com",
+      "emailPlaceholder": "e.g. you@example.com",
       "phoneLabel": "Phone number",
-      "phonePlaceholder": "069123456",
+      "phonePlaceholder": "e.g. 069123456",
       "submitButton": "Submit report",
       "submitErrorToast": "There was an error submitting your report. Please try again later.",
       "submitSuccessToast": "Thank you for your report, it has been successfully submitted.",

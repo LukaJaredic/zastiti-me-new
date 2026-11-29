@@ -562,6 +562,32 @@ export const zastitiTheme = defineTheme({
         fontWeight: 'var(--font-weight-semibold)',
       },
     },
+    // A row of radio options stays a row while every label fits on one
+    // line; an option that doesn't fit moves under the others whole,
+    // instead of breaking its label in two.
+    'radio-list': {
+      'orientation:horizontal': {flexWrap: 'wrap', rowGap: 'var(--spacing-2)'},
+    },
+    'radio-list-item': {
+      base: {flexShrink: '0', maxWidth: '100%'},
+    },
+    // The report form's upload: a dashed slot cut into the sheet, the way a
+    // paper form marks where something is to be attached.
+    'file-input': {
+      'mode:dropzone': {
+        borderWidth: '2px',
+        borderStyle: 'dashed',
+        borderColor: 'var(--color-border-emphasized)',
+        borderRadius: 'var(--radius-element)',
+        backgroundColor: 'var(--color-background-muted)',
+        paddingBlock: 'var(--spacing-6)',
+        color: 'var(--color-text-primary)',
+        fontWeight: 'var(--font-weight-semibold)',
+      },
+    },
+    'file-input-icon': {
+      'mode:dropzone': {color: 'var(--color-icon-accent)'},
+    },
     button: {
       // Paper craft: every button with a surface sits on a darker paper
       // edge that presses flat when tapped, as the SOS button does. Ghost
@@ -592,6 +618,26 @@ export const zastitiTheme = defineTheme({
         transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
         ':hover': {transform: 'translateY(-1px)'},
         ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}`},
+      },
+      // Takes one picked picture off the report form: a round ink chip on
+      // the preview's top corner, ringed in paper so it reads on any
+      // picture. Flat, and pinned by the theme because it only ever sits
+      // there.
+      'variant:remove': {
+        position: 'absolute',
+        insetBlockStart: 'calc(-2 * var(--spacing-1))',
+        insetInlineEnd: 'calc(-2 * var(--spacing-1))',
+        width: 'calc(7 * var(--spacing-1))',
+        height: 'calc(7 * var(--spacing-1))',
+        minHeight: '0',
+        padding: '0',
+        borderRadius: '50%',
+        borderWidth: '2px',
+        borderStyle: 'solid',
+        borderColor: 'var(--color-background-card)',
+        backgroundColor: 'var(--color-text-primary)',
+        color: 'var(--color-background-card)',
+        boxShadow: 'none',
       },
       // The SOS button: reporting violence only.
       // The menu's language and theme buttons: icons only, 64px targets.

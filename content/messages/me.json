@@ -567,6 +567,8 @@
     },
     "fileUpload": {
       "label": "Priloži fajlove – screenshot, slike (opciono)",
+      "limits": "Najviše 5 slika, svaka do 4 MB.",
+      "remove": "Ukloni",
       "button": "Izaberi fajlove"
     },
     "footer": {
@@ -632,7 +634,7 @@
     },
     "reportForm": {
       "descriptionLabel": "Opiši nam problem",
-      "descriptionPlaceholder": "Reci nam šta se desilo...",
+      "descriptionPlaceholder": "npr. Neko mi šalje prijeteće poruke na Instagramu.",
       "fileUploadLabel": "Priloži fajlove",
       "anonymousOption": {
         "anonymousLabel": "Pošalji anonimno",
@@ -640,11 +642,11 @@
       },
       "contactInfoHeader": "Kontakt informacije (opciono)",
       "nameLabel": "Ime",
-      "namePlaceholder": "Tvoje ime",
+      "namePlaceholder": "npr. Ana",
       "emailLabel": "E-pošta",
-      "emailPlaceholder": "ti@primjer.me",
+      "emailPlaceholder": "npr. ti@primjer.me",
       "phoneLabel": "Broj telefona",
-      "phonePlaceholder": "069123456",
+      "phonePlaceholder": "npr. 069123456",
       "submitButton": "Pošalji prijavu",
       "submitErrorToast": "Došlo je do greške prilikom slanja prijave. Molimo pokušajte ponovo.",
       "submitSuccessToast": "Hvala što ste nas kontaktirali! Vaša prijava je uspješno poslata.",

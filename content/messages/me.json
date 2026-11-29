@@ -137,7 +137,7 @@
   "parents": {
     "hero-title": "Zaštita Djece na Internetu",
     "hero-image-alt": "Majka i sin sjede na kauču i zajedno gledaju u telefon",
-    "hero-subtitle": "Savjeti i alati za roditelje u borbi protiv digitalnog nasilja",
+    "hero-subtitle": "Savjeti i alati za roditelje u borbi protiv [[digitalnog nasilja|digitalno-nasilje]]",
     "key-advice-title": "Ključni Savjeti",
     "advice1-title": {
       "part1": "Ne shvatajte",
@@ -175,7 +175,7 @@
     },
     "advice2-item3": {
       "highlight": "Sačuvajte sve dokaze",
-      "part2": "(screenshots, poruke, profile) za eventualne prijave"
+      "part2": "([[screenshots|screenshot]], poruke, profile) za eventualne prijave"
     },
     "advice2-item4": {
       "part1": "Podučite djecu da",

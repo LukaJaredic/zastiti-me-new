@@ -14,6 +14,7 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {SplitArt, SplitBelow, SplitText} from '@/components/Split';
 import {DoorPicture} from '@/components/DoorPicture';
+import {GlossedText} from '@/components/GlossedText';
 import {IconList} from '@/components/IconList';
 import {Illustration} from '@/components/Illustration';
 import {JumpLinks} from '@/components/JumpLinks';
@@ -21,6 +22,7 @@ import {ReportLinks} from '@/components/ReportLinks';
 import {sosPath} from '@/components/siteNav';
 import {pageMetadata} from '@/lib/metadata';
 import {sentenceCase} from '@/lib/text';
+import type {Locale} from '@/lib/i18n';
 import {getDictionary, getLocale} from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,15 +39,27 @@ export async function generateMetadata(): Promise<Metadata> {
 /** A sentence the copy gives in pieces, with its key words set apart. */
 type Marked = {part1?: string; highlight: string; part2?: string};
 
-/** The pieces as one sentence, the key words in ink and semibold. */
-function Mark({text}: {text: Marked}) {
+/**
+ * The pieces as one sentence, the key words in ink and semibold. The plain
+ * parts may carry glossary marks ([[words|slug]]), which become popovers.
+ */
+function Mark({text, locale}: {text: Marked; locale: Locale}) {
   return (
     <>
-      {text.part1 ? `${text.part1} ` : null}
+      {text.part1 ? (
+        <>
+          <GlossedText text={text.part1} locale={locale} />{' '}
+        </>
+      ) : null}
       <Text as="span" weight="semibold" color="primary">
         {text.highlight}
       </Text>
-      {text.part2 ? ` ${text.part2}` : null}
+      {text.part2 ? (
+        <>
+          {' '}
+          <GlossedText text={text.part2} locale={locale} />
+        </>
+      ) : null}
     </>
   );
 }
@@ -88,33 +102,34 @@ export default async function ParentsPage() {
     {
       title: plain(parents['advice1-title']),
       points: [
-        <Mark key="1" text={parents['advice1-item1']} />,
+        <Mark key="1" locale={locale} text={parents['advice1-item1']} />,
         <Mark
           key="2"
+          locale={locale}
           text={{
             part1: parents['advice1-item2-intro'],
             highlight: Object.values(parents.platform).join(', '),
           }}
         />,
-        <Mark key="3" text={parents['advice1-item3']} />,
+        <Mark key="3" locale={locale} text={parents['advice1-item3']} />,
       ],
     },
     {
       title: plain(parents['advice2-title']),
       points: [
-        <Mark key="1" text={parents['advice2-item1']} />,
-        <Mark key="2" text={parents['advice2-item2']} />,
-        <Mark key="3" text={parents['advice2-item3']} />,
-        <Mark key="4" text={parents['advice2-item4']} />,
+        <Mark key="1" locale={locale} text={parents['advice2-item1']} />,
+        <Mark key="2" locale={locale} text={parents['advice2-item2']} />,
+        <Mark key="3" locale={locale} text={parents['advice2-item3']} />,
+        <Mark key="4" locale={locale} text={parents['advice2-item4']} />,
       ],
     },
     {
       title: plain(parents['advice3-title']),
       points: [
-        <Mark key="1" text={parents['advice3-item1']} />,
-        <Mark key="2" text={parents['advice3-item2']} />,
-        <Mark key="3" text={parents['advice3-item3']} />,
-        <Mark key="4" text={parents['advice3-item4']} />,
+        <Mark key="1" locale={locale} text={parents['advice3-item1']} />,
+        <Mark key="2" locale={locale} text={parents['advice3-item2']} />,
+        <Mark key="3" locale={locale} text={parents['advice3-item3']} />,
+        <Mark key="4" locale={locale} text={parents['advice3-item4']} />,
       ],
     },
   ];
@@ -139,7 +154,7 @@ export default async function ParentsPage() {
             </HStack>
             <Heading level={1}>{sentenceCase(parents['hero-title'])}</Heading>
             <Text color="secondary" as="p">
-              {parents['hero-subtitle']}
+              <GlossedText text={parents['hero-subtitle']} locale={locale} />
             </Text>
             <VStack paddingBlockStart={2}>
               <JumpLinks
@@ -173,7 +188,7 @@ export default async function ParentsPage() {
           <SplitText>
             <Heading level={2}>{emergencyTitle}</Heading>
             <Text color="secondary" as="p">
-              <Mark text={parents['emergency-description']} />
+              <Mark text={parents['emergency-description']} locale={locale} />
             </Text>
             <HStack paddingBlockStart={2}>
               <Button

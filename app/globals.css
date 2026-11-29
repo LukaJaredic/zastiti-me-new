@@ -354,10 +354,6 @@
       cropped by the travelling frame, so nothing is squeezed. */
 ::view-transition-group(.door-picture) {
   animation-duration: 560ms;
-  /* The picture waits a beat so the doors can start to fade first. The
-     group's animation is filled both ways, so during the wait it holds
-     the door's position instead of jumping to the final one. */
-  animation-delay: 120ms;
   animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
   overflow: clip;
   border-radius: 32px;
@@ -381,6 +377,12 @@
 }
 ::view-transition-new(.door-picture-arriving) {
   animation: none;
+}
+/* Only on the way in: the picture waits a beat so the doors start to fade
+   first. Scoped to the arriving class so the way back (page to home) keeps
+   its normal timing. */
+::view-transition-group(.door-picture-arriving) {
+  animation-delay: 120ms;
 }
 
 /* 2. Leaving. The doors step back a touch as they fade; a door's page

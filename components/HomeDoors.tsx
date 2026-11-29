@@ -1,5 +1,6 @@
 'use client';
 
+import {ViewTransition} from 'react';
 import Image from 'next/image';
 import {ArrowRightIcon} from '@phosphor-icons/react';
 import {Section} from '@astryxdesign/core/Section';
@@ -45,7 +46,10 @@ export function HomeDoors({doors}: {doors: Door[]}) {
               sits over its empty corner; below lg the theme puts the text in
               one column and sizes the art to the other side, fading it out
               under the text's edge (doorLayout in zastitiTheme.ts). Neither
-              takes pointer events, so the whole door is one link. */}
+              takes pointer events, so the whole door is one link.
+              The art shares a transition name with the picture at the top of
+              the door's page (DoorPicture), so it travels there and back. */}
+          <ViewTransition name={`door-${d.audience}`} share="auto" default="none">
           <VStack
             style={{
               gridRow: '1',
@@ -74,6 +78,7 @@ export function HomeDoors({doors}: {doors: Door[]}) {
               }}
             />
           </VStack>
+          </ViewTransition>
           {/* The illustrations are light in both modes: keep dark text. */}
           <MediaTheme mode="light">
             <VStack

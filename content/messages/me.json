@@ -136,6 +136,7 @@
   },
   "parents": {
     "hero-title": "Zaštita Djece na Internetu",
+    "hero-image-alt": "Majka i sin sjede na kauču i zajedno gledaju u telefon",
     "hero-subtitle": "Savjeti i alati za roditelje u borbi protiv digitalnog nasilja",
     "key-advice-title": "Ključni Savjeti",
     "advice1-title": {
@@ -190,6 +191,7 @@
       "part2": "- ponovite im da nisu krivi što su žrtve"
     },
     "advice3-item2": {
+      "part1": "Izbjegavajte",
       "highlight": "prijetnje oduzimanjem uređaja",
       "part2": "koje mogu dovesti do skrivanja problema"
     },
@@ -231,6 +233,7 @@
       "part2": "djeci žrtvama"
     },
     "source-label": "Izvor:",
+    "source-href": "https://cuvamte.gov.rs/sr/vest/18-prakticnih-saveta-za-roditelje-i-decu-kako-zaustaviti-digitalno-nasilje/3777.php",
     "source-link": "Ministarstvo za IT i telekomunikacije"
   },
   "contact": {
@@ -541,6 +544,7 @@
     "getHelp": "Dobijte podršku"
   },
   "components": {
+    "onThisPage": "Na ovoj stranici",
     "comingSoonTitle": "Stranica u izradi",
     "comingSoonDescription": "Ova stranica je trenutno u pripremi. Radimo na tome da vam pružimo najbolje iskustvo.",
     "backToHome": "Nazad na početnu",
@@ -586,6 +590,7 @@
       "emailAddress": "nvu.zastiti.me@gmail.com",
       "quickLinksTitle": "Brzi linkovi",
       "quickLinks": {
+        "parents": "Za roditelje",
         "app": "Aplikacija",
         "about": "O nama",
         "digitalAbuse": "Digitalno nasilje",

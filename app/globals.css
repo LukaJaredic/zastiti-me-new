@@ -307,3 +307,14 @@
     }
   }
 }
+
+/* View transitions (a door's picture travelling into its page): no motion
+   for readers who asked for less. The page then simply changes. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Retired addresses keep working (ARCHITECTURE.md, invariant 5).
+  async redirects() {
+    return [
+      // Digitalno nasilje is no longer a page: its definition, examples and
+      // questions open the kids' door.
+      {
+        source: '/:locale(me|en)/digitalno-nasilje',
+        destination: '/:locale/djeca#nasilje',
+        permanent: true,
+      },
+    ];
+  },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,

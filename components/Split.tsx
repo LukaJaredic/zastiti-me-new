@@ -6,7 +6,8 @@ import {VStack} from '@astryxdesign/core/VStack';
  * and `split-lead-hero` in the zastiti theme). The text always comes
  * first in the markup and sits on the left; the variant decides the ratio
  * (5:7, or 7:5 where the text leads), and on phones they stack in markup
- * order.
+ * order. `split-lead-hero-flip` puts the picture on the left on desktop
+ * (5:7, the kids' door); the markup and the smaller screens stay the same.
  *
  * Both halves start at the top of the row unless `centred`.
  */

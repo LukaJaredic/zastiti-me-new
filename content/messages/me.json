@@ -43,7 +43,7 @@
     "heroAlt": "Mnogo ljutitih, tužnih ili uplašenih lica zlostavljanih ljudi na internetu",
     "pageTitle": "Digitalno nasilje",
     "introLine1": "Nasilje na internetu je svaki oblik nasilja koje nastaje upotrebom digitalnih tehnologija. Nasilje može da se odvija na društvenim mrežama, gejming platformama i mobilnim telefonima.",
-    "introLine2": "Ostavljajući digitalni trag, nasilje na mreži zadržava dokaz koji pomaže u zaštiti i pravdi.",
+    "introLine2": "Ostavljajući [[digitalni trag|digitalni-trag]], nasilje na mreži zadržava dokaz koji pomaže u zaštiti i pravdi.",
     "examples": {
       "spreadingFalse": {
         "title": "Širenje neistina",
@@ -466,6 +466,7 @@
   },
   "kids": {
     "hero-title": "Digitalna Sigurnost za Mlađe",
+    "hero-image-alt": "Dječak sjedi na jastuku i gleda u tablet, oko njega igrica, srce i katanac",
     "hero-subtitle": "Upoznaj svijet interneta na siguran način kroz edukativne materijale prilagođene tvojim godinama!",
     "videos-title": "Video Vodiči",
     "videos-desc": "Zabavni edukativni spotovi sa našim digitalnim herojima. Nauči kroz priče i animacije!",
@@ -591,6 +592,7 @@
       "quickLinksTitle": "Brzi linkovi",
       "quickLinks": {
         "parents": "Za roditelje",
+        "kids": "Za djecu",
         "app": "Aplikacija",
         "about": "O nama",
         "digitalAbuse": "Digitalno nasilje",
@@ -666,7 +668,7 @@
         "title": "Sigurno Surfanje",
         "under8": "Uvijek pitaj roditelje prije klika na nepoznate linkove!",
         "8-12": "Provjeri sa odraslima prije dijeljenja bilo kakvih podataka",
-        "13-plus": "Koristi dvofaktorsku autentifikaciju za sve važne naloge (dodatni sloj zaštite pored lozinke)"
+        "13-plus": "Koristi [[dvofaktorsku autentifikaciju|dvofaktorska-autentifikacija]] za sve važne naloge (dodatni sloj zaštite pored lozinke)"
       }
     },
     "quiz": {

@@ -1,0 +1,127 @@
+'use client';
+
+import {useState} from 'react';
+import {ArrowLeftIcon, ArrowCounterClockwiseIcon} from '@phosphor-icons/react';
+import {Card} from '@astryxdesign/core/Card';
+import {ClickableCard} from '@astryxdesign/core/ClickableCard';
+import {VStack} from '@astryxdesign/core/VStack';
+import {HStack} from '@astryxdesign/core/HStack';
+import {Button} from '@astryxdesign/core/Button';
+import {Icon} from '@astryxdesign/core/Icon';
+import {ProgressBar} from '@astryxdesign/core/ProgressBar';
+import {Heading, Text} from '@astryxdesign/core/Text';
+
+type Choice = 'a' | 'b' | 'c';
+
+export type QuizMessages = {
+  /** "Pitanje {current}/{total}" */
+  questionLabel: string;
+  /** "{remaining} preostalo" */
+  remaining: string;
+  previous: string;
+  resultTitle: string;
+  tryAgain: string;
+  results: {good: string; average: string; bad: string};
+  questions: {question: string; options: Record<Choice, string>}[];
+};
+
+/**
+ * How the answers add up, as on the old site: every question's third answer
+ * is the careful one and its second the half-careful one. Six careful
+ * answers is a good result; otherwise five half-careful ones is an average
+ * one.
+ */
+function resultOf(answers: Choice[]): 'good' | 'average' | 'bad' {
+  const count = (choice: Choice) => answers.filter((a) => a === choice).length;
+  if (count('c') >= 6) return 'good';
+  if (count('b') >= 5) return 'average';
+  return 'bad';
+}
+
+/**
+ * The safety quiz on its sheet of paper: one question at a time, each
+ * answer a button that moves on to the next, a step back, and at the end
+ * one of three results with the way to start again. Nothing is stored or
+ * sent: the answers live only in this component.
+ */
+export function Quiz({messages}: {messages: QuizMessages}) {
+  const [answers, setAnswers] = useState<Choice[]>([]);
+  const total = messages.questions.length;
+  const current = Math.min(answers.length, total - 1);
+  const isDone = answers.length === total;
+  const question = messages.questions[current];
+
+  if (isDone) {
+    return (
+      <Card variant="sheet">
+        <VStack gap={4} role="status">
+          <Heading level={3}>{messages.resultTitle}</Heading>
+          <Text type="large" as="p">
+            {messages.results[resultOf(answers)]}
+          </Text>
+          <HStack paddingBlockStart={2}>
+            <Button
+              variant="primary"
+              size="lg"
+              label={messages.tryAgain}
+              icon={<Icon icon={ArrowCounterClockwiseIcon} />}
+              onClick={() => setAnswers([])}
+            />
+          </HStack>
+        </VStack>
+      </Card>
+    );
+  }
+
+  const label = messages.questionLabel
+    .replace('{current}', String(current + 1))
+    .replace('{total}', String(total));
+
+  return (
+    <Card variant="sheet">
+      <VStack gap={6}>
+        <VStack gap={3}>
+          <HStack hAlign="between" gap={4}>
+            <Text type="supporting" weight="semibold">
+              {label}
+            </Text>
+            <Text type="supporting" color="secondary">
+              {messages.remaining.replace('{remaining}', String(total - current - 1))}
+            </Text>
+          </HStack>
+          <ProgressBar label={label} isLabelHidden value={current + 1} max={total} />
+        </VStack>
+        <VStack gap={4}>
+          {/* A new question is read out when it replaces the last one. */}
+          <VStack aria-live="polite">
+            <Heading level={3}>{question.question}</Heading>
+          </VStack>
+          <VStack gap={3}>
+            {(['a', 'b', 'c'] as const).map((choice) => (
+              // A card, not a Button: an answer may run to two lines on a
+              // phone, and a button's label is cut off at one.
+              <ClickableCard
+                key={`${current}-${choice}`}
+                variant="answer"
+                padding={4}
+                label={question.options[choice]}
+                onClick={() => setAnswers([...answers, choice])}
+              >
+                <Text weight="semibold">{question.options[choice]}</Text>
+              </ClickableCard>
+            ))}
+          </VStack>
+        </VStack>
+        <HStack>
+          <Button
+            variant="ghost"
+            label={messages.previous}
+            icon={<Icon icon={ArrowLeftIcon} />}
+            isDisabled={current === 0}
+            onClick={() => setAnswers(answers.slice(0, -1))}
+          />
+        </HStack>
+      </VStack>
+    </Card>
+  );
+}

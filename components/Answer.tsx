@@ -1,0 +1,45 @@
+import {Fragment, type ReactNode} from 'react';
+import {VStack} from '@astryxdesign/core/VStack';
+import {Text} from '@astryxdesign/core/Text';
+import {List, ListItem} from '@astryxdesign/core/List';
+
+/**
+ * An answer from the approved copy, which arrives as a little HTML:
+ * paragraphs, bullet lists and bold words, nothing else. It is read into
+ * the site's own text components rather than injected as markup, so it
+ * takes the theme and can carry nothing but those three things.
+ */
+export function Answer({html}: {html: string}) {
+  const blocks = [...html.matchAll(/<(p|ul)\b[^>]*>([\s\S]*?)<\/\1>/g)];
+  return (
+    <VStack gap={2}>
+      {blocks.map(([, tag, inner], i) =>
+        tag === 'p' ? (
+          <Text key={i} color="secondary" as="p">
+            {inline(inner)}
+          </Text>
+        ) : (
+          <List key={i} listStyle="disc" density="compact" edge="flush">
+            {[...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, item], j) => (
+              <ListItem key={j} label={<Text color="secondary">{inline(item)}</Text>} />
+            ))}
+          </List>
+        ),
+      )}
+    </VStack>
+  );
+}
+
+/** Text with its <strong> words in ink and semibold; any other tag is dropped. */
+function inline(text: string): ReactNode {
+  return text.split(/(<strong>[\s\S]*?<\/strong>)/g).map((part, i) => {
+    const strong = part.match(/^<strong>([\s\S]*?)<\/strong>$/);
+    return strong ? (
+      <Text key={i} as="span" weight="semibold" color="primary">
+        {strong[1].replace(/<[^>]+>/g, '')}
+      </Text>
+    ) : (
+      <Fragment key={i}>{part.replace(/<[^>]+>/g, '')}</Fragment>
+    );
+  });
+}

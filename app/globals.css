@@ -308,6 +308,127 @@
   }
 }
 
+/* ---- The door transition (home <-> a door's page) -------------------
+   Three things happen, in this order of importance:
+   1. the door's picture travels to the page's hero (and back), slowly
+      enough to follow, easing out so it lands softly;
+   2. what is left behind gets out of the way first, quickly;
+   3. the new page's own content arrives last, rising a little, once the
+      picture is already on its way.
+   The header stays exactly where it is throughout. */
+
+/* The header is the fixed point: it never fades or moves. */
+.astryx-app-shell-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 4;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Clicks made during the motion still reach the page. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* 1. The picture. Both snapshots keep their own proportions and are
+      cropped by the travelling frame, so nothing is squeezed. */
+::view-transition-group(.door-picture) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+  overflow: clip;
+  border-radius: 32px;
+  z-index: 2;
+}
+::view-transition-old(.door-picture),
+::view-transition-new(.door-picture) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  animation-duration: 280ms;
+}
+
+/* 2. Leaving. The doors step back a touch as they fade; a door's page
+      sinks a little. */
+::view-transition-old(home-doors):only-child {
+  animation: 200ms ease-in both door-fade-out, 260ms ease-in both door-step-back;
+}
+::view-transition-old(door-intro):only-child {
+  animation: 200ms ease-in both door-fade-out, 240ms ease-in both door-sink;
+}
+
+/* The page's opening text is always in front of the travelling picture:
+   the picture starts out covering the place the text lands, and words
+   showing through from behind a shrinking card read as a glitch. */
+::view-transition-group(door-intro) {
+  z-index: 3;
+}
+
+/* A door's own words (its name, line and "Saznaj više"). On the door they
+   sit over the picture; once the picture is lifted out to travel, they
+   would be left behind it. As their own piece they stay in front, go
+   first, and come back last. */
+::view-transition-group(door-words-parents),
+::view-transition-group(door-words-kids) {
+  z-index: 3;
+}
+::view-transition-old(door-words-parents):only-child,
+::view-transition-old(door-words-kids):only-child {
+  animation: 140ms ease-in both door-fade-out;
+}
+::view-transition-new(door-words-parents):only-child,
+::view-transition-new(door-words-kids):only-child {
+  animation: 240ms ease-out 320ms both door-fade-in;
+}
+
+/* 3. Arriving, after a beat. */
+::view-transition-new(door-intro):only-child {
+  animation: 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both door-fade-in,
+    420ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both door-rise;
+}
+::view-transition-new(home-doors):only-child {
+  animation: 320ms ease-out 160ms both door-fade-in,
+    380ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms both door-step-forward;
+}
+
+@keyframes door-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes door-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes door-step-back {
+  to {
+    scale: 0.985;
+  }
+}
+@keyframes door-step-forward {
+  from {
+    scale: 0.985;
+  }
+}
+@keyframes door-rise {
+  from {
+    translate: 0 16px;
+  }
+}
+@keyframes door-sink {
+  to {
+    translate: 0 12px;
+  }
+}
+
 /* View transitions (a door's picture travelling into its page): no motion
    for readers who asked for less. The page then simply changes. */
 @media (prefers-reduced-motion: reduce) {

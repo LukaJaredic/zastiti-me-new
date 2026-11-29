@@ -123,29 +123,34 @@ export default async function ParentsPage() {
     <VStack as="article">
       <Section variant="split-lead-hero">
         <SplitText>
-          <HStack gap={2} vAlign="center">
-            <BookOpenTextIcon
-              aria-hidden
-              size="1.25em"
-              style={{flex: 'none', color: 'var(--color-icon-accent)'}}
-            />
-            <Text weight="semibold" color="accent">
-              {home.parentsTitle}
+          {/* The opening text is one piece of the door transition: it
+              rises in after the picture has set off from the home page's
+              door, and sinks out on the way back (app/globals.css). */}
+          <VStack gap={4} style={{viewTransitionName: 'door-intro'}}>
+            <HStack gap={2} vAlign="center">
+              <BookOpenTextIcon
+                aria-hidden
+                size="1.25em"
+                style={{flex: 'none', color: 'var(--color-icon-accent)'}}
+              />
+              <Text weight="semibold" color="accent">
+                {home.parentsTitle}
+              </Text>
+            </HStack>
+            <Heading level={1}>{sentenceCase(parents['hero-title'])}</Heading>
+            <Text color="secondary" as="p">
+              {parents['hero-subtitle']}
             </Text>
-          </HStack>
-          <Heading level={1}>{sentenceCase(parents['hero-title'])}</Heading>
-          <Text color="secondary" as="p">
-            {parents['hero-subtitle']}
-          </Text>
-          <VStack paddingBlockStart={2}>
-            <JumpLinks
-              label={components.onThisPage}
-              links={[
-                {id: sections.emergency, label: emergencyTitle},
-                {id: sections.report, label: report.reportSectionTitle},
-                {id: sections.advice, label: adviceTitle},
-              ]}
-            />
+            <VStack paddingBlockStart={2}>
+              <JumpLinks
+                label={components.onThisPage}
+                links={[
+                  {id: sections.emergency, label: emergencyTitle},
+                  {id: sections.report, label: report.reportSectionTitle},
+                  {id: sections.advice, label: adviceTitle},
+                ]}
+              />
+            </VStack>
           </VStack>
         </SplitText>
         <SplitArt centred>

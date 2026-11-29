@@ -2,10 +2,11 @@ import type {ReactNode} from 'react';
 import {VStack} from '@astryxdesign/core/VStack';
 
 /**
- * The two halves of a split row (Section variants `split`, `split-reverse`
- * and `split-hero` in the zastiti theme). The text always comes first in
- * the markup; the variant decides which side each half sits on, and on
- * phones they stack in markup order.
+ * The two halves of a split row (Section variants `split`, `split-lead`
+ * and `split-lead-hero` in the zastiti theme). The text always comes
+ * first in the markup and sits on the left; the variant decides the ratio
+ * (5:7, or 7:5 where the text leads), and on phones they stack in markup
+ * order.
  *
  * Both halves start at the top of the row unless `centred`.
  */

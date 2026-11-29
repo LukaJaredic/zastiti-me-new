@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import type {ReactNode} from 'react';
 import {ArrowRightIcon} from '@phosphor-icons/react/dist/ssr';
 import {Section} from '@astryxdesign/core/Section';
 import {VStack} from '@astryxdesign/core/VStack';
@@ -8,7 +9,7 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {SplitArt, SplitText} from '@/components/Split';
 import {GlossedText} from '@/components/GlossedText';
 import {Illustration} from '@/components/Illustration';
-import {ActivityList} from '@/components/ActivityList';
+import {IconList} from '@/components/IconList';
 import {TeamList} from '@/components/TeamList';
 import {PartnerList} from '@/components/PartnerList';
 import {team} from '@/content/team';
@@ -28,11 +29,23 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+const icon = (name: string) => `/images/about/aktivnost-${name}.webp`;
+
+/** A paragraph of a row's text: body size (16px). */
+function Para({children}: {children: ReactNode}) {
+  return (
+    <Text color="secondary" as="p">
+      {children}
+    </Text>
+  );
+}
+
 /**
- * O nama. A hero, the mission and the story, what we do, who does it, who
- * helps, and how to help. The rows and bands are Section variants in the
- * zastiti theme: split rows are 5:7 on desktop, equal halves on tablets and
- * stacked on phones.
+ * O nama. A hero, the mission beside the story, what we do, who does it,
+ * who helps, and how to help. Laid out like Aplikacija: the opening and
+ * closing rows are text beside a picture at 7:5, every row between is text
+ * beside its content at 5:7 (the theme's split rows: equal halves on
+ * tablets, stacked on phones).
  */
 export default async function AboutPage() {
   const locale = await getLocale();
@@ -41,14 +54,14 @@ export default async function AboutPage() {
 
   return (
     <VStack as="article">
-      <Section variant="split-hero">
+      <Section variant="split-lead-hero">
         <SplitText>
           <Heading level={1}>{about.hero.subtitle}</Heading>
-          <Text type="large" color="secondary" as="p">
+          <Para>
             <GlossedText text={about.mission.para1} locale={locale} />
-          </Text>
+          </Para>
         </SplitText>
-        <SplitArt>
+        <SplitArt centred>
           <Illustration
             src="/images/about/zajedno.webp"
             alt={about.images.together}
@@ -59,44 +72,39 @@ export default async function AboutPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="row">
-        <VStack gap={4}>
+      <Section variant="split">
+        <SplitText>
           <Heading level={2}>{sentenceCase(about.mission.title)}</Heading>
-          <Text type="large" color="secondary" as="p">
-            {about.mission.para2}
-          </Text>
-        </VStack>
+          <Para>{about.mission.para2}</Para>
+        </SplitText>
+        <SplitArt>
+          <VStack gap={4}>
+            <Heading level={2}>{sentenceCase(about.history.title)}</Heading>
+            <Para>{about.history.para}</Para>
+          </VStack>
+        </SplitArt>
       </Section>
 
-      <Section variant="row">
-        <VStack gap={4}>
-          <Heading level={2}>{sentenceCase(about.history.title)}</Heading>
-          <Text type="large" color="secondary" as="p">
-            {about.history.para}
-          </Text>
-        </VStack>
-      </Section>
-
-      <Section variant="row">
-        <VStack gap={8}>
+      <Section variant="split">
+        <SplitText>
           <Heading level={2}>{sentenceCase(activities.title)}</Heading>
-          <ActivityList
-            activities={[
-              activities.freeHelp,
-              activities.education,
-              activities.workshops,
-              activities.research,
+        </SplitText>
+        <SplitArt>
+          <IconList
+            items={[
+              {icon: icon('pomoc'), ...activities.freeHelp},
+              {icon: icon('edukacija'), ...activities.education},
+              {icon: icon('radionice'), ...activities.workshops},
+              {icon: icon('istrazivanje'), ...activities.research},
             ]}
           />
-        </VStack>
+        </SplitArt>
       </Section>
 
       <Section variant="split">
         <SplitText>
           <Heading level={2}>{sentenceCase(collaborators['team-title'])}</Heading>
-          <Text type="large" color="secondary" as="p">
-            {collaborators.description}
-          </Text>
+          <Para>{collaborators.description}</Para>
         </SplitText>
         <SplitArt>
           <TeamList
@@ -109,12 +117,10 @@ export default async function AboutPage() {
       </Section>
 
       <Section variant="band-muted" paddingBlock={10} paddingInline={0}>
-        <Section variant="split-reverse">
+        <Section variant="split">
           <SplitText>
             <Heading level={2}>{sentenceCase(collaborators['partners-title'])}</Heading>
-            <Text type="large" color="secondary" as="p">
-              {collaborators['partners-description']}
-            </Text>
+            <Para>{collaborators['partners-description']}</Para>
           </SplitText>
           <SplitArt>
             <PartnerList
@@ -125,14 +131,16 @@ export default async function AboutPage() {
       </Section>
 
       <Section variant="band-brand" paddingBlock={10} paddingInline={0}>
-        <Section variant="split">
+        <Section variant="split-lead">
           <SplitText centred>
             <Heading level={2}>{sentenceCase(support.title)}</Heading>
             <VStack as="ul" gap={4} style={{listStyle: 'none', margin: 0, padding: 0}}>
               {[support.donate, support.volunteer, support.spread].map((way) => (
                 <VStack as="li" key={way.title} gap={1}>
-                  <Text type="large">{way.title}</Text>
-                  <Text color="secondary">{way.description}</Text>
+                  <Text type="large" weight="semibold">
+                    {sentenceCase(way.title)}
+                  </Text>
+                  <Para>{way.description}</Para>
                 </VStack>
               ))}
             </VStack>

@@ -98,9 +98,10 @@ const row = {
 
 // A split row: text beside a picture or a list, at 5:7, 80px apart, tops
 // aligned. Its two children place themselves with gridArea 'text' and
-// 'art'; the text always comes first in the markup, and `split-reverse`
-// only moves the art to the left. Tablets use equal halves, phones stack
-// (text first).
+// 'art'; the text always comes first in the markup. `split-lead` turns
+// the ratio to 7:5 for a row the text leads (a page's opening and closing
+// rows, beside a picture). Tablets use equal halves, phones stack (text
+// first).
 const split = {
   ...row,
   display: 'grid',
@@ -110,10 +111,9 @@ const split = {
   alignItems: 'start',
 } as const;
 
-const splitReverse = {
+const splitLead = {
   ...split,
   gridTemplateColumns: 'minmax(0, 7fr) minmax(0, 5fr)',
-  gridTemplateAreas: '"art text"',
 } as const;
 
 // The partners' logos (About page) as one sheet of paper: white in both
@@ -414,11 +414,11 @@ export const zastitiTheme = defineTheme({
       // Inner pages: rows on the page column (see `row` and `split` above).
       'variant:row': row,
       'variant:split': split,
-      'variant:split-reverse': splitReverse,
+      'variant:split-lead': splitLead,
       // An inner page's first row fills the desktop screen under the header,
       // text and picture centred on each other. svh, like the doors.
-      'variant:split-hero': {
-        ...split,
+      'variant:split-lead-hero': {
+        ...splitLead,
         alignItems: 'center',
         minHeight: 'calc(100svh - 73px)',
       },
@@ -665,8 +665,8 @@ export const zastitiTheme = defineTheme({
             section: {
               'variant:row': {paddingBlock: 'var(--spacing-8)'},
               'variant:split': halves,
-              'variant:split-reverse': {...halves, gridTemplateAreas: '"art text"'},
-              'variant:split-hero': {...halves, minHeight: '0'},
+              'variant:split-lead': halves,
+              'variant:split-lead-hero': {...halves, minHeight: '0'},
             },
           },
         },
@@ -680,8 +680,8 @@ export const zastitiTheme = defineTheme({
             section: {
               'variant:row': {paddingBlock: 'var(--spacing-6)'},
               'variant:split': stacked,
-              'variant:split-reverse': stacked,
-              'variant:split-hero': {...stacked, minHeight: '0'},
+              'variant:split-lead': stacked,
+              'variant:split-lead-hero': {...stacked, minHeight: '0'},
               'variant:band-muted': {marginBlockStart: 'var(--spacing-6)'},
             },
           },

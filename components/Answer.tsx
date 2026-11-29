@@ -1,6 +1,7 @@
 import {Fragment, type ReactNode} from 'react';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Text} from '@astryxdesign/core/Text';
+import {List, ListItem} from '@astryxdesign/core/List';
 
 /**
  * An answer from the approved copy, which arrives as a little HTML:
@@ -18,13 +19,11 @@ export function Answer({html}: {html: string}) {
             {inline(inner)}
           </Text>
         ) : (
-          <VStack key={i} as="ul" gap={1} style={{margin: 0, paddingInlineStart: 'var(--spacing-5)'}}>
+          <List key={i} listStyle="disc" density="compact" edge="flush">
             {[...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, item], j) => (
-              <VStack as="li" key={j} style={{display: 'list-item'}}>
-                <Text color="secondary">{inline(item)}</Text>
-              </VStack>
+              <ListItem key={j} label={<Text color="secondary">{inline(item)}</Text>} />
             ))}
-          </VStack>
+          </List>
         ),
       )}
     </VStack>

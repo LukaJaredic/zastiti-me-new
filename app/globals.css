@@ -187,14 +187,20 @@
      the shadow still deepens, but the door stays put. Not while pressed:
      this layer beats the theme's, and the press (:active) lives there. */
   @media (hover: hover) and (width >= 1024px) {
-    .astryx-clickable-card:is([data-variant="door-kids"], [data-variant="door-parents"]):hover:not(:active) {
+    .astryx-clickable-card:is(
+        [data-variant="door-kids"],
+        [data-variant="door-parents"]
+      ):hover:not(:active) {
       transform: translateY(-2px);
       box-shadow: var(--shadow-cut-hover);
     }
   }
 
   @media (hover: hover) and (width >= 1024px) and (prefers-reduced-motion: reduce) {
-    .astryx-clickable-card:is([data-variant="door-kids"], [data-variant="door-parents"]):hover:not(:active) {
+    .astryx-clickable-card:is(
+        [data-variant="door-kids"],
+        [data-variant="door-parents"]
+      ):hover:not(:active) {
       transform: none;
     }
   }
@@ -348,6 +354,10 @@
       cropped by the travelling frame, so nothing is squeezed. */
 ::view-transition-group(.door-picture) {
   animation-duration: 560ms;
+  /* The picture waits a beat so the doors can start to fade first. The
+     group's animation is filled both ways, so during the wait it holds
+     the door's position instead of jumping to the final one. */
+  animation-delay: 120ms;
   animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
   overflow: clip;
   border-radius: 32px;
@@ -362,13 +372,28 @@
   animation-duration: 280ms;
 }
 
+/* On the way in (home to a door's page) only the page's picture is drawn,
+   shrinking from the door to its place. The door's own picture is cropped
+   differently, and cross-fading the two shows both at once: a full-size
+   ghost behind the one getting smaller. */
+::view-transition-old(.door-picture-arriving) {
+  display: none;
+}
+::view-transition-new(.door-picture-arriving) {
+  animation: none;
+}
+
 /* 2. Leaving. The doors step back a touch as they fade; a door's page
       sinks a little. */
 ::view-transition-old(home-doors):only-child {
-  animation: 200ms ease-in both door-fade-out, 260ms ease-in both door-step-back;
+  animation:
+    200ms ease-in both door-fade-out,
+    260ms ease-in both door-step-back;
 }
 ::view-transition-old(door-intro):only-child {
-  animation: 200ms ease-in both door-fade-out, 240ms ease-in both door-sink;
+  animation:
+    200ms ease-in both door-fade-out,
+    240ms ease-in both door-sink;
 }
 
 /* The page's opening text is always in front of the travelling picture:
@@ -397,11 +422,13 @@
 
 /* 3. Arriving, after a beat. */
 ::view-transition-new(door-intro):only-child {
-  animation: 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both door-fade-in,
+  animation:
+    360ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both door-fade-in,
     420ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both door-rise;
 }
 ::view-transition-new(home-doors):only-child {
-  animation: 320ms ease-out 160ms both door-fade-in,
+  animation:
+    320ms ease-out 160ms both door-fade-in,
     380ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms both door-step-forward;
 }
 

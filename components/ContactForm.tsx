@@ -113,6 +113,9 @@ function Fields({
   );
 }
 
+/** A form is never wider than the reading column (38rem). */
+const formWidth = 'calc(152 * var(--spacing-1))';
+
 const idle: ContactState = {status: 'idle', sent: 0};
 
 /**
@@ -134,7 +137,7 @@ export function ContactForm({
   const [state, submit, isPending] = useActionState(action, idle);
 
   return (
-    <Card variant="sheet">
+    <Card variant="sheet" maxWidth={formWidth}>
       <form action={submit} noValidate>
         <VStack gap={6}>
           <VStack gap={2}>

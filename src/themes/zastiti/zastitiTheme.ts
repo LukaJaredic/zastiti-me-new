@@ -421,6 +421,10 @@ export const zastitiTheme = defineTheme({
       'variant:row': row,
       'variant:split': split,
       'variant:split-lead': splitLead,
+      // Text beside a form (Kontakt, the report page): a split on desktop
+      // only. A form squeezed into half a tablet is too narrow to fill in,
+      // so below desktop it goes under the text at its full width.
+      'variant:split-form': split,
       // An inner page's first row fills the desktop screen under the header,
       // text and picture centred on each other. svh, like the doors.
       'variant:split-lead-hero': {
@@ -736,6 +740,7 @@ export const zastitiTheme = defineTheme({
               'variant:row': {paddingBlock: 'var(--spacing-8)'},
               'variant:split': halves,
               'variant:split-lead': halves,
+              'variant:split-form': {...stacked, paddingBlock: 'var(--spacing-8)'},
               'variant:split-lead-hero': {...halves, minHeight: '0'},
             },
           },
@@ -751,6 +756,7 @@ export const zastitiTheme = defineTheme({
               'variant:row': {paddingBlock: 'var(--spacing-6)'},
               'variant:split': stacked,
               'variant:split-lead': stacked,
+              'variant:split-form': stacked,
               'variant:split-lead-hero': {...stacked, minHeight: '0'},
               'variant:band-muted': {marginBlockStart: 'var(--spacing-6)'},
             },

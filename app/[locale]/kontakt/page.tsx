@@ -45,7 +45,8 @@ function Way({icon, children}: {icon: string; children: ReactNode}) {
 
 /**
  * Kontakt: how to reach the team beside the form that writes to it (a
- * split row: 5:7 on desktop, equal halves on tablets, stacked on phones).
+ * form row: 5:7 on desktop, stacked below it, so the form is never squeezed
+ * into half a tablet).
  * Each way is a link: the phone calls, the address opens the map. The
  * organisation's register and bank numbers live here, not in the footer,
  * as a note under a fold.
@@ -62,29 +63,30 @@ export default async function ContactPage() {
 
   return (
     <VStack as="article">
-      <Section variant="split">
+      <Section variant="split-form">
         <SplitText>
           <Heading level={1}>{sentenceCase(contact.heroTitle)}</Heading>
           <VStack as="address" paddingBlockStart={2} style={{fontStyle: 'normal'}}>
             <VStack as="ul" gap={6} style={{listStyle: 'none', margin: 0, padding: 0}}>
               <Way icon={icon('telefon')}>
-                <Link href={`tel:${contact.phoneValue}`} type="large" weight="semibold" isStandalone>
+                <Link href={`tel:${contact.phoneValue}`} weight="semibold" isStandalone>
                   {contact.phoneValueFormatted}
                 </Link>
               </Way>
               <Way icon={icon('email')}>
-                <Link href={`mailto:${contact.emailValue}`} type="large" weight="semibold" isStandalone>
+                <Link href={`mailto:${contact.emailValue}`} weight="semibold" isStandalone>
                   {contact.emailValue}
                 </Link>
               </Way>
               <Way icon={icon('adresa')}>
                 <Link
                   href={contact.mapHref}
-                  type="large"
                   weight="semibold"
                   isStandalone
-                  isExternalLink
-                  newTabLabel={contact.newTabLabel}
+                  // A new tab, so a half-written message isn't lost; without
+                  // the "leaves the site" icon, which crowded the address.
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {contact.addressLine1}
                   <br />

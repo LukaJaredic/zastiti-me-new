@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Prijavi nasilje: the page the header's SOS button leads to. One job, the
  * report form; the promise that a report stays private sits beside it (a
- * split row: 5:7 on desktop, equal halves on tablets, stacked on phones).
+ * form row: 5:7 on desktop, stacked below it).
  * The page wears the SOS accent (AudienceTheme, by URL).
  */
 export default async function ReportPage() {
@@ -33,7 +33,7 @@ export default async function ReportPage() {
 
   return (
     <VStack as="article">
-      <Section variant="split">
+      <Section variant="split-form">
         <SplitText>
           <Heading level={1}>{sos['hero-title']}</Heading>
           <Text as="p">{sos['hero-subtitle']}</Text>

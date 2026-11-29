@@ -66,7 +66,7 @@ export default async function KidsPage() {
 
   return (
     <VStack as="article">
-      <Section variant="split-lead-hero">
+      <Section variant="split-lead-hero-flip">
         <SplitText>
           {/* The opening text is one piece of the door transition: it
               rises in after the picture has set off from the home page's

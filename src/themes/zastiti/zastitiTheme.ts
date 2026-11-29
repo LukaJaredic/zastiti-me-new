@@ -152,6 +152,17 @@ const logoTile = {
   '--focus-outline-offset': 'calc(-1 * var(--spacing-2))',
 } as const;
 
+// The same cell on a sheet that follows the mode (Card `sheet-rows`): the
+// card ground, raised above the page in dark mode, with the theme's own
+// hairline and ink. Every sheet but the logo wall uses this one, so light
+// and dark read the same way: body, then card (Astryx's surface order).
+const sheetCell = {
+  ...logoTile,
+  backgroundColor: 'var(--color-background-card)',
+  color: 'var(--color-text-primary)',
+  boxShadow: 'inset 1px 0 0 var(--color-border), inset 0 1px 0 var(--color-border)',
+} as const;
+
 // Tablets: equal halves, 32px apart.
 const halves = {
   paddingBlock: 'var(--spacing-8)',
@@ -432,6 +443,15 @@ export const zastitiTheme = defineTheme({
         alignItems: 'center',
         minHeight: 'calc(100svh - 73px)',
       },
+      // The same row mirrored on desktop, picture left (5) and text right
+      // (7): the kids' door, whose picture leads. Tablets and phones keep
+      // the text first, as every split does.
+      'variant:split-lead-hero-flip': {
+        ...split,
+        gridTemplateAreas: '"art text"',
+        alignItems: 'center',
+        minHeight: 'calc(100svh - 73px)',
+      },
       // Full-width bands around a row, edge to edge. They sit 40px below
       // the row before them and keep no space after, so a band followed by
       // another band touches it. The page gives them their inner padding
@@ -519,6 +539,7 @@ export const zastitiTheme = defineTheme({
       'variant:door-kids': {backgroundColor: doorArt.kids},
       'variant:door-parents': {backgroundColor: doorArt.parents},
       'variant:logo': {backgroundColor: '#ffffff'},
+      'variant:cell': {backgroundColor: 'var(--color-background-card)'},
       'variant:logo-wall': logoWall,
       // Enrolled for ClickableCard (see above): a quiz answer.
       'variant:answer': {backgroundColor: 'var(--color-background-surface)'},
@@ -529,6 +550,17 @@ export const zastitiTheme = defineTheme({
         borderRadius: 'var(--radius-container)',
         boxShadow: 'var(--shadow-cut)',
         padding: 'var(--spacing-8)',
+      },
+      // The same sheet for rows or cells split by hairlines (questions and
+      // answers; the report links, cells ClickableCard `cell`): no padding
+      // of its own, and it clips a row's hover shade to its corners. Unlike
+      // the logo wall it follows the mode: the card ground, raised above
+      // the page in dark mode.
+      'variant:sheet-rows': {
+        backgroundColor: 'var(--color-background-card)',
+        borderRadius: 'var(--radius-container)',
+        boxShadow: 'var(--shadow-cut)',
+        overflow: 'hidden',
       },
     },
     'clickable-card': {
@@ -547,6 +579,7 @@ export const zastitiTheme = defineTheme({
         '--door-art-position': 'left 35%',
       },
       'variant:logo': logoTile,
+      'variant:cell': sheetCell,
       // A quiz answer: a white slip with a control border and the paper
       // edge, like a secondary button, but its text may wrap.
       'variant:answer': {
@@ -589,6 +622,20 @@ export const zastitiTheme = defineTheme({
     // A row of radio options stays a row while every label fits on one
     // line; an option that doesn't fit moves under the others whole,
     // instead of breaking its label in two.
+    // Questions and answers (components/Questions.tsx) lie on one sheet,
+    // split by hairlines that run edge to edge. The sheet has no padding
+    // of its own: each question and answer keeps the sheet's margin, so a
+    // question's hover and press shade the whole row.
+    'collapsible-trigger': {
+      base: {paddingInline: 'var(--spacing-8)', paddingBlock: 'var(--spacing-5)'},
+    },
+    'collapsible-content': {
+      base: {
+        paddingInline: 'var(--spacing-8)',
+        paddingBlockStart: '0',
+        paddingBlockEnd: 'var(--spacing-6)',
+      },
+    },
     'radio-list': {
       'orientation:horizontal': {flexWrap: 'wrap', rowGap: 'var(--spacing-2)'},
     },
@@ -762,6 +809,7 @@ export const zastitiTheme = defineTheme({
               'variant:split-lead': halves,
               'variant:split-form': {...stacked, paddingBlock: 'var(--spacing-8)'},
               'variant:split-lead-hero': {...halves, minHeight: '0'},
+              'variant:split-lead-hero-flip': {...halves, minHeight: '0'},
             },
           },
         },
@@ -778,11 +826,18 @@ export const zastitiTheme = defineTheme({
               'variant:split-lead': stacked,
               'variant:split-form': stacked,
               'variant:split-lead-hero': {...stacked, minHeight: '0'},
+              'variant:split-lead-hero-flip': {...stacked, minHeight: '0'},
               'variant:band-muted': {marginBlockStart: 'var(--spacing-6)'},
               'variant:band-tint': {marginBlockStart: 'var(--spacing-6)'},
             },
             card: {
               'variant:sheet': {padding: 'var(--spacing-5)'},
+            },
+            'collapsible-trigger': {
+              base: {paddingInline: 'var(--spacing-5)', paddingBlock: 'var(--spacing-4)'},
+            },
+            'collapsible-content': {
+              base: {paddingInline: 'var(--spacing-5)', paddingBlockEnd: 'var(--spacing-5)'},
             },
           },
         },

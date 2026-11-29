@@ -7,14 +7,14 @@ import {Text} from '@astryxdesign/core/Text';
 import {listGrid} from './listGrid';
 
 /**
- * Where to report on each network: one white sheet split into cells by
- * hairlines (the same sheet and cells as the partners' logo wall), each
- * cell a link to that network's own "report abuse" page. The arrow says
- * the link leaves the site.
+ * Where to report on each network: one sheet split into cells by hairlines
+ * (laid out like the partners' logo wall, but on the card ground, so it
+ * follows light and dark mode), each cell a link to that network's own
+ * "report abuse" page. The arrow says the link leaves the site.
  */
 export function ReportLinks({links}: {links: {name: string; href: string}[]}) {
   return (
-    <Card variant="logo-wall" padding={0}>
+    <Card variant="sheet-rows" padding={0}>
       <VStack
         as="ul"
         style={{
@@ -31,7 +31,7 @@ export function ReportLinks({links}: {links: {name: string; href: string}[]}) {
         {links.map((link) => (
           <VStack as="li" key={link.href}>
             <ClickableCard
-              variant="logo"
+              variant="cell"
               href={link.href}
               label={link.name}
               padding={5}

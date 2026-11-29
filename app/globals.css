@@ -236,6 +236,13 @@
     }
   }
 
+  /* Anything a link can jump to stops under the sticky header (73px), not
+     behind it. A section's own padding is the air above its heading.
+     :where, so a more particular offset (the glossary's, below) wins. */
+  :where([id]) {
+    scroll-margin-top: 73px;
+  }
+
   [data-glossary-entry] {
     scroll-margin-top: calc(73px + var(--spacing-8));
     border-radius: var(--radius-container);

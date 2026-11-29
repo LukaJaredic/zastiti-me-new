@@ -1,5 +1,6 @@
 'use client';
 
+import {ViewTransition} from 'react';
 import Image from 'next/image';
 import {ArrowRightIcon} from '@phosphor-icons/react';
 import {Section} from '@astryxdesign/core/Section';
@@ -32,7 +33,9 @@ const variant = {kids: 'door-kids', parents: 'door-parents'} as const;
  */
 export function HomeDoors({doors}: {doors: Door[]}) {
   return (
-    <Section variant="doors">
+    // The doors are one piece of the door transition: they step back as a
+    // door opens and forward again on return (app/globals.css).
+    <Section variant="doors" style={{viewTransitionName: 'home-doors'}}>
       {doors.map((d, i) => (
         <ClickableCard
           key={d.audience}
@@ -45,35 +48,39 @@ export function HomeDoors({doors}: {doors: Door[]}) {
               sits over its empty corner; below lg the theme puts the text in
               one column and sizes the art to the other side, fading it out
               under the text's edge (doorLayout in zastitiTheme.ts). Neither
-              takes pointer events, so the whole door is one link. */}
-          <VStack
-            style={{
-              gridRow: '1',
-              gridColumn: '1 / -1',
-              justifySelf: 'var(--door-art-side)',
-              width: 'var(--door-art-width)',
-              position: 'relative',
-              minHeight: '0',
-              pointerEvents: 'none',
-            }}
-          >
-            <Image
-              src={d.image}
-              alt=""
-              fill
-              // The first door is the LCP image on every width: preload it at
-              // high priority. `priority` is deprecated in Next 16.
-              preload={i === 0}
-              fetchPriority={i === 0 ? 'high' : 'auto'}
-              loading="eager"
-              sizes="(min-width: 1024px) 50vw, 70vw"
+              takes pointer events, so the whole door is one link.
+              The art shares a transition name with the picture at the top of
+              the door's page (DoorPicture), so it travels there and back. */}
+          <ViewTransition name={`door-${d.audience}`} share="door-picture" default="none">
+            <VStack
               style={{
-                objectFit: 'cover',
-                objectPosition: 'var(--door-art-position)',
-                maskImage: 'var(--door-art-mask)',
+                gridRow: '1',
+                gridColumn: '1 / -1',
+                justifySelf: 'var(--door-art-side)',
+                width: 'var(--door-art-width)',
+                position: 'relative',
+                minHeight: '0',
+                pointerEvents: 'none',
               }}
-            />
-          </VStack>
+            >
+              <Image
+                src={d.image}
+                alt=""
+                fill
+                // The first door is the LCP image on every width: preload it at
+                // high priority. `priority` is deprecated in Next 16.
+                preload={i === 0}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+                loading="eager"
+                sizes="(min-width: 1024px) 50vw, 70vw"
+                style={{
+                  objectFit: 'cover',
+                  objectPosition: 'var(--door-art-position)',
+                  maskImage: 'var(--door-art-mask)',
+                }}
+              />
+            </VStack>
+          </ViewTransition>
           {/* The illustrations are light in both modes: keep dark text. */}
           <MediaTheme mode="light">
             <VStack
@@ -90,6 +97,10 @@ export function HomeDoors({doors}: {doors: Door[]}) {
                 position: 'relative',
                 minWidth: '0',
                 pointerEvents: 'none',
+                // The door's words are their own piece of the door
+                // transition, so they stay in front of the picture as it
+                // leaves instead of showing through from behind it.
+                viewTransitionName: `door-words-${d.audience}`,
               }}
             >
               {/* Door titles never wrap ("Za / roditelje" splits the name);

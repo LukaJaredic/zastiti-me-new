@@ -78,6 +78,7 @@ export const glossaryPath = '/sta-znaci';
 /** The glossary's link only where the glossary has its page. */
 export function footerLinks(f: Footer, locale: Locale): NavLink[] {
   return [
+    {label: f.quickLinks.parents, path: '/roditelji'},
     {label: f.quickLinks.app, path: '/aplikacija'},
     {label: f.quickLinks.about, path: '/o-nama'},
     {label: f.quickLinks.digitalAbuse, path: '/digitalno-nasilje'},

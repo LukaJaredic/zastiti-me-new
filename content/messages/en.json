@@ -357,6 +357,7 @@
   },
   "parents": {
     "hero-title": "Protecting Children Online",
+    "hero-image-alt": "A mother and her son sit on a sofa, looking at a phone together",
     "hero-subtitle": "Tips & tools for parents in the fight against digital abuse",
     "key-advice-title": "Key Advice",
     "advice1-title": {
@@ -411,6 +412,7 @@
       "part2": "- reassure them it’s not their fault"
     },
     "advice3-item2": {
+      "part1": "",
       "highlight": "Avoid threats of taking devices away",
       "part2": "which may lead to hiding the problem"
     },
@@ -452,6 +454,7 @@
       "part2": "for child victims"
     },
     "source-label": "Source:",
+    "source-href": "https://cuvamte.gov.rs/sr/vest/18-prakticnih-saveta-za-roditelje-i-decu-kako-zaustaviti-digitalno-nasilje/3777.php",
     "source-link": "Ministry of IT & Telecommunications"
   },
   "sos": {
@@ -541,6 +544,7 @@
     "getHelp": "Get Support"
   },
   "components": {
+    "onThisPage": "On this page",
     "comingSoonTitle": "Coming soon",
     "comingSoonDescription": "This page is currently under construction. We’re working to bring you the best experience.",
     "backToHome": "Back to home",
@@ -586,6 +590,7 @@
       "emailAddress": "nvu.zastiti.me@gmail.com",
       "quickLinksTitle": "Quick Links",
       "quickLinks": {
+        "parents": "For parents",
         "app": "The app",
         "about": "About Us",
         "digitalAbuse": "Digital Abuse",

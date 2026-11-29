@@ -440,6 +440,12 @@ export const zastitiTheme = defineTheme({
         marginBlockStart: 'var(--spacing-10)',
         backgroundColor: 'var(--color-background-muted)',
       },
+      // The page's own tint, for the one thing to do on a door's page (the
+      // kids' quiz). Spaced like the muted band.
+      'variant:band-tint': {
+        marginBlockStart: 'var(--spacing-10)',
+        backgroundColor: 'var(--color-accent-muted)',
+      },
       // Brand green, closing a page: no space above (it follows a band) or
       // below (the footer). Text on it takes the on-accent colour.
       'variant:band-brand': {
@@ -514,6 +520,8 @@ export const zastitiTheme = defineTheme({
       'variant:door-parents': {backgroundColor: doorArt.parents},
       'variant:logo': {backgroundColor: '#ffffff'},
       'variant:logo-wall': logoWall,
+      // Enrolled for ClickableCard (see above): a quiz answer.
+      'variant:answer': {backgroundColor: 'var(--color-background-surface)'},
       // A form on one sheet of paper: white, with the paper shadow, 32px
       // inside (20px on phones, below).
       'variant:sheet': {
@@ -539,6 +547,18 @@ export const zastitiTheme = defineTheme({
         '--door-art-position': 'left 35%',
       },
       'variant:logo': logoTile,
+      // A quiz answer: a white slip with a control border and the paper
+      // edge, like a secondary button, but its text may wrap.
+      'variant:answer': {
+        backgroundColor: 'var(--color-background-surface)',
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        borderColor: 'var(--color-border-emphasized)',
+        borderRadius: 'var(--radius-element)',
+        boxShadow: `0 3px 0 ${paperEdge}`,
+        transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
+        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}`},
+      },
     },
     // The header bar sits on the same 1120px column as the footer and pages,
     // 72px tall, the logo and the SOS button on the column's edges.
@@ -759,6 +779,7 @@ export const zastitiTheme = defineTheme({
               'variant:split-form': stacked,
               'variant:split-lead-hero': {...stacked, minHeight: '0'},
               'variant:band-muted': {marginBlockStart: 'var(--spacing-6)'},
+              'variant:band-tint': {marginBlockStart: 'var(--spacing-6)'},
             },
             card: {
               'variant:sheet': {padding: 'var(--spacing-5)'},
@@ -775,6 +796,7 @@ export const zastitiTheme = defineTheme({
             'clickable-card': {
               'variant:door-kids': {':active': {transform: 'none'}},
               'variant:door-parents': {':active': {transform: 'none'}},
+              'variant:answer': {':active': {transform: 'none'}},
             },
             button: {
               'variant:sos': {':active': {transform: 'none'}},

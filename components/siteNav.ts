@@ -23,8 +23,9 @@ export function audienceOf(pathname: string): Audience | null {
 export type NavLink = {label: string; path: string};
 
 /**
- * The four words in the middle of the desktop bar. The two doors (parents,
- * kids) are the home page itself, so the bar doesn't repeat them.
+ * The five words in the middle of the desktop bar, Kontakt last. The two
+ * doors (parents, kids) are the home page itself, so the bar doesn't repeat
+ * them.
  */
 export function primaryLinks(m: Messages): NavLink[] {
   const menu = m.components.header.menu;
@@ -33,11 +34,12 @@ export function primaryLinks(m: Messages): NavLink[] {
     {label: menu.activities, path: '/aktivnosti'},
     {label: menu.library, path: '/biblioteka'},
     {label: menu.about, path: '/o-nama'},
+    {label: menu.contact, path: '/kontakt'},
   ];
 }
 
 /**
- * The mobile menu: home and the same four words as the desktop bar. The
+ * The mobile menu: home and the same five words as the desktop bar. The
  * other pages are linked from the footer (design system, MobileMenu).
  */
 export function menuLinks(m: Messages): NavLink[] {

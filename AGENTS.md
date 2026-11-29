@@ -14,7 +14,7 @@ Read `ARCHITECTURE.md` before changing code. It covers the code map, the invaria
 
 ## Designs: one canvas for the whole site
 
-Every page design lives in one Design canvas: **Zaštiti.me — sajt**, https://claude.ai/artifact/BffRbARYVa2W6dQxcpiJsw (private, ask the project owner for access). It has one canvas page per site page: Početna, Za roditelje, Za djecu, Biblioteka, O nama, Aplikacija. Add new pages there.
+Every page design lives in one Design canvas: **Zaštiti.me — sajt**, https://claude.ai/artifact/BffRbARYVa2W6dQxcpiJsw (private, ask the project owner for access). It has one canvas page per site page: Početna, Za roditelje, Za djecu, Biblioteka, Prijavi nasilje, Aktivnosti, Članak (the template for an activity, a guide and the legal pages), Kontakt, O nama, Aplikacija. Add new pages there.
 
 - **Building or changing a page:** read its artboard first (the Artifact tool, `read` with a `path` such as `project/Aplikacija.dc.html`). Match its layout, then build it with Astryx and the theme. Don't copy its inline styles.
 - **Designing:** add a page and artboards to this canvas. Never start a new Design artifact for one page. Reuse the shared `project/zastiti.css` and the header and footer from any page's artboard.
@@ -29,7 +29,7 @@ The full brand book is the Zaštiti.me design system: https://claude.ai/artifact
 - **SOS is always one tap away.** The "Prijavi nasilje" button sits in the header on every page. Button `variant="sos"` is used for reporting only, never for delete or other errors.
 - **Three doors, three colours.** SOS = coral (`error`), parents = teal (`teal` / `info`), kids = sun (`yellow` / `warning`). Shared UI uses brand green (`accent`). Don't mix two audience colours in one card.
 - **Paper, not glass.** Warm off-white page, white cards with hairline borders, soft shadows only on things that float or respond to hover. No gradients, no full-bleed photos behind text, no glassmorphism, no emoji.
-- **Paper craft.** The finish follows the cut-paper illustrations: a light grain on the page, the header strip and the cream footer band (never on cards or buttons); edges are crisp paper shadows, not hairlines; the homepage doors are cut paper; the SOS button presses on its own edge. It all lives in the theme (`localTokens` and overrides with `:hover`/`:active` keys), not in page CSS. Dark mode keeps the shape, without the cream.
+- **Paper craft.** The finish follows the cut-paper illustrations: a light grain on the page, the header strip and the cream footer band (never on cards or buttons); edges are crisp paper shadows, not hairlines; the homepage doors are cut paper; every button with a surface (not the icon-only ones) sits on a darker paper edge and presses flat when tapped. It all lives in the theme (`localTokens` and overrides with `:hover`/`:active` keys), not in page CSS. Dark mode keeps the shape, without the cream.
 - **Type:** Onest for everything; headings carry weight (display and h1 bold, the rest semibold). Sentence case for titles and buttons. Body text at least 16px, reading column max 38rem.
 - **Icons:** Phosphor (`@phosphor-icons/react`), `regular` weight, through Astryx `<Icon icon={…Icon} />`. Fixed meanings: `WarningCircleIcon` = SOS, `BookOpenTextIcon` = parents, `GameControllerIcon` = kids, `ShieldCheckIcon` = privacy and safety.
 - **Copy:** Montenegrin first. Use the approved text from `old-site-reference/zastiti-me/messages/*.json` verbatim, and address the reader as "ti". Ask before writing new copy.

@@ -116,6 +116,12 @@ const splitLead = {
   gridTemplateColumns: 'minmax(0, 7fr) minmax(0, 5fr)',
 } as const;
 
+// The paper edge under a button (theme, `button`). A white button's edge is
+// a shadow of the paper beneath it; a filled one's is its own colour, darker
+// by about the step from SOS coral to its edge.
+const paperEdge = 'light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.45))';
+const primaryEdge = 'color-mix(in srgb, var(--color-accent) 68%, black)';
+
 // The partners' logos (About page) as one sheet of paper: white in both
 // modes, since partners' logos are drawn for a light ground. The sheet
 // (Card `logo-wall`) carries the radius and the paper shadow and clips its
@@ -504,6 +510,14 @@ export const zastitiTheme = defineTheme({
       'variant:door-parents': {backgroundColor: doorArt.parents},
       'variant:logo': {backgroundColor: '#ffffff'},
       'variant:logo-wall': logoWall,
+      // A form on one sheet of paper: white, with the paper shadow, 32px
+      // inside (20px on phones, below).
+      'variant:sheet': {
+        backgroundColor: 'var(--color-background-card)',
+        borderRadius: 'var(--radius-container)',
+        boxShadow: 'var(--shadow-cut)',
+        padding: 'var(--spacing-8)',
+      },
     },
     'clickable-card': {
       'variant:door-kids': {...doorLayout, backgroundColor: doorArt.kids},
@@ -549,25 +563,35 @@ export const zastitiTheme = defineTheme({
       },
     },
     button: {
+      // Paper craft: every button with a surface sits on a darker paper
+      // edge that presses flat when tapped, as the SOS button does. Ghost
+      // buttons have no surface, so no edge.
+      // Primary: the edge is the page's own accent, darkened, so it follows
+      // the audience themes (green, teal, sun).
+      'variant:primary': {
+        boxShadow: `0 3px 0 ${primaryEdge}`,
+        transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
+        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${primaryEdge}`},
+      },
       // Secondary: white surface with a 3:1 control border, not a grey fill.
       'variant:secondary': {
         backgroundColor: 'var(--color-background-surface)',
         borderWidth: '1px',
         borderStyle: 'solid',
         borderColor: 'var(--color-border-emphasized)',
+        boxShadow: `0 3px 0 ${paperEdge}`,
+        transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
+        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}`},
       },
       // The one action on the brand band: paper white with green text,
       // stepping up on hover and pressing on its edge, like the SOS button.
       'variant:on-band': {
         backgroundColor: 'var(--color-background-surface)',
         color: 'var(--color-text-accent)',
-        boxShadow: '0 3px 0 light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.45))',
+        boxShadow: `0 3px 0 ${paperEdge}`,
         transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
         ':hover': {transform: 'translateY(-1px)'},
-        ':active': {
-          transform: 'translateY(2px)',
-          boxShadow: '0 1px 0 light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.45))',
-        },
+        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}`},
       },
       // The SOS button: reporting violence only.
       // The menu's language and theme buttons: icons only, 64px targets.
@@ -684,6 +708,9 @@ export const zastitiTheme = defineTheme({
               'variant:split-lead-hero': {...stacked, minHeight: '0'},
               'variant:band-muted': {marginBlockStart: 'var(--spacing-6)'},
             },
+            card: {
+              'variant:sheet': {padding: 'var(--spacing-5)'},
+            },
           },
         },
       },
@@ -699,6 +726,8 @@ export const zastitiTheme = defineTheme({
             },
             button: {
               'variant:sos': {':active': {transform: 'none'}},
+              'variant:primary': {':active': {transform: 'none'}},
+              'variant:secondary': {':active': {transform: 'none'}},
               'variant:on-band': {
                 ':hover': {transform: 'none'},
                 ':active': {transform: 'none'},

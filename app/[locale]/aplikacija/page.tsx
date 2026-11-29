@@ -28,9 +28,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const icon = (name: string) => `/images/app/${name}.webp`;
 
-/** The portrait illustrations stay a comfortable size beside their text. */
-const pictureWidth = 'calc(120 * var(--spacing-1))';
-
 /** A paragraph of a row's text: body size (16px). */
 function Para({children}: {children: ReactNode}) {
   return (
@@ -60,8 +57,9 @@ function FinePrint({children}: {children: ReactNode}) {
 /**
  * Aplikacija: the Zaštiti.me app for parents. A hero, then what it covers,
  * what it recognises, what it shows and when, its statistics, SOS support,
- * privacy and installation, and a closing band with the download. Every
- * row is text beside a list (the theme's split rows: 5:7 on desktop, equal
+ * privacy and installation, and a closing band with the download. The
+ * opening and closing rows are text beside a picture at 7:5; every row
+ * between is text beside a list at 5:7 (the theme's split rows: equal
  * halves on tablets, stacked on phones).
  */
 export default async function AppPage() {
@@ -71,7 +69,7 @@ export default async function AppPage() {
 
   return (
     <VStack as="article">
-      <Section variant="split-hero">
+      <Section variant="split-lead-hero">
         <SplitText>
           <Heading level={1}>{app.hero.title}</Heading>
           <Text weight="medium" as="p">
@@ -91,17 +89,13 @@ export default async function AppPage() {
           </HStack>
         </SplitText>
         <SplitArt centred>
-          <VStack hAlign="center">
-            <VStack style={{width: '100%', maxWidth: pictureWidth}}>
-              <Illustration
-                src="/images/app/otac-i-sin.webp"
-                alt={app.images.hero}
-                width={1005}
-                height={1100}
-                priority
-              />
-            </VStack>
-          </VStack>
+          <Illustration
+            src="/images/app/otac-i-sin.webp"
+            alt={app.images.hero}
+            width={1005}
+            height={1100}
+            priority
+          />
         </SplitArt>
       </Section>
 
@@ -244,7 +238,7 @@ export default async function AppPage() {
       </Section>
 
       <Section variant="band-brand" paddingBlock={10} paddingInline={0}>
-        <Section variant="split">
+        <Section variant="split-lead">
           <SplitText centred>
             <Heading level={2}>{close.title}</Heading>
             <Text weight="medium" as="p">
@@ -264,16 +258,12 @@ export default async function AppPage() {
             </HStack>
           </SplitText>
           <SplitArt centred>
-            <VStack hAlign="center">
-              <VStack style={{width: '100%', maxWidth: pictureWidth}}>
-                <Illustration
-                  src="/images/app/majka-i-djeca.webp"
-                  alt={app.images.close}
-                  width={800}
-                  height={1000}
-                />
-              </VStack>
-            </VStack>
+            <Illustration
+              src="/images/app/majka-i-djeca.webp"
+              alt={app.images.close}
+              width={800}
+              height={1000}
+            />
           </SplitArt>
         </Section>
       </Section>

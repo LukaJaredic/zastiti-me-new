@@ -228,6 +228,9 @@ function Fields({
   );
 }
 
+/** A form is never wider than the reading column (38rem). */
+const formWidth = 'calc(152 * var(--spacing-1))';
+
 const idle: ReportState = {status: 'idle', sent: 0};
 
 /**
@@ -266,7 +269,7 @@ export function ReportForm({
   );
 
   return (
-    <Card variant="sheet">
+    <Card variant="sheet" maxWidth={formWidth}>
       <form action={submit} noValidate>
         <VStack gap={6}>
           <Heading level={2}>{messages.title}</Heading>

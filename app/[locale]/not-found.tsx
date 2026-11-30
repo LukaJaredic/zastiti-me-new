@@ -21,7 +21,10 @@ export default async function LocaleNotFound() {
   const messages = await getDictionary();
   return (
     <VStack as="article">
-      <NotFound copy={messages['not-found']} homeHref={`/${locale}`} />
+      <NotFound
+        copy={{...messages['not-found'], home: messages.components.header.menu.home}}
+        homeHref={`/${locale}`}
+      />
     </VStack>
   );
 }

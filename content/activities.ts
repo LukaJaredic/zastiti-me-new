@@ -26,6 +26,13 @@ export type Activity = {
   /** One sentence for the list. */
   summary: Localized;
   body: Record<Locale, Block[]>;
+  /**
+   * A picture of the activity, 16:9, in public/images/activities/: the
+   * list shows it beside the entry and the activity's page above its text.
+   * Optional: without one the list shows a plain paper slip and the page
+   * goes straight to the text.
+   */
+  image?: {src: string; width: number; height: number; alt: Localized};
   demo?: boolean;
 };
 
@@ -34,6 +41,16 @@ export const activities: Activity[] = [
     slug: 'radionica-sigurni-internet',
     date: '2026-11-12',
     demo: true,
+    // Demo picture: a crop of the About page's illustration.
+    image: {
+      src: '/images/activities/radionica-sigurni-internet.webp',
+      width: 800,
+      height: 450,
+      alt: {
+        me: 'Ruke sa svih strana slažu štit od komada slagalice',
+        en: 'Hands from every side fit together a shield made of puzzle pieces',
+      },
+    },
     title: {
       me: 'Radionica o sigurnom internetu za učenike sedmog razreda',
       en: 'A safe internet workshop for seventh graders',
@@ -87,6 +104,16 @@ export const activities: Activity[] = [
     slug: 'predavanje-za-roditelje',
     date: '2026-10-21',
     demo: true,
+    // Demo picture: a crop of the About page's illustration.
+    image: {
+      src: '/images/activities/predavanje-za-roditelje.webp',
+      width: 800,
+      height: 450,
+      alt: {
+        me: 'Roditelji, djeca i stručnjakinja zajedno se smiju',
+        en: 'Parents, children and an expert smiling together',
+      },
+    },
     title: {
       me: 'Predavanje za roditelje: kako razgovarati s djetetom o internetu',
       en: 'A talk for parents: how to talk with your child about the internet',

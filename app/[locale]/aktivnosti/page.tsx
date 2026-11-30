@@ -38,6 +38,7 @@ export default async function ActivitiesPage() {
     title: a.title[locale],
     summary: a.summary[locale],
     demoLabel: a.demo ? copy.demo.label : undefined,
+    image: a.image,
   }));
 
   return (

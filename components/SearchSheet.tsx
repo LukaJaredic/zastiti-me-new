@@ -1,16 +1,17 @@
 'use client';
 
 import {useEffect, useRef, useState, type RefObject} from 'react';
-import {MagnifyingGlassIcon} from '@phosphor-icons/react';
+import {ArrowRightIcon, MagnifyingGlassIcon} from '@phosphor-icons/react';
 import {Button} from '@astryxdesign/core/Button';
+import {Card} from '@astryxdesign/core/Card';
+import {ClickableCard} from '@astryxdesign/core/ClickableCard';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Icon} from '@astryxdesign/core/Icon';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import type {Locale} from '@/lib/i18n';
-import {findEntries, opening, type SearchEntry} from '@/lib/search';
-import {EntryList} from './EntryList';
+import {findEntries, type SearchEntry} from '@/lib/search';
 import {SheetScroll, TopSheet, type TopSheetContent} from './TopSheet';
 import {phoneBarEnd} from './siteNav';
 
@@ -51,26 +52,20 @@ function loadIndex(locale: Locale): Promise<SearchEntry[]> {
 
 /**
  * The site search, in the header's paper sheet (TopSheet) at every width:
- * one field, which stays in place, and under it the best matches as links,
- * each saying what it is, scrolling when they don't fit.
+ * a field that stays in place, and under it the best matches as links,
+ * scrolling when they don't fit. It finds pages, their sections, the kids'
+ * questions, everything in the library, the activities and the glossary
+ * (lib/searchIndex.ts), and runs in the browser: nothing typed here is sent
+ * anywhere.
  *
- * On phones and tablets the room above the keyboard is what there is, so
- * the sheet has no first row of its own there (TopSheet's `barOnPhones`):
- * it starts with the field, the close button beside it where the header
- * has its menu button. Dragging the results puts the keyboard away, and
- * on phones a result's title and text are a size smaller and two lines at
- * most each (data-search-results, app/globals.css). This is the one place SOS is out of sight, by the
- * owner's decision: it is back as soon as the search closes. It finds pages, their sections, the kids' questions, everything in
- * the library, the activities and the glossary (lib/searchIndex.ts), and
- * runs in the browser: nothing typed here is sent anywhere.
+ * Under 1024px the sheet has no first row of its own (`barOnPhones`): it
+ * starts with the field, the close button beside it where the header has
+ * its menu button, which leaves the room above a phone's keyboard to the
+ * results. That makes this the one place SOS is out of sight, by the
+ * owner's decision; it is back as soon as the search closes.
  *
- * Every opening is a new search (`key`): an empty field, focused. Nothing
- * is fetched or rendered before the first opening.
- *
- * The field is focused from here, after the dialog has opened, and not by
- * its own hasAutoFocus: that takes the focus while the field mounts, before
- * Dialog has noted which button opened it, and closing would then have no
- * button to give the focus back to.
+ * The search only exists while the sheet is open, so every opening starts
+ * with an empty field, which takes the focus.
  */
 export function SearchSheet({
   id,
@@ -89,24 +84,14 @@ export function SearchSheet({
   sosHref: string;
   content: SearchContent;
 }) {
-  const [opening, setOpening] = useState(0);
-  const [wasOpen, setWasOpen] = useState(isOpen);
-  if (wasOpen !== isOpen) {
-    setWasOpen(isOpen);
-    if (isOpen) setOpening(opening + 1);
-  }
-
   const field = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (isOpen) field.current?.focus();
-  }, [isOpen]);
 
   return (
     <TopSheet
       id={id}
       label={content.label}
       isOpen={isOpen}
-      focusesContent
+      focus={field}
       barOnPhones={false}
       onClose={onClose}
       home={home}
@@ -114,15 +99,7 @@ export function SearchSheet({
       content={content}
     >
       {(close) =>
-        opening > 0 ? (
-          <Search
-            key={opening}
-            field={field}
-            locale={locale}
-            content={content}
-            onClose={close}
-          />
-        ) : null
+        isOpen ? <Search field={field} locale={locale} content={content} onClose={close} /> : null
       }
     </TopSheet>
   );
@@ -157,17 +134,18 @@ function Search({
 
   const found = Array.isArray(index) ? findEntries(index, query) : [];
   const shown = found.slice(0, maxShown);
-  const asked = query.trim().length > 1;
 
   let status = '';
-  if (index === 'failed') status = content.failed;
-  else if (found.length > shown.length) {
-    status = [
-      content.found.replace('{count}', String(found.length)),
-      content.more.replace('{shown}', String(shown.length)),
-    ].join('. ');
-  } else if (found.length > 0) status = content.found.replace('{count}', String(found.length));
-  else if (asked && index) status = content.empty.replace('{query}', query.trim());
+  if (index === 'failed') {
+    status = content.failed;
+  } else if (found.length > 0) {
+    status = content.found.replace('{count}', String(found.length));
+    if (found.length > shown.length) {
+      status += `. ${content.more.replace('{shown}', String(shown.length))}`;
+    }
+  } else if (index && query.trim().length > 1) {
+    status = content.empty.replace('{query}', query.trim());
+  }
 
   return (
     <>
@@ -183,25 +161,26 @@ function Search({
         style={{...column, flex: 'none'}}
       >
         <TextInput
-        ref={field}
-        type="search"
-        label={content.label}
-        isLabelHidden
-        placeholder={content.placeholder}
-        size="lg"
-        value={query}
-        onChange={setQuery}
-        // Enter moves to the first result: on a phone that also puts the
-        // keyboard away, so the results can be seen.
-        onEnter={() => results.current?.querySelector('a')?.focus()}
-        startIcon={MagnifyingGlassIcon}
-        hasClear
-        enterKeyHint="search"
-        autoComplete="off"
-        hasAutoCorrect={false}
+          ref={field}
+          type="search"
+          label={content.label}
+          isLabelHidden
+          placeholder={content.placeholder}
+          size="lg"
+          value={query}
+          onChange={setQuery}
+          // Enter moves to the first result: on a phone that also puts the
+          // keyboard away, so the results can be seen.
+          onEnter={() => results.current?.querySelector('a')?.focus()}
+          startIcon={MagnifyingGlassIcon}
+          hasClear
+          enterKeyHint="search"
+          autoComplete="off"
+          hasAutoCorrect={false}
           width="100%"
         />
-        {/* Only where the sheet has no first row (TopSheet's barOnPhones). */}
+        {/* Only where the sheet has no first row to close it from
+            (data-site-header: app/globals.css shows it under 1024px). */}
         <HStack data-site-header="mobile" style={{...phoneBarEnd, flex: 'none'}}>
           <Button
             label={content.closeLabel}
@@ -229,21 +208,55 @@ function Search({
           </Text>
           {/* Every result is a link, so a click anywhere in here (or Enter
               on a result) has chosen one. */}
-          <VStack ref={results} onClick={onClose} data-search-results="">
-            {shown.length > 0 ? (
-              <EntryList
-                items={shown.map((entry) => ({
-                  slug: entry.href,
-                  href: entry.href,
-                  meta: entry.kind,
-                  title: entry.title,
-                  summary: opening(entry.text),
-                }))}
-              />
-            ) : null}
+          <VStack ref={results} onClick={onClose}>
+            {shown.length > 0 ? <Results entries={shown} /> : null}
           </VStack>
         </VStack>
       </SheetScroll>
     </>
+  );
+}
+
+/**
+ * The results on one sheet, a row each: what the result is, with the arrow
+ * on the same line so the words below have the row's full width, then the
+ * title and the start of its text, two lines at most each. Short rows, so
+ * that several fit above a phone's keyboard. The row is a link, named by
+ * its title.
+ */
+function Results({entries}: {entries: SearchEntry[]}) {
+  return (
+    <Card variant="sheet-rows" padding={0}>
+      {/* -1px: the first row's hairline tucks under the sheet's edge. */}
+      <VStack as="ul" style={{margin: '-1px 0 0 0'}}>
+        {entries.map((entry) => (
+          <VStack as="li" key={entry.href}>
+            <ClickableCard variant="cell" href={entry.href} label={entry.title} padding={5}>
+              <VStack gap={1} width="100%">
+                <HStack gap={3} hAlign="between" vAlign="center">
+                  <Text type="supporting">{entry.kind}</Text>
+                  <ArrowRightIcon
+                    aria-hidden
+                    size="1rem"
+                    style={{flex: 'none', color: 'var(--color-icon-accent)'}}
+                  />
+                </HStack>
+                <Text
+                  weight="semibold"
+                  maxLines={2}
+                  hasTruncateTooltip={false}
+                  style={{color: 'inherit'}}
+                >
+                  {entry.title}
+                </Text>
+                <Text type="supporting" color="secondary" maxLines={2} hasTruncateTooltip={false}>
+                  {entry.text}
+                </Text>
+              </VStack>
+            </ClickableCard>
+          </VStack>
+        ))}
+      </VStack>
+    </Card>
   );
 }

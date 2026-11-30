@@ -1,6 +1,13 @@
 'use client';
 
-import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import {WarningCircleIcon} from '@phosphor-icons/react';
 import {Dialog} from '@astryxdesign/core/Dialog';
 import {Section} from '@astryxdesign/core/Section';
@@ -37,8 +44,11 @@ export type TopSheetContent = {
  * It's a modal Dialog: Escape or a tap on the dimmed page closes it, and
  * focus returns to the button that opened it. On open, focus goes to the
  * sheet itself (data-autofocus), not to its first link: otherwise the
- * browser focuses the logo. A sheet that focuses something of its own once
- * it is open (the search field) says so with `focusesContent`.
+ * browser focuses the logo. From there it moves on to `focus`, if the
+ * caller names something (the search field). Not the field's own
+ * hasAutoFocus: that takes the focus while the field mounts, before Dialog
+ * has noted which button opened it, and closing would then have no button
+ * to give the focus back to.
  *
  * Dialog closes instantly, with no exit motion of its own. So every close
  * first marks the sheet closing (data-closing): it slides back up and the
@@ -56,7 +66,7 @@ export function TopSheet({
   label,
   isOpen,
   opensInPlace = false,
-  focusesContent = false,
+  focus,
   barOnPhones = true,
   onClose,
   home,
@@ -70,8 +80,8 @@ export function TopSheet({
   isOpen: boolean;
   /** Open without sliding in: the sheet was open before a language switch. */
   opensInPlace?: boolean;
-  /** The caller focuses something in the content once the sheet is open. */
-  focusesContent?: boolean;
+  /** What takes the focus once the sheet is open, instead of the sheet. */
+  focus?: RefObject<HTMLElement | null>;
   /** Repeat the header's row under 1024px too. Without it, the content brings its own close button. */
   barOnPhones?: boolean;
   onClose: () => void;
@@ -105,6 +115,11 @@ export function TopSheet({
     }, 200);
     return () => window.clearTimeout(timer);
   }, [isClosing, onClose]);
+
+  // After Dialog's own effect has opened the dialog and focused the sheet.
+  useEffect(() => {
+    if (isOpen) focus?.current?.focus();
+  }, [isOpen, focus]);
 
   // Hidden or unmounted: close this page's native dialog so it can't block
   // the page now showing. The open state itself is shared (sheetState) and
@@ -149,7 +164,7 @@ export function TopSheet({
         padding={0}
         paddingBlockEnd={8}
         tabIndex={-1}
-        data-autofocus={focusesContent ? undefined : ''}
+        data-autofocus=""
       >
         {/* data-site-header="desktop": hidden under 1024px (app/globals.css). */}
         <VStack data-site-header={barOnPhones ? undefined : 'desktop'} style={{flex: 'none'}}>

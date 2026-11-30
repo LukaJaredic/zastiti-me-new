@@ -12,7 +12,7 @@ export type SearchEntry = {
   /** What it is, in the page's language: "Vodič", "Video", or the page a section is on. */
   kind: string;
   title: string;
-  /** The text under the title; a result shows its opening(). */
+  /** The text under the title; a result shows its first two lines. */
   text: string;
   /** Searched but never shown: an article's text, other words for the same thing. */
   more?: string;
@@ -43,12 +43,6 @@ function words(text: string): string {
  */
 function stem(word: string): string {
   return word.length > 3 ? word.replace(/[aeious]$/, '') : word;
-}
-
-/** The start of a long text, cut between words: the line a result shows. */
-export function opening(text: string, length = 120): string {
-  if (text.length <= length) return text;
-  return `${text.slice(0, text.lastIndexOf(' ', length))}…`;
 }
 
 /** How much one query word counts, by where it was found. */

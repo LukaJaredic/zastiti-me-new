@@ -12,6 +12,13 @@ import {DoorPicture} from '@/components/DoorPicture';
 import {GlossedText} from '@/components/GlossedText';
 import {IconList} from '@/components/IconList';
 import {JumpLinks} from '@/components/JumpLinks';
+import {
+  BookShelf,
+  VideoShelf,
+  ViewMore,
+  doorShelfSize,
+  shelfHas,
+} from '@/components/LibraryShelves';
 import {Questions} from '@/components/Questions';
 import {Quiz} from '@/components/Quiz';
 import {ReportLinks} from '@/components/ReportLinks';
@@ -37,6 +44,8 @@ const sections = {
   report: 'prijava',
   tips: 'surfanje',
   quiz: 'kviz',
+  videos: 'video',
+  books: 'knjige',
 } as const;
 
 const icon = (name: string) => `/images/kids/nasilje-${name}.webp`;
@@ -52,7 +61,9 @@ const icon = (name: string) => `/images/kids/nasilje-${name}.webp`;
 export default async function KidsPage() {
   const locale = await getLocale();
   const dictionary = await getDictionary();
-  const {kids, home, sos, components} = dictionary;
+  const {kids, home, sos, components, rest} = dictionary;
+  const videosTitle = sentenceCase(kids['videos-title']);
+  const booksTitle = sentenceCase(kids['ebookstore-title']);
   const violence = dictionary['digital-violence'];
   const {tips, quiz} = components;
 
@@ -231,6 +242,46 @@ export default async function KidsPage() {
           </SplitArt>
         </Section>
       </Section>
+
+      {/* From the library, after the quiz: videos to watch, then books to
+          read, two of each, each only once the library has some. Below desktop the
+          cards go under the text, at full width. */}
+      {shelfHas.videos ? (
+        <Section id={sections.videos} variant="split-form">
+          <SplitText>
+            <Heading level={2}>{videosTitle}</Heading>
+            <Text color="secondary" as="p">
+              {kids['videos-desc']}
+            </Text>
+            <ViewMore
+              href={`/${locale}/biblioteka#video`}
+              label={rest['view-more']}
+              shelf={videosTitle}
+            />
+          </SplitText>
+          <SplitArt>
+            <VideoShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
+          </SplitArt>
+        </Section>
+      ) : null}
+      {shelfHas.books ? (
+        <Section id={sections.books} variant="split-form">
+          <SplitText>
+            <Heading level={2}>{booksTitle}</Heading>
+            <Text color="secondary" as="p">
+              {kids['ebookstore-desc']}
+            </Text>
+            <ViewMore
+              href={`/${locale}/biblioteka#knjige`}
+              label={rest['view-more']}
+              shelf={booksTitle}
+            />
+          </SplitText>
+          <SplitArt>
+            <BookShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
+          </SplitArt>
+        </Section>
+      ) : null}
     </VStack>
   );
 }

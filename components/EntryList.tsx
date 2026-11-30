@@ -6,11 +6,11 @@ import {HStack} from '@astryxdesign/core/HStack';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Text} from '@astryxdesign/core/Text';
 
-export type ActivityRow = {
+export type EntryRow = {
   slug: string;
   href: string;
-  /** Already formatted for the page's language. */
-  date: string;
+  /** The line above the title: an activity's date, a guide's topic. */
+  meta: string;
   title: string;
   summary: string;
   /** The word that marks a made-up entry ("Demo"), or nothing. */
@@ -61,15 +61,24 @@ function Thumb({image}: {image?: EntryImage}) {
   );
 }
 
-type EntryImage = NonNullable<ActivityRow['image']>;
+type EntryImage = NonNullable<EntryRow['image']>;
 
 /**
- * Activities on one sheet, newest first, one row each, split by hairlines:
- * a picture (or a paper slip), the date, the title and one sentence, and
- * an arrow to its own page. A
- * demo entry says so in words before its date, not by colour alone.
+ * Entries with pages of their own (activities, guides) on one sheet, one
+ * row each, split by hairlines: a picture (or a paper slip, where the list
+ * has pictures), a short line
+ * (the date or the topic), the title and one sentence, and an arrow to the
+ * entry's page. A demo entry says so in words before that line, not by
+ * colour alone.
  */
-export function ActivityList({items}: {items: ActivityRow[]}) {
+export function EntryList({
+  items,
+  withPictures = false,
+}: {
+  items: EntryRow[];
+  /** A picture column (activities); a row without a picture gets a slip. */
+  withPictures?: boolean;
+}) {
   return (
     <Card variant="sheet-rows" padding={0}>
       <VStack as="ul" style={{margin: '-1px 0 0 0'}}>
@@ -80,9 +89,11 @@ export function ActivityList({items}: {items: ActivityRow[]}) {
                 {/* The text sits beside the picture while there is room (at
                     least 12rem of it) and goes under it on a narrow row. */}
                 <HStack gap={5} wrap="wrap" vAlign="start" style={{flex: '1 1 auto', minWidth: 0}}>
-                  <VStack style={{flex: 'none'}}>
-                    <Thumb image={item.image} />
-                  </VStack>
+                  {withPictures ? (
+                    <VStack style={{flex: 'none'}}>
+                      <Thumb image={item.image} />
+                    </VStack>
+                  ) : null}
                   <VStack gap={1} style={{flex: '1 1 12rem', minWidth: 0}}>
                     <Text type="supporting">
                       {item.demoLabel ? (
@@ -90,7 +101,7 @@ export function ActivityList({items}: {items: ActivityRow[]}) {
                           {`${item.demoLabel} · `}
                         </Text>
                       ) : null}
-                      {item.date}
+                      {item.meta}
                     </Text>
                     <Text type="large" weight="semibold" style={{color: 'inherit'}}>
                       {item.title}

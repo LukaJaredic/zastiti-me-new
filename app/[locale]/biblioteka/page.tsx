@@ -1,12 +1,21 @@
 import type {Metadata} from 'next';
-import {BookOpenTextIcon} from '@phosphor-icons/react/dist/ssr';
+import type {ReactNode} from 'react';
+import {BookOpenTextIcon, GameControllerIcon} from '@phosphor-icons/react/dist/ssr';
 import {Section} from '@astryxdesign/core/Section';
 import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
+import {Banner} from '@astryxdesign/core/Banner';
+import {Divider} from '@astryxdesign/core/Divider';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {SplitArt, SplitText} from '@/components/Split';
-import {PublicationList} from '@/components/PublicationList';
-import {publications} from '@/content/library';
+import {JumpLinks} from '@/components/JumpLinks';
+import {
+  BookShelf,
+  GuideShelf,
+  PublicationShelf,
+  VideoShelf,
+} from '@/components/LibraryShelves';
+import {books, guides, videos} from '@/content/library';
 import {pageMetadata} from '@/lib/metadata';
 import {sentenceCase} from '@/lib/text';
 import {getDictionary, getLocale} from '../dictionaries';
@@ -22,25 +31,69 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+/** The section ids the jump links point at. */
+const shelf = {
+  publications: 'publikacije',
+  guides: 'vodici',
+  videos: 'video',
+  books: 'knjige',
+} as const;
+
+/** Who a shelf is for: the audience's icon and name, in its colour. */
+function ShelfFor({audience, label}: {audience: 'parents' | 'kids'; label: string}) {
+  const Icon = audience === 'parents' ? BookOpenTextIcon : GameControllerIcon;
+  return (
+    <HStack
+      gap={2}
+      vAlign="center"
+      style={{color: audience === 'parents' ? 'var(--color-text-info)' : 'var(--color-text-warning)'}}
+    >
+      <Icon aria-hidden size="1.25em" />
+      <Text type="supporting" weight="semibold" style={{color: 'inherit'}}>
+        {label}
+      </Text>
+    </HStack>
+  );
+}
+
+/** A shelf: who it is for and its heading beside what is on it. */
+function Shelf({
+  id,
+  head,
+  children,
+}: {
+  id: string;
+  head: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <Section variant="split-list" id={id}>
+      <SplitText>{head}</SplitText>
+      <SplitArt>{children}</SplitArt>
+    </Section>
+  );
+}
+
 /**
- * Biblioteka: what there is to read, grouped by who it is for. For now
- * that is one shelf, the publications for parents. The design's other
- * shelves (guides for parents; videos and books for kids, under a fold)
- * join once they have entries, and the jump links under the title with
- * them: one shelf needs none. No picture: this page is for finding things.
+ * Biblioteka: what there is to read and watch, grouped by who it is for.
+ * Parents first (publications, then guides, each guide with its own page),
+ * then kids under a fold (videos that play on the page, then books that
+ * open in a new tab). Jump links under the title lead to each shelf. No
+ * picture: this page is for finding things.
  */
 export default async function LibraryPage() {
   const locale = await getLocale();
-  const {library, components} = await getDictionary();
+  const messages = await getDictionary();
+  const {library, kids, components} = messages;
+  const {quickLinks} = components.footer;
+  const hasDemo = [...guides, ...videos, ...books].some((item) => item.demo);
 
-  const rows = publications.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    byline: `${p.author} · ${p.publisher[locale]}`,
-    description: p.description[locale],
-    cover: p.cover,
-    file: p.file,
-  }));
+  const titles = {
+    publications: library.shelves.publications,
+    guides: library.shelves.guides,
+    videos: sentenceCase(kids['videos-title']),
+    books: sentenceCase(kids['ebookstore-title']),
+  };
 
   return (
     <VStack as="article">
@@ -52,26 +105,77 @@ export default async function LibraryPage() {
               {library.subheading}
             </Text>
           </VStack>
+          <JumpLinks
+            label={components.onThisPage}
+            links={[
+              {id: shelf.publications, label: titles.publications},
+              {id: shelf.guides, label: titles.guides},
+              {id: shelf.videos, label: titles.videos},
+              {id: shelf.books, label: titles.books},
+            ]}
+          />
+          {hasDemo ? <Banner status="info" title={library.demo.notice} /> : null}
         </VStack>
       </Section>
 
-      {/* The heading as wide as it needs, the list taking the rest; stacked
-          on phones. */}
-      <Section variant="split-list" id="publikacije">
-        <SplitText>
-          {/* Who the shelf is for, in the parents' teal and icon. */}
-          <HStack gap={2} vAlign="center" style={{color: 'var(--color-text-info)'}}>
-            <BookOpenTextIcon aria-hidden size="1.25em" />
-            <Text type="supporting" weight="semibold" style={{color: 'inherit'}}>
-              {components.footer.quickLinks.parents}
-            </Text>
-          </HStack>
-          <Heading level={2}>{library.shelves.publications}</Heading>
-        </SplitText>
-        <SplitArt>
-          <PublicationList items={rows} readLabel={library.readButton} />
-        </SplitArt>
+      <Shelf
+        id={shelf.publications}
+        head={
+          <>
+            <ShelfFor audience="parents" label={quickLinks.parents} />
+            <Heading level={2}>{titles.publications}</Heading>
+          </>
+        }
+      >
+        <PublicationShelf locale={locale} messages={messages} />
+      </Shelf>
+
+      <Shelf
+        id={shelf.guides}
+        head={
+          <>
+            <ShelfFor audience="parents" label={quickLinks.parents} />
+            <Heading level={2}>{titles.guides}</Heading>
+          </>
+        }
+      >
+        <GuideShelf locale={locale} messages={messages} />
+      </Shelf>
+
+      {/* The kids' half of the library, under a fold in the paper. */}
+      <Section variant="row">
+        <Divider variant="fold" />
       </Section>
+
+      <Shelf
+        id={shelf.videos}
+        head={
+          <>
+            <ShelfFor audience="kids" label={quickLinks.kids} />
+            <Heading level={2}>{titles.videos}</Heading>
+            <Text color="secondary" as="p">
+              {kids['videos-desc']}
+            </Text>
+          </>
+        }
+      >
+        <VideoShelf locale={locale} messages={messages} />
+      </Shelf>
+
+      <Shelf
+        id={shelf.books}
+        head={
+          <>
+            <ShelfFor audience="kids" label={quickLinks.kids} />
+            <Heading level={2}>{titles.books}</Heading>
+            <Text color="secondary" as="p">
+              {kids['ebookstore-desc']}
+            </Text>
+          </>
+        }
+      >
+        <BookShelf locale={locale} messages={messages} />
+      </Shelf>
     </VStack>
   );
 }

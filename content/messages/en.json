@@ -19,8 +19,15 @@
     "readButton": "Read",
     "alt-cover": "Cover image for \"{title}\"",
     "shelves": {
-      "publications": "Publications"
-    }
+      "publications": "Publications",
+      "guides": "Guides for parents"
+    },
+    "demo": {
+      "label": "Demo",
+      "notice": "The guides, videos and books below are demo content: examples shown here until the real ones arrive.",
+      "guideNotice": "This is a demo guide: an example shown here until the real ones arrive."
+    },
+    "playVideo": "Play video: {title}"
   },
   "digital-violence": {
     "heroAlt": "Many angry, sad, or scared faces of bullied people on the internet",

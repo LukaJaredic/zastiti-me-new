@@ -4,7 +4,7 @@ import {VStack} from '@astryxdesign/core/VStack';
 import {Banner} from '@astryxdesign/core/Banner';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {SplitArt, SplitText} from '@/components/Split';
-import {ActivityList} from '@/components/ActivityList';
+import {EntryList} from '@/components/EntryList';
 import {activities} from '@/content/activities';
 import {pageMetadata} from '@/lib/metadata';
 import {formatDate} from '@/lib/text';
@@ -34,7 +34,7 @@ export default async function ActivitiesPage() {
   const rows = activities.map((a) => ({
     slug: a.slug,
     href: `/${locale}/aktivnosti/${a.slug}`,
-    date: formatDate(a.date, locale),
+    meta: formatDate(a.date, locale),
     title: a.title[locale],
     summary: a.summary[locale],
     demoLabel: a.demo ? copy.demo.label : undefined,
@@ -58,7 +58,7 @@ export default async function ActivitiesPage() {
         <SplitArt>
           <VStack gap={4}>
             {hasDemo ? <Banner status="info" title={copy.demo.notice} /> : null}
-            <ActivityList items={rows} />
+            <EntryList items={rows} withPictures />
           </VStack>
         </SplitArt>
       </Section>

@@ -19,8 +19,15 @@
     "readButton": "Čitaj",
     "alt-cover": "Naslovna strana: „{title}”",
     "shelves": {
-      "publications": "Publikacije"
-    }
+      "publications": "Publikacije",
+      "guides": "Vodiči za roditelje"
+    },
+    "demo": {
+      "label": "Demo",
+      "notice": "Vodiči, video snimci i knjige ispod su demo sadržaj: primjeri koji stoje ovdje dok ne stignu pravi.",
+      "guideNotice": "Ovo je demo vodič: primjer koji stoji ovdje dok ne stignu pravi."
+    },
+    "playVideo": "Pusti video: {title}"
   },
   "digital-violence": {
     "heroAlt": "Mnogo ljutitih, tužnih ili uplašenih lica zlostavljanih ljudi na internetu",

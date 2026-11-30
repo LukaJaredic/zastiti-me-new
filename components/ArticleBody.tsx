@@ -1,6 +1,6 @@
 import {VStack} from '@astryxdesign/core/VStack';
 import {Heading, Text} from '@astryxdesign/core/Text';
-import type {Block} from '@/content/activities';
+import type {Block} from '@/content/article';
 
 /**
  * A long text in the reading column (38rem): paragraphs, subheadings and

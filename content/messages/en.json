@@ -498,7 +498,12 @@
   "activities": {
     "pageTitle": "Activities",
     "introLine1": "Explore our range of activities designed to engage and educate children.",
-    "introLine2": "Find resources and tools to help your child learn and grow."
+    "introLine2": "Find resources and tools to help your child learn and grow.",
+    "demo": {
+      "label": "Demo",
+      "notice": "These are demo activities: examples shown here until the real ones arrive.",
+      "articleNotice": "This is a demo activity: an example shown here until the real ones arrive."
+    }
   },
   "rest": {
     "title": "More Resources",

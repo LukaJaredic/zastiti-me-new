@@ -442,9 +442,10 @@ export const zastitiTheme = defineTheme({
       'variant:row': row,
       'variant:split': split,
       'variant:split-lead': splitLead,
-      // Text beside a form (Kontakt, the report page): a split on desktop
-      // only. A form squeezed into half a tablet is too narrow to fill in,
-      // so below desktop it goes under the text at its full width.
+      // Text beside a form (Kontakt, the report page), a sheet of rows
+      // (Aktivnosti) or an article's text: a split on desktop only. Half a
+      // tablet is too narrow to fill in or read, so below desktop it goes
+      // under the text at its full width.
       'variant:split-form': split,
       // A short heading beside a list of long rows (the library's shelves):
       // the heading takes only the width it needs (at most a third of the

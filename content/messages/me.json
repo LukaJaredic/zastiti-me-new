@@ -498,7 +498,12 @@
   "activities": {
     "pageTitle": "Aktivnosti",
     "introLine1": "Istražite našu ponudu aktivnosti osmišljenih za angažovanje i obrazovanje djece.",
-    "introLine2": "Pronađite resurse i alate koji će pomoći vašem djetetu da uči i raste."
+    "introLine2": "Pronađite resurse i alate koji će pomoći vašem djetetu da uči i raste.",
+    "demo": {
+      "label": "Demo",
+      "notice": "Ovo su demo aktivnosti: primjeri koji stoje ovdje dok ne stignu prave.",
+      "articleNotice": "Ovo je demo aktivnost: primjer koji stoji ovdje dok ne stignu prave."
+    }
   },
   "rest": {
     "title": "Dodatni resursi",

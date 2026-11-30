@@ -191,6 +191,7 @@ export default async function LibraryPage() {
                 youtubeId={v.youtubeId}
                 title={v.title}
                 source={v.source}
+                thumbnail={v.thumbnail}
                 playLabel={library.playVideo.replace('{title}', v.title)}
                 demoLabel={demoLabel(v.demo)}
               />
@@ -230,6 +231,7 @@ export default async function LibraryPage() {
                 title={b.title}
                 source={b.source}
                 url={b.url}
+                cover={b.cover}
                 readLabel={library.readButton}
                 demoLabel={demoLabel(b.demo)}
               />

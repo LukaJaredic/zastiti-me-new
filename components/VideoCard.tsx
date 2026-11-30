@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import Image from 'next/image';
 import {PlayIcon} from '@phosphor-icons/react';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Text} from '@astryxdesign/core/Text';
@@ -15,20 +16,23 @@ const frame = {
 } as const;
 
 /**
- * A video that plays on the page. Until it is tapped it is a plain paper
- * frame with a play button: nothing is loaded from YouTube before the
- * visitor asks for it, and then only from youtube-nocookie.com.
+ * A video that plays on the page. Until it is tapped it is its thumbnail
+ * (a file in the site, or plain paper without one) with a play
+ * button: nothing is loaded from YouTube before the visitor asks for it,
+ * and then only from youtube-nocookie.com.
  */
 export function VideoCard({
   youtubeId,
   title,
   source,
+  thumbnail,
   playLabel,
   demoLabel,
 }: {
   youtubeId: string;
   title: string;
   source: string;
+  thumbnail?: {src: string; width: number; height: number};
   /** "Pusti video: {title}", already filled in. */
   playLabel: string;
   demoLabel?: string;
@@ -55,9 +59,22 @@ export function VideoCard({
           variant="answer"
           label={playLabel}
           onClick={() => setIsPlaying(true)}
-          style={{...frame, backgroundColor: 'var(--color-background-muted)'}}
+          style={{...frame, position: 'relative', backgroundColor: 'var(--color-background-muted)'}}
         >
-          <VStack hAlign="center" vAlign="center" style={{width: '100%', height: '100%'}}>
+          {thumbnail ? (
+            <Image
+              src={thumbnail.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 360px, (min-width: 600px) 50vw, 100vw"
+              style={{objectFit: 'cover'}}
+            />
+          ) : null}
+          <VStack
+            hAlign="center"
+            vAlign="center"
+            style={{position: 'relative', width: '100%', height: '100%'}}
+          >
             <VStack
               hAlign="center"
               vAlign="center"

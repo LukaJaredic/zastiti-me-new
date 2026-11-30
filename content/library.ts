@@ -253,6 +253,12 @@ export type Video = {
   title: string;
   /** Who made it. */
   source: string;
+  /**
+   * The video's thumbnail, a file in public/images/library/video/, so the
+   * page asks nothing of YouTube before the visitor taps play. Without one
+   * the frame is plain paper.
+   */
+  thumbnail?: {src: string; width: number; height: number};
   demo?: boolean;
 };
 
@@ -261,12 +267,14 @@ export const videos: Video[] = [
     youtubeId: 'gL4_Nkqsods',
     title: '#BirajmoStaGledamo: Djeca i putem medija stvaraju sliku o sebi',
     source: 'UNICEF Montenegro',
+    thumbnail: {src: '/images/library/video/gL4_Nkqsods.webp', width: 640, height: 360},
     demo: true,
   },
   {
     youtubeId: 'Ub8tefWs7U4',
     title: 'Hanni and the Magic Window',
     source: 'UK Safer Internet Centre',
+    thumbnail: {src: '/images/library/video/Ub8tefWs7U4.webp', width: 640, height: 360},
     demo: true,
   },
 ];
@@ -278,6 +286,8 @@ export type Book = {
   title: string;
   source: string;
   url: string;
+  /** A 3:4 cover in public/images/library/; without one, a paper slip. */
+  cover?: {src: string; width: number; height: number};
   demo?: boolean;
 };
 
@@ -287,6 +297,8 @@ export const books: Book[] = [
     title: 'Digiduck’s Big Decision',
     source: 'Childnet',
     url: 'https://www.childnet.com/wp-content/uploads/2021/11/DigiDuck-eBook.pdf',
+    // The book's first page.
+    cover: {src: '/images/library/digiduck.webp', width: 288, height: 384},
     demo: true,
   },
   {
@@ -294,6 +306,8 @@ export const books: Book[] = [
     title: 'Hanni and the Magic Window',
     source: 'Childnet',
     url: 'https://www.childnet.com/blog/take-an-adventure-through-online-safety-with-our-new-book-hanni-and-the-magic-window/',
+    // Childnet's cover picture is a two-page spread: its left half.
+    cover: {src: '/images/library/hanni.webp', width: 288, height: 384},
     demo: true,
   },
 ];

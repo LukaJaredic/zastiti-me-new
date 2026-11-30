@@ -77,7 +77,11 @@ These are the rules the code relies on. Breaking one needs a discussion and an u
 
 ### Not found
 
-`app/[locale]/layout.tsx` is the root layout, and a `not-found.tsx` inside `[locale]` renders a broken error shell (tested on Next 16.4.6). Instead, `experimental.globalNotFound` is on, and `app/global-not-found.tsx` serves every 404: unmatched URLs and `notFound()` calls alike. It bypasses the layout, so it loads its own fonts, CSS and providers. It can't know the locale, so it shows Montenegrin and English together with links to `/me` and `/en`.
+The 404 is a page like the others: the site's header and footer, in the address's language. `app/[locale]/not-found.tsx` renders it (`components/NotFound.tsx`, the design canvas's 404 page: an inner page's opening row beside the cut-paper child looking for a missing puzzle piece, `public/images/not-found/`), for every `notFound()` in a page, such as an unknown activity.
+
+- **Unknown addresses under `/me` or `/en`** reach the catch-all route `app/[locale]/[...missing]/page.tsx`, which gives the page its 404 title and `noindex`, reads the address inside Suspense and then calls `notFound()`. It exports `instant = false`, because the layout's header and footer read the address to mark the current link and an unknown address is only known at request time.
+- **The status is 200, not 404.** With Cache Components Next builds a shared shell for the catch-all, and a `notFound()` outside Suspense breaks that build ("client rendering was requested outside a Suspense boundary"; `generateStaticParams` doesn't help, `dynamicParams = false` isn't allowed). Inside Suspense it runs after streaming starts, and Next then answers 200 with `noindex`, as it documents. A real 404 status would need the proxy to know every valid address.
+- **Addresses without a language** (the proxy skips anything that looks like a file, such as `/nema.pdf`) match `[locale]` with a wrong language; `getLocale()` in `app/[locale]/dictionaries.ts` redirects them to `/me/404`, Montenegrin being the default (the site never guesses from the browser). `app/global-not-found.tsx` does the same for anything else that reaches it.
 - **Long-form articles:** keep bodies as short paragraphs in the collection. When an article needs real formatting (headings, lists, embedded images), add `@next/mdx` and store `content/<collection>/<slug>.<locale>.mdx`. Do it once, for all articles.
 - **Images** go in `public/images/<collection>/<slug>.webp` and render through `next/image` with real `alt` text in both locales.
 

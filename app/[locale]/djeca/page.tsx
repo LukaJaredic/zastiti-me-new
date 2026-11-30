@@ -254,7 +254,7 @@ export default async function KidsPage() {
             />
           </SplitText>
           <SplitArt>
-            <VideoShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
+            <VideoShelf audience="kids" locale={locale} messages={dictionary} limit={doorShelfSize} />
           </SplitArt>
         </Section>
       ) : null}

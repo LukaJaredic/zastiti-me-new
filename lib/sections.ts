@@ -11,6 +11,7 @@ export const sections = {
     advice: 'savjeti',
     publications: 'publikacije',
     guides: 'vodici',
+    videos: 'video',
   },
   kids: {
     violence: 'nasilje',
@@ -24,6 +25,7 @@ export const sections = {
   library: {
     publications: 'publikacije',
     guides: 'vodici',
+    parentVideos: 'video-za-roditelje',
     videos: 'video',
     books: 'knjige',
   },

@@ -14,6 +14,7 @@ import {
   GuideShelf,
   PublicationShelf,
   VideoShelf,
+  shelfHas,
 } from '@/components/LibraryShelves';
 import {books, guides, videos} from '@/content/library';
 import {pageMetadata} from '@/lib/metadata';
@@ -72,7 +73,8 @@ function Shelf({
 
 /**
  * Biblioteka: what there is to read and watch, grouped by who it is for.
- * Parents first (publications, then guides, each guide with its own page),
+ * Parents first (publications, then guides, each guide with its own page,
+ * then the parents' videos),
  * then kids under a fold (videos that play on the page, then books that
  * open in a new tab). Jump links under the title lead to each shelf. No
  * picture: this page is for finding things.
@@ -87,6 +89,7 @@ export default async function LibraryPage() {
   const titles = {
     publications: library.shelves.publications,
     guides: library.shelves.guides,
+    parentVideos: library.shelves.parentVideos,
     videos: sentenceCase(kids['videos-title']),
     books: sentenceCase(kids['ebookstore-title']),
   };
@@ -106,6 +109,9 @@ export default async function LibraryPage() {
             links={[
               {id: shelf.publications, label: titles.publications},
               {id: shelf.guides, label: titles.guides},
+              ...(shelfHas.parentVideos
+                ? [{id: shelf.parentVideos, label: titles.parentVideos}]
+                : []),
               {id: shelf.videos, label: titles.videos},
               {id: shelf.books, label: titles.books},
             ]}
@@ -138,6 +144,20 @@ export default async function LibraryPage() {
         <GuideShelf locale={locale} messages={messages} />
       </Shelf>
 
+      {shelfHas.parentVideos ? (
+        <Shelf
+          id={shelf.parentVideos}
+          head={
+            <>
+              <ShelfFor audience="parents" label={quickLinks.parents} />
+              <Heading level={2}>{titles.parentVideos}</Heading>
+            </>
+          }
+        >
+          <VideoShelf audience="parents" locale={locale} messages={messages} />
+        </Shelf>
+      ) : null}
+
       {/* The kids' half of the library, under a fold in the paper. */}
       <Section variant="row">
         <Divider variant="fold" />
@@ -155,7 +175,7 @@ export default async function LibraryPage() {
           </>
         }
       >
-        <VideoShelf locale={locale} messages={messages} />
+        <VideoShelf audience="kids" locale={locale} messages={messages} />
       </Shelf>
 
       <Shelf

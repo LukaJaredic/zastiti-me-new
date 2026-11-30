@@ -21,6 +21,7 @@ import {JumpLinks} from '@/components/JumpLinks';
 import {
   GuideShelf,
   PublicationShelf,
+  VideoShelf,
   ViewMore,
   doorShelfSize,
   shelfHas,
@@ -261,8 +262,8 @@ export default async function ParentsPage() {
         </Section>
       ))}
 
-      {/* From the library, as on the kids' door: the publications, then
-          the guides, two of each, with the way to the rest of the shelf.
+      {/* From the library, as on the kids' door: the publications, the
+          guides and the parents' videos, two of each, with the way to the rest of the shelf.
           Below desktop the list goes under the text, at full width. */}
       <Section id={sections.publications} variant="split-form">
         <SplitText>
@@ -292,6 +293,21 @@ export default async function ParentsPage() {
           </SplitText>
           <SplitArt>
             <GuideShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
+          </SplitArt>
+        </Section>
+      ) : null}
+      {shelfHas.parentVideos ? (
+        <Section id={sections.videos} variant="split-form">
+          <SplitText>
+            <Heading level={2}>{library.shelves.parentVideos}</Heading>
+            <ViewMore
+              href={`/${locale}/biblioteka#${shelf.parentVideos}`}
+              label={rest['view-more']}
+              shelf={library.shelves.parentVideos}
+            />
+          </SplitText>
+          <SplitArt>
+            <VideoShelf audience="parents" locale={locale} messages={dictionary} limit={doorShelfSize} />
           </SplitArt>
         </Section>
       ) : null}

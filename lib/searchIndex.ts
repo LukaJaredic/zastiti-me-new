@@ -1,7 +1,7 @@
 import {activities} from '@/content/activities';
 import type {Block} from '@/content/article';
 import {glossary, hasGlossary} from '@/content/glossary';
-import {books, guides, publications, videos} from '@/content/library';
+import {books, guides, publications, videos, videosFor} from '@/content/library';
 import {partners} from '@/content/partners';
 import {team} from '@/content/team';
 import {glossaryPath, sosPath} from '@/components/siteNav';
@@ -272,6 +272,16 @@ function pages(locale: Locale, m: Messages): Page[] {
           title: library.shelves.guides,
           text: list([m.rest.techGuides, m.rest.legalAdvice, m.rest.psychSupport]),
         },
+        // Only while the shelf is on the page (it has videos).
+        ...(videosFor('parents').length > 0
+          ? [
+              {
+                id: sections.library.parentVideos,
+                title: library.shelves.parentVideos,
+                text: list(videosFor('parents').map((v) => v.title)),
+              },
+            ]
+          : []),
         {
           id: sections.library.videos,
           title: sentenceCase(kids['videos-title']),
@@ -407,8 +417,8 @@ const publicationEntries: Source = (locale, m) =>
     href: `/biblioteka#${p.slug}`,
     kind: m.search.kinds.publication,
     title: p.title,
-    text: p.description[locale],
-    more: all(p.author, p.publisher[locale]),
+    text: p.description?.[locale] ?? p.publisher[locale],
+    more: all(p.author ?? '', p.publisher[locale]),
   }));
 
 const guideEntries: Source = (locale, m) =>
@@ -426,6 +436,8 @@ const videoEntries: Source = (locale, m) =>
     kind: kindOf(m.search.kinds.video, m, v.demo),
     title: v.title,
     text: v.source,
+    // The shelf it is on, so "video za roditelje" finds the parents' ones.
+    more: v.audience === 'parents' ? m.library.shelves.parentVideos : sentenceCase(m.kids['videos-title']),
   }));
 
 const bookEntries: Source = (locale, m) =>

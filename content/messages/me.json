@@ -20,11 +20,12 @@
     "alt-cover": "Naslovna strana: „{title}”",
     "shelves": {
       "publications": "Publikacije",
-      "guides": "Vodiči za roditelje"
+      "guides": "Vodiči za roditelje",
+      "parentVideos": "Video za roditelje"
     },
     "demo": {
       "label": "Demo",
-      "notice": "Vodiči, video snimci i knjige ispod su demo sadržaj: primjeri koji stoje ovdje dok ne stignu pravi.",
+      "notice": "Vodiči i knjige ispod su demo sadržaj: primjeri koji stoje ovdje dok ne stignu pravi.",
       "guideNotice": "Ovo je demo vodič: primjer koji stoji ovdje dok ne stignu pravi."
     },
     "playVideo": "Pusti video: {title}"

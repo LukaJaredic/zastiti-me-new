@@ -80,6 +80,8 @@ const doorLayout = {
   '--door-text-max': '42%',
   '--door-art-width': '100%',
   '--door-art-side': 'stretch',
+  // The door transition repeats these crops (app/globals.css, "The
+  // picture"): change them there too.
   '--door-art-position': 'right 35%',
   '--door-art-mask': 'none',
 } as const;

@@ -165,6 +165,14 @@ const sheetCell = {
   boxShadow: 'inset 1px 0 0 var(--color-border), inset 0 1px 0 var(--color-border)',
 } as const;
 
+// A split whose text is a short heading (Section `split-list`): the text
+// column fits its content, up to a third of the row, and the list grows
+// into the rest.
+const splitList = {
+  ...split,
+  gridTemplateColumns: 'fit-content(33%) minmax(0, 1fr)',
+} as const;
+
 // Tablets: equal halves, 32px apart.
 const halves = {
   paddingBlock: 'var(--spacing-8)',
@@ -438,6 +446,11 @@ export const zastitiTheme = defineTheme({
       // only. A form squeezed into half a tablet is too narrow to fill in,
       // so below desktop it goes under the text at its full width.
       'variant:split-form': split,
+      // A short heading beside a list of long rows (the library's shelves):
+      // the heading takes only the width it needs (at most a third of the
+      // column), the list takes the rest. Side by side down to tablets,
+      // stacked on phones.
+      'variant:split-list': splitList,
       // An inner page's first row fills the desktop screen under the header,
       // text and picture centred on each other. svh, like the doors.
       'variant:split-lead-hero': {
@@ -810,6 +823,10 @@ export const zastitiTheme = defineTheme({
               'variant:split': halves,
               'variant:split-lead': halves,
               'variant:split-form': {...stacked, paddingBlock: 'var(--spacing-8)'},
+              'variant:split-list': {
+                paddingBlock: 'var(--spacing-8)',
+                columnGap: 'var(--spacing-8)',
+              },
               'variant:split-lead-hero': {...halves, minHeight: '0'},
               'variant:split-lead-hero-flip': {...halves, minHeight: '0'},
             },
@@ -827,6 +844,7 @@ export const zastitiTheme = defineTheme({
               'variant:split': stacked,
               'variant:split-lead': stacked,
               'variant:split-form': stacked,
+              'variant:split-list': stacked,
               'variant:split-lead-hero': {...stacked, minHeight: '0'},
               'variant:split-lead-hero-flip': {...stacked, minHeight: '0'},
               'variant:band-muted': {marginBlockStart: 'var(--spacing-6)'},

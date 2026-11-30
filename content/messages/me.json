@@ -18,25 +18,8 @@
     "subheading": "Elektronske publikacije o zaštiti od digitalnog nasilja dostupne za čitanje",
     "readButton": "Čitaj",
     "alt-cover": "Naslovna strana: „{title}”",
-    "publications": {
-      "digitalnoNasilje": {
-        "title": "DIGITALNO NASILJE",
-        "author": "Bojana Dinić",
-        "publisher": "Filozofski fakultet u Novom Sadu, 2022",
-        "description": "Priručnik o fenomenu digitalnog nasilja sa analizom oblika, posljedica i strategija prevazilaženja."
-      },
-      "vodicZaPrevenciju": {
-        "title": "VODIČ ZA PREVENCIJU RIZIČNE UPOTREBE DRUŠTVENIH MREŽA",
-        "author": "Bojana Dinić",
-        "publisher": "Filozofski fakultet u Novom Sadu, 2021",
-        "description": "Praktični vodič za roditelje i nastavnike o prevenciji rizičnog ponašanja."
-      },
-      "rizicnaUpotreba": {
-        "title": "RIZIČNA UPOTREBA DRUŠTVENIH MREŽA KOD ADOLESCENATA",
-        "author": "Bojana Dinić et al.",
-        "publisher": "Filozofski fakultet u Novom Sadu, 2021",
-        "description": "Studija o uzrocima i efektima prekomjerne upotrebe društvenih mreža kod mladih."
-      }
+    "shelves": {
+      "publications": "Publikacije"
     }
   },
   "digital-violence": {

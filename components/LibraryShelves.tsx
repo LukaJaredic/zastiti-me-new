@@ -39,8 +39,8 @@ export function PublicationShelf({locale, messages, limit}: ShelfProps) {
       items={publications.slice(0, limit).map((p) => ({
         slug: p.slug,
         title: p.title,
-        byline: `${p.author} · ${p.publisher[locale]}`,
-        description: p.description[locale],
+        byline: [p.author, p.publisher[locale]].filter(Boolean).join(' · '),
+        description: p.description?.[locale],
         cover: p.cover,
         file: p.file,
       }))}

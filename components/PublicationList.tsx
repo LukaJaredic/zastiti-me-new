@@ -10,9 +10,9 @@ import {Text} from '@astryxdesign/core/Text';
 export type PublicationRow = {
   slug: string;
   title: string;
-  /** "Author · publisher, year" */
+  /** "Author · publisher, year", or the publisher alone */
   byline: string;
-  description: string;
+  description?: string;
   cover?: {src: string; width: number; height: number};
   file?: string;
 };
@@ -27,9 +27,29 @@ const coverSize = {
 
 /**
  * The cover, or a plain paper slip with a book where there is no cover
- * file. Either way it is decoration: the title beside it says the same.
+ * file. A landscape cover would lose its title to a book-shaped crop, so it
+ * sits whole on the slip instead. Either way it is decoration: the title
+ * beside it says the same.
  */
 function Cover({cover}: {cover?: PublicationRow['cover']}) {
+  if (cover && cover.width > cover.height) {
+    return (
+      <VStack
+        aria-hidden
+        vAlign="center"
+        style={{...coverSize, backgroundColor: 'var(--color-background-muted)', overflow: 'hidden'}}
+      >
+        <Image
+          src={cover.src}
+          alt=""
+          width={cover.width}
+          height={cover.height}
+          sizes="72px"
+          style={{width: '100%', height: 'auto', boxShadow: 'var(--shadow-low)'}}
+        />
+      </VStack>
+    );
+  }
   if (cover) {
     return (
       <Image
@@ -70,11 +90,13 @@ function RowBody({item, action}: {item: PublicationRow; action?: ReactNode}) {
             {item.title}
           </Text>
           <Text type="supporting">{item.byline}</Text>
-          <VStack paddingBlockStart={1}>
-            <Text color="secondary" as="p">
-              {item.description}
-            </Text>
-          </VStack>
+          {item.description && (
+            <VStack paddingBlockStart={1}>
+              <Text color="secondary" as="p">
+                {item.description}
+              </Text>
+            </VStack>
+          )}
         </VStack>
         {action}
       </HStack>

@@ -2,16 +2,18 @@ import type {Locale} from '@/lib/i18n';
 import type {Block} from './article';
 
 /**
- * The library's publications for parents (Biblioteka), newest first. The
- * text is the approved copy from the old site, with its all-caps titles in
- * sentence case. Titles stay in the original in both languages, matching
- * the covers and the PDFs.
+ * The library's publications for parents (Biblioteka): the three the
+ * client sent in November 2026 first, then the old site's three, newest
+ * first. The text is the approved copy, with all-caps titles in sentence
+ * case. Titles stay in the original in both languages, matching the covers
+ * and the PDFs.
  *
  * `cover` is a file in public/images/library/; a publication without one
- * shows a plain paper slip. `file` is where the row opens the publication:
- * the publisher's own copy on the digital library of the Faculty of
- * Philosophy in Novi Sad (linked, not copied here). A publication without
- * one is a plain row.
+ * shows a plain paper slip. `file` is where the row opens the publication,
+ * linked, not copied here: for the client's three, the publisher's copy
+ * the client named; for the old site's, the publisher's own copy on the digital library
+ * of the Faculty of Philosophy in Novi Sad. A publication without one is a
+ * plain row.
  */
 
 type Localized = Record<Locale, string>;
@@ -20,14 +22,53 @@ export type Publication = {
   slug: string;
   /** The original title: the books are only in Serbian, so English keeps it. */
   title: string;
-  author: string;
+  /** Left out where the publisher names no author. */
+  author?: string;
   publisher: Localized;
-  description: Localized;
+  /** Left out where the client sent none. */
+  description?: Localized;
   cover?: {src: string; width: number; height: number};
   file?: string;
 };
 
 export const publications: Publication[] = [
+  {
+    slug: 'razumijevanje-digitalnog-nasilja',
+    title: 'Razumijevanje digitalnog nasilja',
+    author: 'Branko Džakula',
+    publisher: {
+      me: 'Centar za građansko obrazovanje (CGO), 2025',
+      en: 'Centre for Civic Education (CGO), 2025',
+    },
+    // The brochure is landscape: this is the half of its cover with the title.
+    cover: {src: '/images/library/razumijevanje-digitalnog-nasilja.webp', width: 288, height: 410},
+    file: 'https://media.cgo-cce.org/2025/09/Brosura_digitalno-nasilje.pdf',
+  },
+  {
+    slug: 'sta-je-digitalno-nasilje',
+    title: 'Šta je digitalno nasilje i kako da ga zaustavimo?',
+    publisher: {me: 'UNICEF', en: 'UNICEF'},
+    // The publisher's own subtitle, from its Serbian and English pages.
+    description: {
+      me: '10 stvari koje adolescenti i mladi žele da znaju o nasilju na internetu',
+      en: '10 things teens want to know about cyberbullying',
+    },
+    // A web page, not a PDF, so there is no cover.
+    file: 'https://www.unicef.org/serbia/zaustavimo-digitalno-nasilje',
+  },
+  {
+    slug: 'sta-je-seksualno-zlostavljanje',
+    title: 'Dakle, što je to seksualno zlostavljanje?',
+    author: 'Jovana Bujišić',
+    publisher: {
+      me: 'Savjet Evrope, 2020',
+      en: 'Council of Europe, 2020',
+    },
+    // Landscape, with the title across it: shown whole on the paper slip.
+    cover: {src: '/images/library/sta-je-seksualno-zlostavljanje.webp', width: 288, height: 192},
+    // The PDF itself, which the gov.me article the client named links to.
+    file: 'https://rm.coe.int/translation-so-this-is-sexual-abuse-mon/16809ee4fd',
+  },
   {
     slug: 'digitalno-nasilje',
     title: 'Digitalno nasilje',

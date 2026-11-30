@@ -12,7 +12,13 @@ import {DoorPicture} from '@/components/DoorPicture';
 import {GlossedText} from '@/components/GlossedText';
 import {IconList} from '@/components/IconList';
 import {JumpLinks} from '@/components/JumpLinks';
-import {BookShelf, VideoShelf, ViewMore, shelfHas} from '@/components/LibraryShelves';
+import {
+  BookShelf,
+  VideoShelf,
+  ViewMore,
+  doorShelfSize,
+  shelfHas,
+} from '@/components/LibraryShelves';
 import {Questions} from '@/components/Questions';
 import {Quiz} from '@/components/Quiz';
 import {ReportLinks} from '@/components/ReportLinks';
@@ -238,7 +244,7 @@ export default async function KidsPage() {
       </Section>
 
       {/* From the library, after the quiz: videos to watch, then books to
-          read, each only once the library has some. Below desktop the
+          read, two of each, each only once the library has some. Below desktop the
           cards go under the text, at full width. */}
       {shelfHas.videos ? (
         <Section id={sections.videos} variant="split-form">
@@ -254,7 +260,7 @@ export default async function KidsPage() {
             />
           </SplitText>
           <SplitArt>
-            <VideoShelf locale={locale} messages={dictionary} />
+            <VideoShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
           </SplitArt>
         </Section>
       ) : null}
@@ -272,7 +278,7 @@ export default async function KidsPage() {
             />
           </SplitText>
           <SplitArt>
-            <BookShelf locale={locale} messages={dictionary} />
+            <BookShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
           </SplitArt>
         </Section>
       ) : null}

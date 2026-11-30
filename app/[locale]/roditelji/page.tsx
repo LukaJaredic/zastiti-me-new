@@ -18,7 +18,13 @@ import {GlossedText} from '@/components/GlossedText';
 import {IconList} from '@/components/IconList';
 import {Illustration} from '@/components/Illustration';
 import {JumpLinks} from '@/components/JumpLinks';
-import {GuideShelf, PublicationShelf, ViewMore, shelfHas} from '@/components/LibraryShelves';
+import {
+  GuideShelf,
+  PublicationShelf,
+  ViewMore,
+  doorShelfSize,
+  shelfHas,
+} from '@/components/LibraryShelves';
 import {ReportLinks} from '@/components/ReportLinks';
 import {sosPath} from '@/components/siteNav';
 import {pageMetadata} from '@/lib/metadata';
@@ -82,7 +88,8 @@ const sections = {
   emergency: 'hitno',
   report: 'prijava',
   advice: 'savjeti',
-  library: 'biblioteka',
+  publications: 'publikacije',
+  guides: 'vodici',
 } as const;
 
 /**
@@ -166,7 +173,7 @@ export default async function ParentsPage() {
                   {id: sections.emergency, label: emergencyTitle},
                   {id: sections.report, label: report.reportSectionTitle},
                   {id: sections.advice, label: adviceTitle},
-                  {id: sections.library, label: libraryTitle},
+                  {id: sections.publications, label: libraryTitle},
                 ]}
               />
             </VStack>
@@ -258,24 +265,40 @@ export default async function ParentsPage() {
         </Section>
       ))}
 
-      {/* What there is to read for parents, from the library: the
-          publications, then the guides. The list goes under the text below
-          desktop, where half the width is too narrow for a row. */}
-      <Section id={sections.library} variant="split-form">
+      {/* From the library, as on the kids' door: the publications, then
+          the guides, two of each, with the way to the rest of the shelf.
+          Below desktop the list goes under the text, at full width. */}
+      <Section id={sections.publications} variant="split-form">
         <SplitText>
-          <Heading level={2}>{libraryTitle}</Heading>
+          <Heading level={2}>{library.shelves.publications}</Heading>
           <Text color="secondary" as="p">
             {library.subheading}
           </Text>
-          <ViewMore href={`/${locale}/biblioteka`} label={rest['view-more']} shelf={libraryTitle} />
+          <ViewMore
+            href={`/${locale}/biblioteka#publikacije`}
+            label={rest['view-more']}
+            shelf={library.shelves.publications}
+          />
         </SplitText>
         <SplitArt>
-          <VStack gap={6}>
-            <PublicationShelf locale={locale} messages={dictionary} />
-            {shelfHas.guides ? <GuideShelf locale={locale} messages={dictionary} /> : null}
-          </VStack>
+          <PublicationShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
         </SplitArt>
       </Section>
+      {shelfHas.guides ? (
+        <Section id={sections.guides} variant="split-form">
+          <SplitText>
+            <Heading level={2}>{library.shelves.guides}</Heading>
+            <ViewMore
+              href={`/${locale}/biblioteka#vodici`}
+              label={rest['view-more']}
+              shelf={library.shelves.guides}
+            />
+          </SplitText>
+          <SplitArt>
+            <GuideShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
+          </SplitArt>
+        </Section>
+      ) : null}
 
       {/* The app, on the door's own colour. */}
       <Section variant="band-brand" paddingBlock={10} paddingInline={0}>

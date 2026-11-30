@@ -20,16 +20,21 @@ import type {Locale} from '@/lib/i18n';
  * itself, so the pages only place it.
  */
 
-type ShelfProps = {locale: Locale; messages: Messages};
+type ShelfProps = {
+  locale: Locale;
+  messages: Messages;
+  /** Show only the first few (a door shows two, then "Pogledaj više"). */
+  limit?: number;
+};
 
 const demoLabel = (messages: Messages, isDemo?: boolean) =>
   isDemo ? messages.library.demo.label : undefined;
 
-export function PublicationShelf({locale, messages}: ShelfProps) {
+export function PublicationShelf({locale, messages, limit}: ShelfProps) {
   return (
     <PublicationList
       readLabel={messages.library.readButton}
-      items={publications.map((p) => ({
+      items={publications.slice(0, limit).map((p) => ({
         slug: p.slug,
         title: p.title,
         byline: `${p.author} · ${p.publisher[locale]}`,
@@ -41,10 +46,10 @@ export function PublicationShelf({locale, messages}: ShelfProps) {
   );
 }
 
-export function GuideShelf({locale, messages}: ShelfProps) {
+export function GuideShelf({locale, messages, limit}: ShelfProps) {
   return (
     <EntryList
-      items={guides.map((g) => ({
+      items={guides.slice(0, limit).map((g) => ({
         slug: g.slug,
         href: `/${locale}/biblioteka/vodici/${g.slug}`,
         meta: messages.rest[g.topic],
@@ -56,7 +61,7 @@ export function GuideShelf({locale, messages}: ShelfProps) {
   );
 }
 
-export function VideoShelf({messages}: ShelfProps) {
+export function VideoShelf({messages, limit}: ShelfProps) {
   return (
     <VStack
       as="ul"
@@ -66,7 +71,7 @@ export function VideoShelf({messages}: ShelfProps) {
         columnGap: 'var(--spacing-8)',
       })}
     >
-      {videos.map((v) => (
+      {videos.slice(0, limit).map((v) => (
         <VStack as="li" key={v.youtubeId}>
           <VideoCard
             youtubeId={v.youtubeId}
@@ -82,7 +87,7 @@ export function VideoShelf({messages}: ShelfProps) {
   );
 }
 
-export function BookShelf({messages}: ShelfProps) {
+export function BookShelf({messages, limit}: ShelfProps) {
   return (
     <VStack
       as="ul"
@@ -97,7 +102,7 @@ export function BookShelf({messages}: ShelfProps) {
         gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 9rem), 1fr))',
       }}
     >
-      {books.map((b) => (
+      {books.slice(0, limit).map((b) => (
         <VStack as="li" key={b.slug}>
           <BookCard
             title={b.title}
@@ -131,6 +136,12 @@ export function ViewMore({href, label, shelf}: {href: string; label: string; she
     </HStack>
   );
 }
+
+/**
+ * How many items a door shows from each shelf, so its "Pogledaj više" has
+ * more behind it. The library page shows them all.
+ */
+export const doorShelfSize = 2;
 
 /** Whether a door has anything to show from a shelf. */
 export const shelfHas = {

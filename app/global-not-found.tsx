@@ -3,24 +3,22 @@ import {Onest} from 'next/font/google';
 import './globals.css';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import {ArrowLeftIcon, WarningCircleIcon} from '@phosphor-icons/react/dist/ssr';
+import {WarningCircleIcon} from '@phosphor-icons/react/dist/ssr';
 import {Section} from '@astryxdesign/core/Section';
 import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Divider} from '@astryxdesign/core/Divider';
-import {Heading, Text} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
 import {Logo} from '@/components/Logo';
-import {Illustration} from '@/components/Illustration';
-import {SplitArt, SplitText} from '@/components/Split';
+import {NotFound} from '@/components/NotFound';
 import {sosPath} from '@/components/siteNav';
 import {sentenceCase} from '@/lib/text';
 import me from '@/content/messages/me.json';
-import en from '@/content/messages/en.json';
 import {Providers} from './providers';
 
-// This page bypasses app/[locale]/layout.tsx, so it loads its own fonts, CSS
-// and providers. It can't know the locale, so it shows both languages.
+// Every page answers under /me or /en, and app/[locale]/not-found.tsx is the
+// real 404, with the site's header, footer and language. This one is only
+// for what the proxy lets through without a language (a missing file, say):
+// it bypasses app/[locale]/layout.tsx, so it loads its own fonts, CSS and
+// providers, and it shows Montenegrin, the default language.
 const onest = Onest({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-onest',
@@ -28,26 +26,16 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
-  title: `${me['not-found'].title} · ${sentenceCase(en['not-found'].title)}`,
-  robots: {index: false},
+  title: `${sentenceCase(me['not-found'].title)} – ${me.components.header.siteName}`,
 };
 
-/**
- * The one 404 page (design canvas: 404). A cut-down header strip, the logo
- * home and "Prijavi nasilje", so reporting stays one tap away; no menu or
- * footer, which would need a language. Then the opening row of an inner
- * page: Montenegrin first with the main action, English under a fold in its
- * own language, beside the cut-paper child looking for the missing piece.
- */
 export default function GlobalNotFound() {
-  const nf = me['not-found'];
-  const enNf = en['not-found'];
-
   return (
     <html lang="sr-Latn-ME" className={onest.variable}>
       <body>
         <Providers>
           <VStack style={{minHeight: '100svh'}}>
+            {/* The header strip without the menu, which needs the layout. */}
             <VStack as="header">
               <Section variant="strip">
                 <Logo name={me.components.header.logoAlt} href="/me" />
@@ -61,55 +49,7 @@ export default function GlobalNotFound() {
               </Section>
             </VStack>
             <VStack as="main">
-              <Section variant="split-lead-hero">
-                <SplitText centred>
-                  <Text weight="semibold" color="accent">
-                    404
-                  </Text>
-                  <Heading level={1}>{nf.title}</Heading>
-                  <Text color="secondary" as="p">
-                    {nf.description}
-                  </Text>
-                  <HStack paddingBlockStart={2}>
-                    <Button
-                      variant="primary"
-                      size="lg"
-                      href="/me"
-                      label={nf.backToHome}
-                      icon={<ArrowLeftIcon aria-hidden size="1.25em" />}
-                    />
-                  </HStack>
-                  {/* The same in English, under a fold. */}
-                  <VStack gap={3} paddingBlockStart={4}>
-                    <Divider variant="fold" />
-                    <VStack paddingBlockStart={2}>
-                      <Heading level={2}>
-                        <span lang="en">{sentenceCase(enNf.title)}</span>
-                      </Heading>
-                    </VStack>
-                    <Text color="secondary" as="p">
-                      <span lang="en">{enNf.description}</span>
-                    </Text>
-                    <HStack paddingBlockStart={2}>
-                      <Button
-                        variant="secondary"
-                        href="/en"
-                        label={sentenceCase(enNf.backToHome)}
-                        icon={<ArrowLeftIcon aria-hidden size="1.25em" />}
-                      />
-                    </HStack>
-                  </VStack>
-                </SplitText>
-                <SplitArt centred>
-                  <Illustration
-                    src="/images/not-found/slagalica.webp"
-                    alt=""
-                    width={900}
-                    height={960}
-                    priority
-                  />
-                </SplitArt>
-              </Section>
+              <NotFound copy={me['not-found']} homeHref="/me" />
             </VStack>
           </VStack>
         </Providers>

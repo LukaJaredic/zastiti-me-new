@@ -2,13 +2,17 @@
 
 import {useEffect, useRef, useState, type RefObject} from 'react';
 import {MagnifyingGlassIcon} from '@phosphor-icons/react';
+import {Button} from '@astryxdesign/core/Button';
+import {HStack} from '@astryxdesign/core/HStack';
+import {Icon} from '@astryxdesign/core/Icon';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import type {Locale} from '@/lib/i18n';
 import {findEntries, opening, type SearchEntry} from '@/lib/search';
 import {EntryList} from './EntryList';
-import {TopSheet, type TopSheetContent} from './TopSheet';
+import {SheetScroll, TopSheet, type TopSheetContent} from './TopSheet';
+import {phoneBarEnd} from './siteNav';
 
 export type SearchContent = TopSheetContent & {
   label: string;
@@ -18,6 +22,9 @@ export type SearchContent = TopSheetContent & {
   empty: string;
   failed: string;
 };
+
+/** The reading column, centred in the sheet: the field and the results share it. */
+const column = {maxWidth: '38rem', marginInline: 'auto'} as const;
 
 /** The best matches only: a longer list is a reason to type another word. */
 const maxShown = 8;
@@ -44,8 +51,16 @@ function loadIndex(locale: Locale): Promise<SearchEntry[]> {
 
 /**
  * The site search, in the header's paper sheet (TopSheet) at every width:
- * one field, and under it the best matches as links, each saying what it
- * is. It finds pages, their sections, the kids' questions, everything in
+ * one field, which stays in place, and under it the best matches as links,
+ * each saying what it is, scrolling when they don't fit.
+ *
+ * On phones and tablets the room above the keyboard is what there is, so
+ * the sheet has no first row of its own there (TopSheet's `barOnPhones`):
+ * it starts with the field, the close button beside it where the header
+ * has its menu button. Dragging the results puts the keyboard away, and
+ * on phones a result's title and text are a size smaller and two lines at
+ * most each (data-search-results, app/globals.css). This is the one place SOS is out of sight, by the
+ * owner's decision: it is back as soon as the search closes. It finds pages, their sections, the kids' questions, everything in
  * the library, the activities and the glossary (lib/searchIndex.ts), and
  * runs in the browser: nothing typed here is sent anywhere.
  *
@@ -92,6 +107,7 @@ export function SearchSheet({
       label={content.label}
       isOpen={isOpen}
       focusesContent
+      barOnPhones={false}
       onClose={onClose}
       home={home}
       sosHref={sosHref}
@@ -104,7 +120,7 @@ export function SearchSheet({
             field={field}
             locale={locale}
             content={content}
-            onPick={close}
+            onClose={close}
           />
         ) : null
       }
@@ -116,13 +132,13 @@ function Search({
   field,
   locale,
   content,
-  onPick,
+  onClose,
 }: {
   field: RefObject<HTMLInputElement | null>;
   locale: Locale;
   content: SearchContent;
-  /** A result was chosen: close the sheet. */
-  onPick: () => void;
+  /** Close the sheet: the close button, or a result was chosen. */
+  onClose: () => void;
 }) {
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<SearchEntry[] | 'failed' | null>(null);
@@ -154,14 +170,19 @@ function Search({
   else if (asked && index) status = content.empty.replace('{query}', query.trim());
 
   return (
-    <VStack
-      gap={4}
-      paddingInline={6}
-      paddingBlockStart={6}
-      width="100%"
-      style={{maxWidth: '38rem', marginInline: 'auto'}}
-    >
-      <TextInput
+    <>
+      {/* As tall as the header's bar, so on phones the close button sits
+          where the menu button was. */}
+      <HStack
+        gap={1}
+        vAlign="center"
+        minHeight="72px"
+        paddingInline={6}
+        paddingBlock={2}
+        width="100%"
+        style={{...column, flex: 'none'}}
+      >
+        <TextInput
         ref={field}
         type="search"
         label={content.label}
@@ -178,26 +199,51 @@ function Search({
         enterKeyHint="search"
         autoComplete="off"
         hasAutoCorrect={false}
-        width="100%"
-      />
-      <Text color="secondary" role="status">
-        {status}
-      </Text>
-      {/* Every result is a link, so a click anywhere in here (or Enter on
-          a result) has chosen one. */}
-      <VStack ref={results} onClick={onPick}>
-        {shown.length > 0 ? (
-          <EntryList
-            items={shown.map((entry) => ({
-              slug: entry.href,
-              href: entry.href,
-              meta: entry.kind,
-              title: entry.title,
-              summary: opening(entry.text),
-            }))}
+          width="100%"
+        />
+        {/* Only where the sheet has no first row (TopSheet's barOnPhones). */}
+        <HStack data-site-header="mobile" style={{...phoneBarEnd, flex: 'none'}}>
+          <Button
+            label={content.closeLabel}
+            variant="ghost"
+            size="lg"
+            isIconOnly
+            icon={<Icon icon="close" />}
+            onClick={onClose}
           />
-        ) : null}
-      </VStack>
-    </VStack>
+        </HStack>
+      </HStack>
+      <SheetScroll resetOn={query}>
+        {/* Dragging the results puts a phone's keyboard away, as apps do:
+            the whole sheet is then theirs. The field stays in reach. */}
+        <VStack
+          gap={4}
+          paddingInline={6}
+          paddingBlockEnd={2}
+          width="100%"
+          style={column}
+          onTouchMove={() => field.current?.blur()}
+        >
+          <Text color="secondary" role="status">
+            {status}
+          </Text>
+          {/* Every result is a link, so a click anywhere in here (or Enter
+              on a result) has chosen one. */}
+          <VStack ref={results} onClick={onClose} data-search-results="">
+            {shown.length > 0 ? (
+              <EntryList
+                items={shown.map((entry) => ({
+                  slug: entry.href,
+                  href: entry.href,
+                  meta: entry.kind,
+                  title: entry.title,
+                  summary: opening(entry.text),
+                }))}
+              />
+            ) : null}
+          </VStack>
+        </VStack>
+      </SheetScroll>
+    </>
   );
 }

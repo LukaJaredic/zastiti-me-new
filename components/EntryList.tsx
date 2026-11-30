@@ -103,10 +103,18 @@ export function EntryList({
                       ) : null}
                       {item.meta}
                     </Text>
-                    <Text type="large" weight="semibold" style={{color: 'inherit'}}>
+                    {/* data-entry-*: on phones the search makes these two
+                        smaller and shorter, and moves the arrow up beside
+                        the line above the title (app/globals.css). */}
+                    <Text
+                      type="large"
+                      weight="semibold"
+                      style={{color: 'inherit'}}
+                      data-entry-title=""
+                    >
                       {item.title}
                     </Text>
-                    <Text color="secondary" as="p">
+                    <Text color="secondary" as="p" data-entry-summary="">
                       {item.summary}
                     </Text>
                   </VStack>
@@ -115,6 +123,7 @@ export function EntryList({
                   aria-hidden
                   size="1.25em"
                   style={{flex: 'none', color: 'var(--color-icon-accent)'}}
+                  data-entry-arrow=""
                 />
               </HStack>
             </ClickableCard>

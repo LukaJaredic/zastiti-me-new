@@ -22,13 +22,17 @@ export type TopSheetContent = {
  * The paper sheet the header's menu and search open in (design system,
  * MobileMenu): full width, cream, unfolding down from the top with a torn
  * bottom edge. Its first row repeats the header in place, then a fold; what
- * comes under the fold is the caller's, and scrolls inside the sheet when
- * it is taller than the screen (the theme caps the paper's height).
+ * comes under the fold is the caller's. The theme caps the paper's height,
+ * so the caller puts whatever may outgrow the screen in a SheetScroll.
  *
  * The first row is the header's own bar (TopNav), so the logo and SOS sit
  * exactly where the header has them at every width. The close button takes
  * the place of what was beside SOS: after it on phones (the menu button),
  * before it on desktop (the settings), so SOS never moves.
+ *
+ * `barOnPhones={false}` leaves that row out under 1024px, for the search:
+ * with a phone's keyboard open every row counts, so there the sheet starts
+ * with the caller's own row, which then has to carry a close button.
  *
  * It's a modal Dialog: Escape or a tap on the dimmed page closes it, and
  * focus returns to the button that opened it. On open, focus goes to the
@@ -53,6 +57,7 @@ export function TopSheet({
   isOpen,
   opensInPlace = false,
   focusesContent = false,
+  barOnPhones = true,
   onClose,
   home,
   sosHref,
@@ -67,6 +72,8 @@ export function TopSheet({
   opensInPlace?: boolean;
   /** The caller focuses something in the content once the sheet is open. */
   focusesContent?: boolean;
+  /** Repeat the header's row under 1024px too. Without it, the content brings its own close button. */
+  barOnPhones?: boolean;
   onClose: () => void;
   home: string;
   sosHref: string;
@@ -144,35 +151,92 @@ export function TopSheet({
         tabIndex={-1}
         data-autofocus={focusesContent ? undefined : ''}
       >
-        <TopNav
-          label={content.siteName}
-          style={{flex: 'none'}}
-          heading={<Logo name={content.siteName} href={home} onClick={requestClose} />}
-          endContent={
-            <HStack gap={0} vAlign="center">
-              {/* data-site-header: app/globals.css shows one by width. The
-                  spacing is the header's: 24px before SOS on desktop, none
-                  on phones, where the button hangs over the column's edge. */}
-              <HStack data-site-header="desktop" paddingInlineEnd={6}>
-                {closeButton}
+        {/* data-site-header="desktop": hidden under 1024px (app/globals.css). */}
+        <VStack data-site-header={barOnPhones ? undefined : 'desktop'} style={{flex: 'none'}}>
+          <TopNav
+            label={content.siteName}
+            heading={<Logo name={content.siteName} href={home} onClick={requestClose} />}
+            endContent={
+              <HStack gap={0} vAlign="center">
+                {/* data-site-header: app/globals.css shows one by width. The
+                    spacing is the header's: 24px before SOS on desktop, 4px
+                    after it on phones, where the button hangs over the
+                    column's edge. */}
+                <HStack data-site-header="desktop" paddingInlineEnd={6}>
+                  {closeButton}
+                </HStack>
+                <Button
+                  label={content.sosLabel}
+                  variant="sos"
+                  size="lg"
+                  href={sosHref}
+                  icon={<Icon icon={WarningCircleIcon} />}
+                  onClick={requestClose}
+                />
+                <HStack data-site-header="mobile" paddingInlineStart={1} style={phoneBarEnd}>
+                  {closeButton}
+                </HStack>
               </HStack>
-              <Button
-                label={content.sosLabel}
-                variant="sos"
-                size="lg"
-                href={sosHref}
-                icon={<Icon icon={WarningCircleIcon} />}
-                onClick={requestClose}
-              />
-              <HStack data-site-header="mobile" style={phoneBarEnd}>
-                {closeButton}
-              </HStack>
-            </HStack>
-          }
-        />
-        <Divider variant="fold" style={{flex: 'none'}} />
-        <VStack style={{overflowY: 'auto', minHeight: 0}}>{children(requestClose)}</VStack>
+            }
+          />
+          <Divider variant="fold" />
+        </VStack>
+        {children(requestClose)}
       </Section>
     </Dialog>
+  );
+}
+
+/**
+ * The part of a sheet that scrolls when the sheet would be taller than the
+ * screen; what the caller puts before it (the search field) stays in place.
+ * While there is more to scroll to, the paper at that edge casts a shadow
+ * on the content, as if it went under it (data-more-above /
+ * data-more-below, drawn in app/globals.css): cut-off content alone
+ * doesn't say that it scrolls.
+ *
+ * `resetOn`: when this value changes, scroll back to the top (a new query
+ * has new results).
+ */
+export function SheetScroll({children, resetOn}: {children: ReactNode; resetOn?: unknown}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({above: false, below: false});
+
+  // Measured on scroll and whenever the room or the content changes size;
+  // observing starts with a first measure.
+  useEffect(() => {
+    const box = scroller.current;
+    if (!box || !content.current) return;
+    const measure = () => {
+      const above = box.scrollTop > 1;
+      const below = box.scrollTop + box.clientHeight < box.scrollHeight - 1;
+      setMore((was) => (was.above === above && was.below === below ? was : {above, below}));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    observer.observe(content.current);
+    box.addEventListener('scroll', measure, {passive: true});
+    return () => {
+      observer.disconnect();
+      box.removeEventListener('scroll', measure);
+    };
+  }, []);
+
+  useEffect(() => {
+    scroller.current?.scrollTo({top: 0});
+  }, [resetOn]);
+
+  return (
+    <VStack
+      data-sheet-scroll=""
+      data-more-above={more.above ? '' : undefined}
+      data-more-below={more.below ? '' : undefined}
+      style={{position: 'relative', minHeight: 0}}
+    >
+      <VStack ref={scroller} style={{overflowY: 'auto', minHeight: 0}}>
+        <VStack ref={content}>{children}</VStack>
+      </VStack>
+    </VStack>
   );
 }

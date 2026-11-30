@@ -372,6 +372,13 @@ export const zastitiTheme = defineTheme({
       '0 3px 0 light-dark(rgba(26, 67, 41, 0.14), rgba(0, 0, 0, 0.5)), 0 10px 18px -8px light-dark(rgba(26, 67, 41, 0.3), rgba(0, 0, 0, 0.6))',
     '--shadow-strip':
       '0 2px 0 light-dark(rgba(26, 67, 41, 0.07), rgba(0, 0, 0, 0.35)), 0 8px 16px -8px light-dark(rgba(26, 67, 41, 0.22), rgba(0, 0, 0, 0.6))',
+    // Content scrolling under an edge in a sheet (SheetScroll): the shadow
+    // the paper above casts down on it, and the paper below casts up. Like
+    // the others, a crisp 2px edge and a soft lift.
+    '--shadow-tuck-down':
+      '0 2px 0 light-dark(rgba(26, 67, 41, 0.12), rgba(0, 0, 0, 0.45)), 0 6px 16px light-dark(rgba(26, 67, 41, 0.32), rgba(0, 0, 0, 0.7))',
+    '--shadow-tuck-up':
+      '0 -2px 0 light-dark(rgba(26, 67, 41, 0.12), rgba(0, 0, 0, 0.45)), 0 -6px 16px light-dark(rgba(26, 67, 41, 0.32), rgba(0, 0, 0, 0.7))',
     '--shadow-fold':
       '0 -2px 0 light-dark(rgba(26, 67, 41, 0.06), rgba(0, 0, 0, 0.35)), inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.04))',
   },

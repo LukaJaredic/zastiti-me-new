@@ -7,7 +7,7 @@ import {SideNavItem} from '@astryxdesign/core/SideNav';
 import {Button} from '@astryxdesign/core/Button';
 import {Icon} from '@astryxdesign/core/Icon';
 import {ThemeToggle} from './ThemeToggle';
-import {TopSheet, type TopSheetContent} from './TopSheet';
+import {SheetScroll, TopSheet, type TopSheetContent} from './TopSheet';
 import {sheetState} from './sheetState';
 import {underlineSeed} from './siteNav';
 
@@ -22,7 +22,8 @@ export type MobileMenuContent = TopSheetContent & {
  * The menu on phones and tablets (design system, MobileMenu), in the
  * header's paper sheet (TopSheet): under the sheet's own row and fold come
  * the main links, another fold, and the language and theme switches as
- * icons. Every link closes the sheet before navigating.
+ * icons. Every link closes the sheet before navigating. On a screen too
+ * short for it, all of it scrolls under the sheet's first row.
  *
  * Switching language keeps the menu open, like switching theme: the other
  * language's menu opens in place (`opensInPlace`, no slide; sheetState.carryTo).
@@ -61,7 +62,7 @@ export function MobileMenu({
       content={content}
     >
       {(close) => (
-        <>
+        <SheetScroll>
           <VStack
             as="nav"
             aria-label={content.navLabel}
@@ -97,7 +98,7 @@ export function MobileMenu({
               variant="menu-setting"
             />
           </HStack>
-        </>
+        </SheetScroll>
       )}
     </TopSheet>
   );

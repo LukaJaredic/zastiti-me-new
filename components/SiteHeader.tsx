@@ -105,11 +105,12 @@ export function SiteHeader({
         heading={<Logo name={content.siteName} href={home} />}
         endContent={
           // Search sits before SOS, so SOS and the menu button stay where
-          // the sheets' own first row repeats them. No gaps, and the menu
-          // button hangs its own margin over the column's edge (its glyph
-          // sits on the edge): the icon buttons carry 12px of air around
-          // their glyph already, and the four fit a 360px phone on one line.
-          <HStack gap={0} vAlign="center" style={phoneBarEnd}>
+          // the sheets' own first row repeats them. 4px between the buttons,
+          // as between the desktop bar's icons, and the menu button hangs
+          // its own margin over the column's edge (its glyph sits on the
+          // edge). On phones under 380px the logo is a little smaller
+          // (app/globals.css), which is what fits the four on one line.
+          <HStack gap={1} vAlign="center" style={phoneBarEnd}>
             {search}
             {sos}
             <Button

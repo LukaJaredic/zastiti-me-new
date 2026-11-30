@@ -18,25 +18,8 @@
     "subheading": "Electronic publications on protection from digital violence, available to read.",
     "readButton": "Read",
     "alt-cover": "Cover image for \"{title}\"",
-    "publications": {
-      "digitalnoNasilje": {
-        "title": "DIGITALNO NASILJE",
-        "author": "Bojana Dinić",
-        "publisher": "Faculty of Philosophy in Novi Sad, 2022",
-        "description": "A handbook on the phenomenon of digital violence with analysis of forms, consequences, and strategies for overcoming."
-      },
-      "vodicZaPrevenciju": {
-        "title": "GUIDE TO PREVENTING RISKY SOCIAL MEDIA USE",
-        "author": "Bojana Dinić",
-        "publisher": "Faculty of Philosophy in Novi Sad, 2021",
-        "description": "A practical guide for parents and teachers on preventing risky behavior."
-      },
-      "rizicnaUpotreba": {
-        "title": "RISKY SOCIAL MEDIA USE AMONG ADOLESCENTS",
-        "author": "Bojana Dinić et al.",
-        "publisher": "Faculty of Philosophy in Novi Sad, 2021",
-        "description": "A study of the causes and effects of excessive social media use among young people."
-      }
+    "shelves": {
+      "publications": "Publications"
     }
   },
   "digital-violence": {

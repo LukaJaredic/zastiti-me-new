@@ -39,11 +39,18 @@ export function primaryLinks(m: Messages): NavLink[] {
 }
 
 /**
- * The mobile menu: home and the same five words as the desktop bar. The
- * other pages are linked from the footer (design system, MobileMenu).
+ * The mobile menu: home, the two doors, then the same five words as the
+ * desktop bar. On a phone the doors are a long scroll away, so the menu
+ * names them. The other pages are linked from the footer.
  */
 export function menuLinks(m: Messages): NavLink[] {
-  return [{label: m.components.header.menu.home, path: ''}, ...primaryLinks(m)];
+  const doors = m.components.footer.quickLinks;
+  return [
+    {label: m.components.header.menu.home, path: ''},
+    {label: doors.parents, path: '/roditelji'},
+    {label: doors.kids, path: '/djeca'},
+    ...primaryLinks(m),
+  ];
 }
 
 /**

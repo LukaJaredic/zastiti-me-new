@@ -79,10 +79,11 @@ export function underlineSeed(index: number): string {
 }
 
 /**
- * The phone bar ends with an icon button (the menu; in a sheet, close). Its
- * glyph sits on the column's edge: the button's own 12px margin hangs over.
+ * For a row that ends with an icon button (the phone bar's menu button, a
+ * sheet's close button): the glyph sits on the row's edge, and the button's
+ * own 12px margin hangs over it.
  */
-export const phoneBarEnd = {marginInlineEnd: 'calc(-1 * var(--spacing-3))'} as const;
+export const glyphOnEdge = {marginInlineEnd: 'calc(-1 * var(--spacing-3))'} as const;
 
 export const sosPath = '/sos';
 

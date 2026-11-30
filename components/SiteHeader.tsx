@@ -15,7 +15,7 @@ import {sheetState, useSheetState} from './sheetState';
 import {ThemeToggle} from './ThemeToggle';
 import {
   isCurrentPath,
-  phoneBarEnd,
+  glyphOnEdge,
   sosPath,
   underlineSeed,
   type NavLink,
@@ -30,7 +30,7 @@ export type HeaderContent = {
   themeDarkLabel: string;
   themeLightLabel: string;
   searchLabel: string;
-  search: Omit<SearchContent, 'siteName' | 'sosLabel'>;
+  search: SearchContent;
   primary: NavLink[];
   menu: NavLink[];
 };
@@ -44,7 +44,7 @@ const searchId = 'site-search';
  * group and, set apart on the far right, the one SOS button. Below 1024px
  * the bar keeps the logo, SOS and the menu button, which opens MobileMenu,
  * the paper sheet. The search button is in both bars and opens SearchSheet,
- * the same sheet, at every width.
+ * the same kind of sheet, at every width.
  *
  * Both bars are always rendered and app/globals.css shows one of them by
  * width (data-site-header). A JavaScript media query can't run on the
@@ -105,12 +105,12 @@ export function SiteHeader({
         heading={<Logo name={content.siteName} href={home} />}
         endContent={
           // Search sits before SOS, so SOS and the menu button stay where
-          // the sheets' own first row repeats them. 4px between the buttons,
+          // the menu's own first row repeats them. 4px between the buttons,
           // as between the desktop bar's icons, and the menu button hangs
           // its own margin over the column's edge (its glyph sits on the
           // edge). On phones under 380px the logo is a little smaller
           // (app/globals.css), which is what fits the four on one line.
-          <HStack gap={1} vAlign="center" style={phoneBarEnd}>
+          <HStack gap={1} vAlign="center" style={glyphOnEdge}>
             {search}
             {sos}
             <Button
@@ -153,13 +153,7 @@ export function SiteHeader({
         isOpen={sheet.open === 'search'}
         onClose={sheetState.close}
         locale={locale}
-        home={home}
-        sosHref={sosHref}
-        content={{
-          siteName: content.siteName,
-          sosLabel: content.sosLabel,
-          ...content.search,
-        }}
+        content={content.search}
       />
       <TopNav
         data-site-header="desktop"

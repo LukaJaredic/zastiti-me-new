@@ -12,11 +12,12 @@ import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import type {Locale} from '@/lib/i18n';
 import {findEntries, type SearchEntry} from '@/lib/search';
-import {SheetScroll, TopSheet, type TopSheetContent} from './TopSheet';
-import {phoneBarEnd} from './siteNav';
+import {SheetScroll, TopSheet} from './TopSheet';
+import {glyphOnEdge} from './siteNav';
 
-export type SearchContent = TopSheetContent & {
+export type SearchContent = {
   label: string;
+  closeLabel: string;
   placeholder: string;
   found: string;
   more: string;
@@ -58,11 +59,12 @@ function loadIndex(locale: Locale): Promise<SearchEntry[]> {
  * (lib/searchIndex.ts), and runs in the browser: nothing typed here is sent
  * anywhere.
  *
- * Under 1024px the sheet has no first row of its own (`barOnPhones`): it
- * starts with the field, the close button beside it where the header has
- * its menu button, which leaves the room above a phone's keyboard to the
- * results. That makes this the one place SOS is out of sight, by the
- * owner's decision; it is back as soon as the search closes.
+ * The sheet starts with the field, with no row above it repeating the
+ * header as the menu's sheet has: on a phone that leaves the room above the
+ * keyboard to the results, and the close button beside the field sits
+ * where the header has its menu button. That makes the open search the one
+ * place SOS is out of sight, by the owner's decision; it is back as soon as
+ * the search closes.
  *
  * The search only exists while the sheet is open, so every opening starts
  * with an empty field, which takes the focus.
@@ -72,16 +74,12 @@ export function SearchSheet({
   isOpen,
   onClose,
   locale,
-  home,
-  sosHref,
   content,
 }: {
   id: string;
   isOpen: boolean;
   onClose: () => void;
   locale: Locale;
-  home: string;
-  sosHref: string;
   content: SearchContent;
 }) {
   const field = useRef<HTMLInputElement>(null);
@@ -92,11 +90,7 @@ export function SearchSheet({
       label={content.label}
       isOpen={isOpen}
       focus={field}
-      barOnPhones={false}
       onClose={onClose}
-      home={home}
-      sosHref={sosHref}
-      content={content}
     >
       {(close) =>
         isOpen ? <Search field={field} locale={locale} content={content} onClose={close} /> : null
@@ -179,18 +173,15 @@ function Search({
           hasAutoCorrect={false}
           width="100%"
         />
-        {/* Only where the sheet has no first row to close it from
-            (data-site-header: app/globals.css shows it under 1024px). */}
-        <HStack data-site-header="mobile" style={{...phoneBarEnd, flex: 'none'}}>
-          <Button
-            label={content.closeLabel}
-            variant="ghost"
-            size="lg"
-            isIconOnly
-            icon={<Icon icon="close" />}
-            onClick={onClose}
-          />
-        </HStack>
+        <Button
+          label={content.closeLabel}
+          variant="ghost"
+          size="lg"
+          isIconOnly
+          icon={<Icon icon="close" />}
+          onClick={onClose}
+          style={{...glyphOnEdge, flex: 'none'}}
+        />
       </HStack>
       <SheetScroll resetOn={query}>
         {/* Dragging the results puts a phone's keyboard away, as apps do:

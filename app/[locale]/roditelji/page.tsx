@@ -18,6 +18,7 @@ import {GlossedText} from '@/components/GlossedText';
 import {IconList} from '@/components/IconList';
 import {Illustration} from '@/components/Illustration';
 import {JumpLinks} from '@/components/JumpLinks';
+import {GuideShelf, PublicationShelf, ViewMore, shelfHas} from '@/components/LibraryShelves';
 import {ReportLinks} from '@/components/ReportLinks';
 import {sosPath} from '@/components/siteNav';
 import {pageMetadata} from '@/lib/metadata';
@@ -81,6 +82,7 @@ const sections = {
   emergency: 'hitno',
   report: 'prijava',
   advice: 'savjeti',
+  library: 'biblioteka',
 } as const;
 
 /**
@@ -92,7 +94,8 @@ const sections = {
 export default async function ParentsPage() {
   const locale = await getLocale();
   const dictionary = await getDictionary();
-  const {parents, home, app, components} = dictionary;
+  const {parents, home, app, components, library, rest} = dictionary;
+  const libraryTitle = sentenceCase(library.heading);
   const report = dictionary['digital-violence'];
 
   const emergencyTitle = sentenceCase(parents['emergency-title']);
@@ -163,6 +166,7 @@ export default async function ParentsPage() {
                   {id: sections.emergency, label: emergencyTitle},
                   {id: sections.report, label: report.reportSectionTitle},
                   {id: sections.advice, label: adviceTitle},
+                  {id: sections.library, label: libraryTitle},
                 ]}
               />
             </VStack>
@@ -253,6 +257,25 @@ export default async function ParentsPage() {
           </SplitBelow>
         </Section>
       ))}
+
+      {/* What there is to read for parents, from the library: the
+          publications, then the guides. The list goes under the text below
+          desktop, where half the width is too narrow for a row. */}
+      <Section id={sections.library} variant="split-form">
+        <SplitText>
+          <Heading level={2}>{libraryTitle}</Heading>
+          <Text color="secondary" as="p">
+            {library.subheading}
+          </Text>
+          <ViewMore href={`/${locale}/biblioteka`} label={rest['view-more']} shelf={libraryTitle} />
+        </SplitText>
+        <SplitArt>
+          <VStack gap={6}>
+            <PublicationShelf locale={locale} messages={dictionary} />
+            {shelfHas.guides ? <GuideShelf locale={locale} messages={dictionary} /> : null}
+          </VStack>
+        </SplitArt>
+      </Section>
 
       {/* The app, on the door's own colour. */}
       <Section variant="band-brand" paddingBlock={10} paddingInline={0}>

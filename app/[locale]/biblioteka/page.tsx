@@ -8,13 +8,14 @@ import {Banner} from '@astryxdesign/core/Banner';
 import {Divider} from '@astryxdesign/core/Divider';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {SplitArt, SplitText} from '@/components/Split';
-import {PublicationList} from '@/components/PublicationList';
-import {EntryList} from '@/components/EntryList';
-import {VideoCard} from '@/components/VideoCard';
-import {BookCard} from '@/components/BookCard';
 import {JumpLinks} from '@/components/JumpLinks';
-import {listGrid} from '@/components/listGrid';
-import {books, guides, publications, videos} from '@/content/library';
+import {
+  BookShelf,
+  GuideShelf,
+  PublicationShelf,
+  VideoShelf,
+} from '@/components/LibraryShelves';
+import {books, guides, videos} from '@/content/library';
 import {pageMetadata} from '@/lib/metadata';
 import {sentenceCase} from '@/lib/text';
 import {getDictionary, getLocale} from '../dictionaries';
@@ -82,9 +83,9 @@ function Shelf({
  */
 export default async function LibraryPage() {
   const locale = await getLocale();
-  const {library, kids, rest, components} = await getDictionary();
+  const messages = await getDictionary();
+  const {library, kids, components} = messages;
   const {quickLinks} = components.footer;
-  const demoLabel = (isDemo?: boolean) => (isDemo ? library.demo.label : undefined);
   const hasDemo = [...guides, ...videos, ...books].some((item) => item.demo);
 
   const titles = {
@@ -126,17 +127,7 @@ export default async function LibraryPage() {
           </>
         }
       >
-        <PublicationList
-          readLabel={library.readButton}
-          items={publications.map((p) => ({
-            slug: p.slug,
-            title: p.title,
-            byline: `${p.author} · ${p.publisher[locale]}`,
-            description: p.description[locale],
-            cover: p.cover,
-            file: p.file,
-          }))}
-        />
+        <PublicationShelf locale={locale} messages={messages} />
       </Shelf>
 
       <Shelf
@@ -148,16 +139,7 @@ export default async function LibraryPage() {
           </>
         }
       >
-        <EntryList
-          items={guides.map((g) => ({
-            slug: g.slug,
-            href: `/${locale}/biblioteka/vodici/${g.slug}`,
-            meta: rest[g.topic],
-            title: g.title[locale],
-            summary: g.summary[locale],
-            demoLabel: demoLabel(g.demo),
-          }))}
-        />
+        <GuideShelf locale={locale} messages={messages} />
       </Shelf>
 
       {/* The kids' half of the library, under a fold in the paper. */}
@@ -177,27 +159,7 @@ export default async function LibraryPage() {
           </>
         }
       >
-        <VStack
-          as="ul"
-          style={listGrid({
-            minColumn: 'calc(60 * var(--spacing-1))',
-            maxColumns: 2,
-            columnGap: 'var(--spacing-8)',
-          })}
-        >
-          {videos.map((v) => (
-            <VStack as="li" key={v.youtubeId}>
-              <VideoCard
-                youtubeId={v.youtubeId}
-                title={v.title}
-                source={v.source}
-                thumbnail={v.thumbnail}
-                playLabel={library.playVideo.replace('{title}', v.title)}
-                demoLabel={demoLabel(v.demo)}
-              />
-            </VStack>
-          ))}
-        </VStack>
+        <VideoShelf locale={locale} messages={messages} />
       </Shelf>
 
       <Shelf
@@ -212,32 +174,7 @@ export default async function LibraryPage() {
           </>
         }
       >
-        <VStack
-          as="ul"
-          style={{
-            // Book-sized columns that stay empty when there are few books,
-            // rather than stretching two covers across the row.
-            ...listGrid({
-              minColumn: 'calc(36 * var(--spacing-1))',
-              maxColumns: 4,
-              columnGap: 'var(--spacing-6)',
-            }),
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 9rem), 1fr))',
-          }}
-        >
-          {books.map((b) => (
-            <VStack as="li" key={b.slug}>
-              <BookCard
-                title={b.title}
-                source={b.source}
-                url={b.url}
-                cover={b.cover}
-                readLabel={library.readButton}
-                demoLabel={demoLabel(b.demo)}
-              />
-            </VStack>
-          ))}
-        </VStack>
+        <BookShelf locale={locale} messages={messages} />
       </Shelf>
     </VStack>
   );

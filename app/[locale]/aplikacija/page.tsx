@@ -13,6 +13,7 @@ import {Illustration} from '@/components/Illustration';
 import {IconList} from '@/components/IconList';
 import {listGrid} from '@/components/listGrid';
 import {pageMetadata} from '@/lib/metadata';
+import {sections} from '@/lib/sections';
 import {getDictionary, getLocale} from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -99,7 +100,7 @@ export default async function AppPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.app.purpose} variant="split">
         <SplitText>
           <Heading level={2}>{purpose.title}</Heading>
           <Para>{purpose.para1}</Para>
@@ -117,7 +118,7 @@ export default async function AppPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.app.detects} variant="split">
         <SplitText>
           <Heading level={2}>{detects.title}</Heading>
           <Para>{detects.intro}</Para>
@@ -135,7 +136,7 @@ export default async function AppPage() {
         <FinePrint>{detects.note}</FinePrint>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.app.shows} variant="split">
         <SplitText>
           <Heading level={2}>{shows.title}</Heading>
           <Para>{shows.para1}</Para>
@@ -152,7 +153,7 @@ export default async function AppPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.app.stats} variant="split">
         <SplitText>
           <Heading level={2}>{stats.title}</Heading>
           <Para>{stats.intro}</Para>
@@ -169,7 +170,7 @@ export default async function AppPage() {
         <FinePrint>{stats.note}</FinePrint>
       </Section>
 
-      <Section variant="band-muted" paddingBlock={10} paddingInline={0}>
+      <Section id={sections.app.sos} variant="band-muted" paddingBlock={10} paddingInline={0}>
         <Section variant="split">
           <SplitText>
             <Heading level={2}>{sos.title}</Heading>
@@ -190,7 +191,7 @@ export default async function AppPage() {
         </Section>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.app.privacy} variant="split">
         <SplitText>
           <Heading level={2}>{privacy.title}</Heading>
           <Para>{privacy.intro}</Para>
@@ -207,7 +208,7 @@ export default async function AppPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.app.install} variant="split">
         <SplitText>
           <Heading level={2}>{install.title}</Heading>
           <Para>{install.para}</Para>

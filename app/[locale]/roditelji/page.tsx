@@ -28,6 +28,7 @@ import {
 import {ReportLinks} from '@/components/ReportLinks';
 import {sosPath} from '@/components/siteNav';
 import {pageMetadata} from '@/lib/metadata';
+import {sections as siteSections} from '@/lib/sections';
 import {sentenceCase} from '@/lib/text';
 import type {Locale} from '@/lib/i18n';
 import {getDictionary, getLocale} from '../dictionaries';
@@ -84,13 +85,8 @@ function Point({children}: {children: ReactNode}) {
   );
 }
 
-const sections = {
-  emergency: 'hitno',
-  report: 'prijava',
-  advice: 'savjeti',
-  publications: 'publikacije',
-  guides: 'vodici',
-} as const;
+const sections = siteSections.parents;
+const shelf = siteSections.library;
 
 /**
  * Za roditelje: the parents' door. In the order a worried parent needs it:
@@ -275,7 +271,7 @@ export default async function ParentsPage() {
             {library.subheading}
           </Text>
           <ViewMore
-            href={`/${locale}/biblioteka#publikacije`}
+            href={`/${locale}/biblioteka#${shelf.publications}`}
             label={rest['view-more']}
             shelf={library.shelves.publications}
           />
@@ -289,7 +285,7 @@ export default async function ParentsPage() {
           <SplitText>
             <Heading level={2}>{library.shelves.guides}</Heading>
             <ViewMore
-              href={`/${locale}/biblioteka#vodici`}
+              href={`/${locale}/biblioteka#${shelf.guides}`}
               label={rest['view-more']}
               shelf={library.shelves.guides}
             />

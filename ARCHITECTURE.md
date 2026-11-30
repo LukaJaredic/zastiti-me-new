@@ -27,6 +27,7 @@ app/
     layout.tsx               root layout: generateStaticParams (me, en), <html lang>, fonts, Providers, header, footer
     page.tsx                 home: the two doors (kids, parents)
     dictionaries.ts          getLocale() / getDictionary(): locale from next/root-params, typed messages
+    search.json/route.ts     the search index for one language, a static file (see "Search" below)
     sos/                     report form page + actions.ts (Server Action)
     kontakt/                 contact form page + actions.ts
     roditelji/ djeca/ digitalno-nasilje/ o-nama/ aktivnosti/ biblioteka/ …
@@ -40,6 +41,10 @@ content/
   <collection>.ts            structured lists (activities, guides, library, team): typed arrays, both locales
 lib/
   i18n.ts                    locales, defaultLocale, htmlLang, hasLocale(). Plain constants, safe in proxy and client code.
+  messages.ts                getMessages(locale): a locale's messages by name, for code that can't read the locale from the route
+  sections.ts                the anchor ids of each page's sections, shared by the page, its jump links and the search
+  search.ts                  what a search entry is and how a query finds it. Runs in the browser.
+  searchIndex.ts             builds the entries from content/, one source per kind of thing
   email.ts                   server-only: sends mail through the provider
   reports.ts                 server-only: validates, escapes and formats SOS/contact payloads
 src/
@@ -56,7 +61,7 @@ old-site-reference/          gitignored copy of the previous site. Source of app
 
 These are the rules the code relies on. Breaking one needs a discussion and an update to this file.
 
-1. **Every page is static.** Pages render at build time from `content/`. No request-time data fetching and no `fetch` to external content APIs. The only dynamic code is form Server Actions. If a page shows up as dynamic in `next build` output, that's a bug.
+1. **Every page is static.** Pages render at build time from `content/`. No request-time data fetching and no `fetch` to external content APIs. The only dynamic code is form Server Actions. If a page shows up as dynamic in `next build` output, that's a bug. The one `fetch` in the browser is the search reading its own index, `/<locale>/search.json`, a file built with the site.
 2. **Content lives in `content/`, never in components.** Components take content as props or read it through `getDictionary()`. A string hard-coded in JSX is a bug, unless it is a brand name.
 3. **Both locales always have the same keys.** `Messages` is `typeof me.json`, and `en.json` must satisfy it, so a key missing from English fails `tsc`. An *extra* English key doesn't fail, so delete keys from both files together. Collections type every user-facing field as `{me: string; en: string}`.
 4. **Approved copy is used verbatim.** Copy from `old-site-reference/zastiti-me/messages/*.json` is approved by the client. Moving it is fine. Rewording it needs the client's OK. Sentence-casing title-cased headings is the one allowed edit (see the design system).
@@ -85,6 +90,21 @@ The 404 is a page like the others: the site's header and footer, in the address'
 - **Long-form articles:** keep bodies as short paragraphs in the collection. When an article needs real formatting (headings, lists, embedded images), add `@next/mdx` and store `content/<collection>/<slug>.<locale>.mdx`. Do it once, for all articles.
 - **Images** go in `public/images/<collection>/<slug>.webp` and render through `next/image` with real `alt` text in both locales.
 
+### Search
+
+The search button in the header opens `components/SearchSheet.tsx`, at every width: the same paper sheet as the mobile menu (both are a `components/TopSheet.tsx`, the bare sheet, and `components/sheetState.ts` holds which one is open, so never both).
+
+- **The sheet** is a field that stays in place and, under it, the eight best matches, scrolling when they don't fit. Each result is a row and a link: what it is, with the arrow on that line, then its title and the start of its text, two lines at most each. Enter in the field moves to the first result; a new query starts the list from the top.
+- **What scrolls sits in a `SheetScroll`** (in `TopSheet.tsx`). While there is more above or below, the paper at that edge casts a shadow on the content, so it is clear that it scrolls. The menu uses the same on short screens.
+- **The sheet starts with the field**, the close button beside it; on phones that is where the header has its menu button. Unlike the menu's sheet it has no first row repeating the header, at any width: on a phone that leaves the room above the keyboard to the results, and one layout serves every width. Dragging the results puts a phone's keyboard away. The open search is the one place where SOS is out of sight, by the owner's decision; it is back as soon as the search closes.
+- **Focus:** the field takes it when the sheet opens (TopSheet's `focus`, not the field's own `hasAutoFocus`, which would take it before Dialog has noted the opener), and the button that opened the sheet gets it back on close.
+
+- **The index** is a flat list of entries (`SearchEntry` in `lib/search.ts`: an address, what it is, a title, a text, and `more`, which is searched but never shown). `lib/searchIndex.ts` builds it from `content/` as a list of sources, one per kind: pages and their sections, the kids' questions, guides, publications, videos, books, activities, glossary terms. Everything in the index is in the site, so every result is a link to a page or to an id on a page.
+- **It is a static file per language**, `app/[locale]/search.json/route.ts`, fetched the first time the sheet opens, so no page carries it. The route reads the language from its params: `next/root-params` doesn't work in route handlers.
+- **Matching runs in the browser** (`findEntries` in `lib/search.ts`): nothing typed is sent anywhere or put in the address. Text is folded (accents optional, đ and dj alike) and a query word loses its last vowel, so "nasilje" finds "nasilja". Every word must match; a word in the title counts most, then in the text, then in `more`.
+- **Section anchors live in `lib/sections.ts`.** A page sets them as its sections' ids, and its jump links and the index read the same ids, so a result can't point at an id that isn't there. Items the search opens inside a page carry their own id: a publication, a video and a book on the library's shelves (`components/LibraryShelves.tsx`), a question on the kids' door (`components/Questions.tsx`).
+- **Other words for the same thing** (`search.keywords` in the messages) go into `more`: "cyberbullying", "policija", "rječnik". They are never shown.
+
 ### Forms (SOS and contact)
 
 - `app/[locale]/sos/actions.ts` is a Server Action. The form component is a client component using `useActionState` for pending, error and success states.
@@ -105,11 +125,12 @@ Before every PR: `npm run lint`, `npx tsc --noEmit`, and `npm run build`. Check 
 - **Change copy:** edit the key in `content/messages/me.json` *and* `en.json`. `tsc` fails if you only do one.
 - **Add an activity, guide or book:** append an item to the collection in `content/`, add its image under `public/images/<collection>/`, then build. The detail page appears automatically.
 - **Explain a term:** mark it by hand in the message, `[[digitalnog nasilja|digitalno-nasilje]]` (the words as they stand in the sentence, then the slug from `content/glossary.ts`), and render that text through `components/GlossedText.tsx`. The words get a dotted underline and open the definition in a popover. Mark a term once per page, the first time it appears in running text, never in headings, buttons or the report flow. A slug with no definition in the page's language stays plain text, so English texts stay unmarked until the client sends English definitions. The popover links to the term on the glossary page, `/sta-znaci` (`components/GlossaryBrowser.tsx`: search as you type, accents optional, a term reached by its anchor glows once), which exists, with its footer link, only in languages the glossary is complete in. When you add a page, scan its texts for glossary terms.
-- **Add a page:** create `app/[locale]/<montenegrin-slug>/page.tsx`, add its messages namespace to both JSON files, and link it from the header or footer config in `components/`.
+- **Add a page:** create `app/[locale]/<montenegrin-slug>/page.tsx`, add its messages namespace to both JSON files, and link it from the header or footer config in `components/`. Add it to `pages` in `lib/searchIndex.ts`, with its sections, so the search finds it.
+- **Make something searchable:** an item added to a collection is found without any change. For a new section, add its id to `lib/sections.ts`, set it on the section, and add a part to its page in `pages` (`lib/searchIndex.ts`). For a new kind of thing, add a source there. For a word people use that the text doesn't, add it to `search.keywords` in both message files.
 - **Change a colour, radius or font:** change it in the design system first, mirror it in `src/themes/zastiti/zastitiTheme.ts`, then rebuild all four themes, since the audience themes extend it. While you work, keep `npx astryx theme build --watch src/themes/zastiti*/*Theme.ts` running, or run `npm run themes` once (`dev` and `build` also run it). The outputs are gitignored, so only the `*Theme.ts` source shows up in the diff.
 - **Try a form locally:** run `MAIL_DRY_RUN=1 npm run dev` (or put the line in `.env.local`). Every mail is then accepted and dropped, so a form can be filled in and sent end to end. Production builds ignore the switch.
 - **Retire a page:** delete the route and add a permanent redirect in `next.config.ts`.
-- **Upgrade Astryx:** after `npx astryx upgrade`, check that the header links (`data-site-nav-links` in `components/SiteHeader.tsx`) are still centred between the logo and the buttons at 1024px and 1440px. They are stretched by one rule in `app/globals.css`, because TopNav has no option for it; if TopNav's markup changes, the links slide back against the logo. Also open the mobile menu: it replaces Dialog's open animation and sizes its icons through `app/globals.css`, so check it still slides down and its two icons are 32px. On a desktop at 1024px or wider, hover a homepage door: the rise on hover is drawn in `app/globals.css` on ClickableCard's `data-variant` (only for devices that can hover), so check it still lifts 2px.
+- **Upgrade Astryx:** after `npx astryx upgrade`, check that the header links (`data-site-nav-links` in `components/SiteHeader.tsx`) are still centred between the logo and the buttons at 1024px and 1440px. They are stretched by one rule in `app/globals.css`, because TopNav has no option for it; if TopNav's markup changes, the links slide back against the logo. Also open the mobile menu: it replaces Dialog's open animation and sizes its icons through `app/globals.css`, so check it still slides down and its two icons are 32px. Open the search too (the same kind of sheet): the field should take the focus and stay put while a long list of results scrolls under it, with a shadow at the edge there is more behind and the torn edge in view, and Escape should give the focus back to the search button. On a desktop at 1024px or wider, hover a homepage door: the rise on hover is drawn in `app/globals.css` on ClickableCard's `data-variant` (only for devices that can hover), so check it still lifts 2px.
 
 ## Status
 
@@ -128,6 +149,7 @@ Built so far:
 - the activities (`/aktivnosti`): the title and approved intro beside one sheet of entries (`components/EntryList.tsx`), newest first, each with its picture (optional, 16:9, from `public/images/activities/`; a paper slip stands in without one) and opening its own page, `/aktivnosti/<slug>`, the Članak template: the way back, the title and the date beside the picture, when there is one, and the text (`components/ArticleBody.tsx`: paragraphs, subheadings and lists from the collection). Both are `split-form` rows. The entries in `content/activities.ts` are **demo** ones, made up until the client sends real activities: `demo: true` puts "Demo" before each date and a notice above the list and above each text. Delete them all when the real ones arrive. An article reads its slug inside Suspense, as Partial Prefetching wants
 - the bilingual global 404
 - the header (`components/SiteHeader.tsx`, in AppShell's top nav, with a ME/EN link that keeps the current path); below 1024px its menu button opens `components/MobileMenu.tsx`, a paper sheet from the top (an Astryx `Dialog`; AppShell's own drawer is unused) and footer (`components/SiteFooter.tsx`); their links live in `components/siteNav.ts`
+- the search (see Search above): a button in the header at every width, opening `components/SearchSheet.tsx`. On phones the bar's buttons (search, SOS, menu) are 4px apart and the menu button's glyph sits on the column's edge; under 380px the logo is 40px tall instead of 44, which is what fits the four items on one line at 360px. Narrower than about 357px the bar wraps to two lines
 - audience colours: `components/AudienceTheme.tsx` wraps the header and page in a nested Astryx theme by URL (`/roditelji` teal, `/djeca` sun, `/sos` coral; shared pages keep brand green). The three themes in `src/themes/zastiti-{roditelji,djeca,sos}/` extend `zastiti` and swap only the accent family
 
 Not built yet:

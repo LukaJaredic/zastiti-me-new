@@ -94,7 +94,7 @@ export function PublicationList({items, readLabel}: {items: PublicationRow[]; re
     <Card variant="sheet-rows" padding={0}>
       <VStack as="ul" style={{margin: '-1px 0 0 0'}}>
         {items.map((item) => (
-          <VStack as="li" key={item.slug}>
+          <VStack as="li" key={item.slug} id={item.slug}>
             {item.file ? (
               <ClickableCard
                 variant="cell"

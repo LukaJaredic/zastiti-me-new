@@ -23,6 +23,16 @@
     }
   }
 
+  /* On the narrowest phones the bar's logo is 40px tall, not 44: the 8px
+     that gives is the 4px between the bar's buttons, which a 360px screen
+     has no other room for. The sheets' first row is the same bar. */
+  @media (width < 380px) {
+    .astryx-top-nav [data-logo] {
+      width: auto;
+      height: calc(10 * var(--spacing-1));
+    }
+  }
+
   /* Light/dark before hydration. The root layout's inline script sets the
      saved pick on <html> before the first paint; a Theme wrapper following the system
      (no data-theme of its own) takes it from there. After hydration every
@@ -260,6 +270,14 @@
     scroll-margin-top: 73px;
   }
 
+  /* What the search opens inside a list (a publication, a video, a book;
+     one of the kids' questions, whose id is on its words): a little air
+     above it, where a section has its own padding. */
+  li[id],
+  .astryx-collapsible [id] {
+    scroll-margin-top: calc(73px + var(--spacing-5));
+  }
+
   [data-glossary-entry] {
     scroll-margin-top: calc(73px + var(--spacing-8));
     border-radius: var(--radius-container);
@@ -329,6 +347,41 @@
     .astryx-dialog[data-variant="menu-sheet"][data-closing] {
       animation: none;
     }
+  }
+
+  /* The part of a sheet that scrolls (SheetScroll in TopSheet.tsx). While
+     there is more above or below, the paper at that edge casts a shadow on
+     what goes under it: it says the content scrolls. The two strips sit
+     just outside the clipped box, so only their shadows show. */
+  [data-sheet-scroll] {
+    overflow: hidden;
+  }
+
+  [data-sheet-scroll]::before,
+  [data-sheet-scroll]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    height: var(--spacing-4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease-out;
+  }
+
+  [data-sheet-scroll]::before {
+    bottom: 100%;
+    box-shadow: var(--shadow-tuck-down);
+  }
+
+  [data-sheet-scroll]::after {
+    top: 100%;
+    box-shadow: var(--shadow-tuck-up);
+  }
+
+  [data-sheet-scroll][data-more-above]::before,
+  [data-sheet-scroll][data-more-below]::after {
+    opacity: 1;
   }
 }
 

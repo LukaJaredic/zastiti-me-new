@@ -17,6 +17,7 @@ import {
 } from '@/components/LibraryShelves';
 import {books, guides, videos} from '@/content/library';
 import {pageMetadata} from '@/lib/metadata';
+import {sections} from '@/lib/sections';
 import {sentenceCase} from '@/lib/text';
 import {getDictionary, getLocale} from '../dictionaries';
 
@@ -32,12 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The section ids the jump links point at. */
-const shelf = {
-  publications: 'publikacije',
-  guides: 'vodici',
-  videos: 'video',
-  books: 'knjige',
-} as const;
+const shelf = sections.library;
 
 /** Who a shelf is for: the audience's icon and name, in its colour. */
 function ShelfFor({audience, label}: {audience: 'parents' | 'kids'; label: string}) {

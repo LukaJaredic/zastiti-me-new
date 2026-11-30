@@ -17,7 +17,9 @@ import type {Locale} from '@/lib/i18n';
  * two doors, which show the same shelves under their own headings: the
  * parents' door the publications and guides, the kids' door the videos and
  * books. Each takes the locale and the messages and reads the collection
- * itself, so the pages only place it.
+ * itself, so the pages only place it. A publication, a video and a book
+ * each carry an id (the slug, the YouTube id), which is where the search
+ * opens them (lib/searchIndex.ts).
  */
 
 type ShelfProps = {
@@ -72,7 +74,7 @@ export function VideoShelf({messages, limit}: ShelfProps) {
       })}
     >
       {videos.slice(0, limit).map((v) => (
-        <VStack as="li" key={v.youtubeId}>
+        <VStack as="li" key={v.youtubeId} id={v.youtubeId}>
           <VideoCard
             youtubeId={v.youtubeId}
             title={v.title}
@@ -103,7 +105,7 @@ export function BookShelf({messages, limit}: ShelfProps) {
       }}
     >
       {books.slice(0, limit).map((b) => (
-        <VStack as="li" key={b.slug}>
+        <VStack as="li" key={b.slug} id={b.slug}>
           <BookCard
             title={b.title}
             source={b.source}

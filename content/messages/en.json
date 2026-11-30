@@ -832,5 +832,40 @@
     "found": "Terms found: {count}",
     "empty": "No term matches “{query}”.",
     "allTerms": "All terms"
+  },
+  "search": {
+    "open": "Search the site",
+    "close": "Close search",
+    "label": "Search the site",
+    "placeholder": "e.g. fake account",
+    "found": "Found: {count}",
+    "more": "Showing the first {shown}. Add another word to narrow the search.",
+    "empty": "Nothing matches “{query}”. Try another word.",
+    "failed": "The search didn’t load. Check your connection and try again.",
+    "kinds": {
+      "page": "Page",
+      "publication": "Publication",
+      "guide": "Guide",
+      "video": "Video",
+      "book": "Book",
+      "activity": "Activity"
+    },
+    "keywords": {
+      "sos": "help urgent emergency sos report abuse harassment blackmail threats cyberbullying bullying",
+      "parents": "parent mum mom dad guardian protect child",
+      "emergency": "police urgent danger help what to do",
+      "report": "report profile post message comment social networks",
+      "advice": "advice tips rules talk evidence school support",
+      "kids": "children child pupil teenager teen safety internet",
+      "violence": "cyberbullying online bullying peer violence harassment insults mocking abuse",
+      "tips": "tips password links personal data age",
+      "quiz": "game test knowledge check",
+      "app": "app application android phone monitoring parental controls download",
+      "install": "download install Google Play Android iPhone iOS",
+      "library": "books handbooks reading pdf materials resources",
+      "about": "who we are association ngo organisation organization team",
+      "contact": "phone email address message write to us",
+      "glossary": "dictionary terms meaning words explained definition"
+    }
   }
 }

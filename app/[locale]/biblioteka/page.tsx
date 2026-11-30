@@ -35,7 +35,7 @@ export default async function LibraryPage() {
 
   const rows = publications.map((p) => ({
     slug: p.slug,
-    title: p.title[locale],
+    title: p.title,
     byline: `${p.author} · ${p.publisher[locale]}`,
     description: p.description[locale],
     cover: p.cover,

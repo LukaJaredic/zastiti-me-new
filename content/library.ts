@@ -3,7 +3,8 @@ import type {Locale} from '@/lib/i18n';
 /**
  * The library's publications for parents (Biblioteka), newest first. The
  * text is the approved copy from the old site, with its all-caps titles in
- * sentence case.
+ * sentence case. Titles stay in the original in both languages, matching
+ * the covers and the PDFs.
  *
  * `cover` is a file in public/images/library/; a publication without one
  * shows a plain paper slip. `file` is where the row opens the publication:
@@ -16,7 +17,8 @@ type Localized = Record<Locale, string>;
 
 export type Publication = {
   slug: string;
-  title: Localized;
+  /** The original title: the books are only in Serbian, so English keeps it. */
+  title: string;
   author: string;
   publisher: Localized;
   description: Localized;
@@ -27,7 +29,7 @@ export type Publication = {
 export const publications: Publication[] = [
   {
     slug: 'digitalno-nasilje',
-    title: {me: 'Digitalno nasilje', en: 'Digitalno nasilje'},
+    title: 'Digitalno nasilje',
     author: 'Bojana Dinić',
     publisher: {
       me: 'Filozofski fakultet u Novom Sadu, 2022',
@@ -42,10 +44,7 @@ export const publications: Publication[] = [
   },
   {
     slug: 'vodic-za-prevenciju',
-    title: {
-      me: 'Vodič za prevenciju rizične upotrebe društvenih mreža',
-      en: 'Guide to preventing risky social media use',
-    },
+    title: 'Vodič za prevenciju rizične upotrebe društvenih mreža',
     author: 'Bojana Dinić',
     publisher: {
       me: 'Filozofski fakultet u Novom Sadu, 2021',
@@ -60,10 +59,7 @@ export const publications: Publication[] = [
   },
   {
     slug: 'rizicna-upotreba',
-    title: {
-      me: 'Rizična upotreba društvenih mreža kod adolescenata',
-      en: 'Risky social media use among adolescents',
-    },
+    title: 'Rizična upotreba društvenih mreža kod adolescenata',
     author: 'Bojana Dinić et al.',
     publisher: {
       me: 'Filozofski fakultet u Novom Sadu, 2021',

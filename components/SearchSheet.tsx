@@ -185,13 +185,10 @@ function Search({
       </HStack>
       <SheetScroll resetOn={query}>
         {/* Dragging the results puts a phone's keyboard away, as apps do:
-            the whole sheet is then theirs. The field stays in reach. The
-            room under the results is their sheet's shadow (--shadow-cut
-            falls about 32px), which the scroll box would otherwise cut. */}
+            the whole sheet is then theirs. The field stays in reach. */}
         <VStack
           gap={4}
           paddingInline={6}
-          paddingBlockEnd={8}
           width="100%"
           style={column}
           onTouchMove={() => field.current?.blur()}
@@ -200,10 +197,15 @@ function Search({
             {status}
           </Text>
           {/* Every result is a link, so a click anywhere in here (or Enter
-              on a result) has chosen one. */}
-          <VStack ref={results} onClick={onClose}>
-            {shown.length > 0 ? <Results entries={shown} /> : null}
-          </VStack>
+              on a result) has chosen one. The room under them is their
+              sheet's shadow (--shadow-cut falls about 32px), which the
+              scroll box would otherwise cut. Only with results: an empty
+              search is just the field. */}
+          {shown.length > 0 ? (
+            <VStack ref={results} onClick={onClose} paddingBlockEnd={8}>
+              <Results entries={shown} />
+            </VStack>
+          ) : null}
         </VStack>
       </SheetScroll>
     </>

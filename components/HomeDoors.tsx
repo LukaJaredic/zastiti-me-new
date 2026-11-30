@@ -10,6 +10,7 @@ import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Icon} from '@astryxdesign/core/Icon';
+import {doorPictureSizes} from './DoorPicture';
 
 export type Door = {
   audience: 'kids' | 'parents';
@@ -50,8 +51,14 @@ export function HomeDoors({doors}: {doors: Door[]}) {
               under the text's edge (doorLayout in zastitiTheme.ts). Neither
               takes pointer events, so the whole door is one link.
               The art shares a transition name with the picture at the top of
-              the door's page (DoorPicture), so it travels there and back. */}
-          <ViewTransition name={`door-${d.audience}`} share="door-picture" default="none">
+              the door's page (DoorPicture), so it travels there and back.
+              The second class marks the way back (a door's page to home),
+              which has its own timing (app/globals.css). */}
+          <ViewTransition
+            name={`door-${d.audience}`}
+            share="door-picture door-picture-returning"
+            default="none"
+          >
             <VStack
               style={{
                 gridRow: '1',
@@ -72,7 +79,7 @@ export function HomeDoors({doors}: {doors: Door[]}) {
                 preload={i === 0}
                 fetchPriority={i === 0 ? 'high' : 'auto'}
                 loading="eager"
-                sizes="(min-width: 1024px) 50vw, 70vw"
+                sizes={doorPictureSizes}
                 style={{
                   objectFit: 'cover',
                   objectPosition: 'var(--door-art-position)',

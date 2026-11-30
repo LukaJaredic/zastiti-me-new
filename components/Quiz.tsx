@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {ArrowLeftIcon, ArrowCounterClockwiseIcon} from '@phosphor-icons/react';
 import {Card} from '@astryxdesign/core/Card';
 import {ClickableCard} from '@astryxdesign/core/ClickableCard';
@@ -38,6 +38,38 @@ function resultOf(answers: Choice[]): 'good' | 'average' | 'bad' {
   return 'bad';
 }
 
+const CHOICES: Choice[] = ['a', 'b', 'c'];
+
+/** The order the answers are shown in, one per question. */
+type Orders = Choice[][];
+
+/**
+ * A fixed but already mixed order, so the server and the browser's first
+ * render agree and the careful answer still isn't always last.
+ */
+function fixedOrders(total: number): Orders {
+  const patterns: Orders = [
+    ['c', 'a', 'b'],
+    ['b', 'c', 'a'],
+    ['a', 'c', 'b'],
+    ['c', 'b', 'a'],
+    ['b', 'a', 'c'],
+  ];
+  return Array.from({length: total}, (_, i) => patterns[i % patterns.length]);
+}
+
+/** A fresh random order for every question (Fisher–Yates). */
+function randomOrders(total: number): Orders {
+  return Array.from({length: total}, () => {
+    const order = [...CHOICES];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  });
+}
+
 /**
  * The safety quiz on its sheet of paper: one question at a time, each
  * answer a button that moves on to the next, a step back, and at the end
@@ -45,8 +77,16 @@ function resultOf(answers: Choice[]): 'good' | 'average' | 'bad' {
  * sent: the answers live only in this component.
  */
 export function Quiz({messages}: {messages: QuizMessages}) {
-  const [answers, setAnswers] = useState<Choice[]>([]);
   const total = messages.questions.length;
+  const [answers, setAnswers] = useState<Choice[]>([]);
+  // The order is drawn once per attempt, so going back shows the same one.
+  const [orders, setOrders] = useState<Orders>(() => fixedOrders(total));
+  useEffect(() => {
+    // Only in the browser, after hydration: a random order on the server
+    // would not match the client's.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOrders(randomOrders(total));
+  }, [total]);
   const current = Math.min(answers.length, total - 1);
   const isDone = answers.length === total;
   const question = messages.questions[current];
@@ -65,7 +105,10 @@ export function Quiz({messages}: {messages: QuizMessages}) {
               size="lg"
               label={messages.tryAgain}
               icon={<Icon icon={ArrowCounterClockwiseIcon} />}
-              onClick={() => setAnswers([])}
+              onClick={() => {
+                setOrders(randomOrders(total));
+                setAnswers([]);
+              }}
             />
           </HStack>
         </VStack>
@@ -97,7 +140,7 @@ export function Quiz({messages}: {messages: QuizMessages}) {
             <Heading level={3}>{question.question}</Heading>
           </VStack>
           <VStack gap={3}>
-            {(['a', 'b', 'c'] as const).map((choice) => (
+            {orders[current].map((choice) => (
               // A card, not a Button: an answer may run to two lines on a
               // phone, and a button's label is cut off at one.
               <ClickableCard

@@ -205,6 +205,17 @@
     }
   }
 
+  /* A door has no hover or press shade (the dark wash a clickable card
+     lays over itself). It rises and presses instead, and the wash would
+     sit on the illustration: when the door opens, the picture lifts out
+     from under it and jumps a shade brighter. */
+  .astryx-clickable-card:is(
+      [data-variant="door-kids"],
+      [data-variant="door-parents"]
+    )::after {
+    background-color: transparent;
+  }
+
   /* The glossary page (/sta-znaci). From tablets up the title and search
      stay in view beside the long list. On phones, where they stack above
      it, only the search field sticks, under the header: its wrapper joins
@@ -350,46 +361,107 @@
   pointer-events: none;
 }
 
-/* 1. The picture. Both snapshots keep their own proportions and are
-      cropped by the travelling frame, so nothing is squeezed. */
+/* 1. The picture. The door's art and the page's picture are two crops of
+      one drawing, loaded from the same file (doorPictureSizes in
+      components/DoorPicture.tsx). Each direction starts on the picture
+      already on screen and ends on the one that lands. They swap in a
+      short cross-fade while the frame still has the door's shape, when
+      the two look the same: as it sets off on the way in, as it settles
+      on the way back. The frame starts and ends slowly, which gives the
+      swap that time and keeps the picture over the door while the door
+      fades, instead of shrinking away from it. */
 ::view-transition-group(.door-picture) {
   animation-duration: 560ms;
-  animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
-  overflow: clip;
-  border-radius: 32px;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 2;
+}
+::view-transition-image-pair(.door-picture) {
+  overflow: clip;
+  border-radius: var(--radius-page);
+  box-shadow: var(--shadow-cut);
 }
 ::view-transition-old(.door-picture),
 ::view-transition-new(.door-picture) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 60%;
-  animation-duration: 280ms;
+  animation-duration: 180ms;
+}
+/* The same crops as the doors' art: `--door-art-position` in
+   src/themes/zastiti/zastitiTheme.ts. Keep the two in step. */
+::view-transition-old(door-kids),
+::view-transition-new(door-kids) {
+  object-position: right 35%;
+}
+::view-transition-old(door-parents),
+::view-transition-new(door-parents) {
+  object-position: left 35%;
+}
+/* The way back (a door's page to home): the swap waits until the frame is
+   settling into the door. */
+::view-transition-old(.door-picture-returning),
+::view-transition-new(.door-picture-returning) {
+  animation-delay: 380ms;
 }
 
-/* On the way in (home to a door's page) only the page's picture is drawn,
-   shrinking from the door to its place. The door's own picture is cropped
-   differently, and cross-fading the two shows both at once: a full-size
-   ghost behind the one getting smaller. */
-::view-transition-old(.door-picture-arriving) {
-  display: none;
+/* Under 1024px the door's art is not a card: it has square corners, no
+   shadow, and fades out under the door's words (`--door-art-mask` in the
+   theme), and its shape is far from the page's picture. There only the
+   page's picture is drawn, both ways: it starts as the door's art and
+   becomes the card on the way, and the reverse on the way back.
+   `--door-veil` is how solid the faded edge is: 0 on the door, 1 on the
+   page. */
+@property --door-veil {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
 }
-::view-transition-new(.door-picture-arriving) {
-  animation: none;
+@media (width < 1024px) {
+  ::view-transition-old(.door-picture),
+  ::view-transition-new(.door-picture) {
+    animation: none;
+  }
+  ::view-transition-old(.door-picture-arriving),
+  ::view-transition-new(.door-picture-returning) {
+    display: none;
+  }
+  ::view-transition-old(door-kids),
+  ::view-transition-new(door-kids) {
+    object-position: 70% 60%;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / var(--door-veil)), #000 45%);
+  }
+  ::view-transition-old(door-parents),
+  ::view-transition-new(door-parents) {
+    object-position: 0% 60%;
+    mask-image: linear-gradient(to left, rgb(0 0 0 / var(--door-veil)), #000 26%);
+  }
+  ::view-transition-image-pair(.door-picture-arriving) {
+    animation: 560ms cubic-bezier(0.4, 0, 0.2, 1) both door-art-to-card;
+  }
+  ::view-transition-image-pair(.door-picture-returning) {
+    animation: 560ms cubic-bezier(0.4, 0, 0.2, 1) both door-card-to-art;
+  }
 }
-/* Only on the way in: the picture waits a beat so the doors start to fade
-   first. Scoped to the arriving class so the way back (page to home) keeps
-   its normal timing. */
-::view-transition-group(.door-picture-arriving) {
-  animation-delay: 120ms;
+@keyframes door-art-to-card {
+  from {
+    border-radius: 0;
+    box-shadow: none;
+    --door-veil: 0;
+  }
+}
+@keyframes door-card-to-art {
+  to {
+    border-radius: 0;
+    box-shadow: none;
+    --door-veil: 0;
+  }
 }
 
 /* 2. Leaving. The doors step back a touch as they fade; a door's page
       sinks a little. */
 ::view-transition-old(home-doors):only-child {
   animation:
-    200ms ease-in both door-fade-out,
+    160ms ease-in both door-fade-out,
     260ms ease-in both door-step-back;
 }
 ::view-transition-old(door-intro):only-child {
@@ -428,10 +500,12 @@
     360ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both door-fade-in,
     420ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both door-rise;
 }
+/* The doors come in once the picture is most of the way back, so the
+   door it is returning to doesn't show around it as a larger card. */
 ::view-transition-new(home-doors):only-child {
   animation:
-    320ms ease-out 160ms both door-fade-in,
-    380ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms both door-step-forward;
+    280ms ease-out 260ms both door-fade-in,
+    300ms cubic-bezier(0.2, 0.7, 0.2, 1) 260ms both door-step-forward;
 }
 
 @keyframes door-fade-out {
@@ -470,6 +544,7 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),
+  ::view-transition-image-pair(*),
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;

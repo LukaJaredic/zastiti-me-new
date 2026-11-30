@@ -276,8 +276,8 @@ export default async function ParentsPage() {
             <Illustration
               src="/images/app/otac-i-sin.webp"
               alt={app.images.hero}
-              width={1005}
-              height={1100}
+              width={1106}
+              height={1422}
             />
           </SplitArt>
         </Section>

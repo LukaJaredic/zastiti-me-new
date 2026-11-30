@@ -2,7 +2,7 @@
 
 import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
-import {TranslateIcon, WarningCircleIcon} from '@phosphor-icons/react';
+import {MagnifyingGlassIcon, TranslateIcon, WarningCircleIcon} from '@phosphor-icons/react';
 import {TopNav, TopNavItem} from '@astryxdesign/core/TopNav';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Button} from '@astryxdesign/core/Button';
@@ -10,10 +10,12 @@ import {Icon} from '@astryxdesign/core/Icon';
 import {locales, type Locale} from '@/lib/i18n';
 import {Logo} from './Logo';
 import {MobileMenu} from './MobileMenu';
-import {menuState, useMenuState} from './menuState';
+import {SearchSheet, type SearchContent} from './SearchSheet';
+import {sheetState, useSheetState} from './sheetState';
 import {ThemeToggle} from './ThemeToggle';
 import {
   isCurrentPath,
+  phoneBarEnd,
   sosPath,
   underlineSeed,
   type NavLink,
@@ -27,18 +29,22 @@ export type HeaderContent = {
   languageLabel: string;
   themeDarkLabel: string;
   themeLightLabel: string;
+  searchLabel: string;
+  search: Omit<SearchContent, 'siteName' | 'sosLabel'>;
   primary: NavLink[];
   menu: NavLink[];
 };
 
 const menuId = 'site-menu';
+const searchId = 'site-search';
 
 /**
  * The site header: the logo and five plain words on the left, read as one
  * line; on the right only buttons, the language and theme switches as one
- * pair and, set apart on the far right, the one SOS button. Below 1024px
+ * group and, set apart on the far right, the one SOS button. Below 1024px
  * the bar keeps the logo, SOS and the menu button, which opens MobileMenu,
- * the paper sheet.
+ * the paper sheet. The search button is in both bars and opens SearchSheet,
+ * the same sheet, at every width.
  *
  * Both bars are always rendered and app/globals.css shows one of them by
  * width (data-site-header). A JavaScript media query can't run on the
@@ -54,12 +60,12 @@ export function SiteHeader({
   content: HeaderContent;
 }) {
   const pathname = usePathname();
-  // The menu's state is shared by both languages' headers (menuState), so
+  // The sheets' state is shared by both languages' headers (sheetState), so
   // a language switch from the menu arrives with the menu still open. Any
-  // other change of page closes it.
-  const menu = useMenuState();
+  // other change of page closes the open sheet.
+  const sheet = useSheetState();
   useEffect(() => {
-    menuState.arrivedAt(pathname);
+    sheetState.arrivedAt(pathname);
   }, [pathname]);
   const home = `/${locale}`;
 
@@ -78,6 +84,19 @@ export function SiteHeader({
     />
   );
 
+  const search = (
+    <Button
+      label={content.searchLabel}
+      variant="ghost"
+      size="lg"
+      isIconOnly
+      icon={<Icon icon={MagnifyingGlassIcon} />}
+      onClick={() => sheetState.open('search')}
+      aria-expanded={sheet.open === 'search'}
+      aria-controls={searchId}
+    />
+  );
+
   return (
     <>
       <TopNav
@@ -85,7 +104,13 @@ export function SiteHeader({
         label={content.navLabel}
         heading={<Logo name={content.siteName} href={home} />}
         endContent={
-          <HStack gap={2} vAlign="center">
+          // Search sits before SOS, so SOS and the menu button stay where
+          // the sheets' own first row repeats them. No gaps, and the menu
+          // button hangs its own margin over the column's edge (its glyph
+          // sits on the edge): the icon buttons carry 12px of air around
+          // their glyph already, and the four fit a 360px phone on one line.
+          <HStack gap={0} vAlign="center" style={phoneBarEnd}>
+            {search}
             {sos}
             <Button
               label={content.navLabel}
@@ -93,8 +118,8 @@ export function SiteHeader({
               size="lg"
               isIconOnly
               icon={<Icon icon="menu" />}
-              onClick={menuState.open}
-              aria-expanded={menu.isOpen}
+              onClick={() => sheetState.open('menu')}
+              aria-expanded={sheet.open === 'menu'}
               aria-controls={menuId}
             />
           </HStack>
@@ -102,9 +127,9 @@ export function SiteHeader({
       />
       <MobileMenu
         id={menuId}
-        isOpen={menu.isOpen}
-        opensInPlace={menu.opensInPlace}
-        onClose={menuState.close}
+        isOpen={sheet.open === 'menu'}
+        opensInPlace={sheet.opensInPlace}
+        onClose={sheetState.close}
         home={home}
         sosHref={sosHref}
         languageHref={languageHref}
@@ -120,6 +145,19 @@ export function SiteHeader({
           languageLabel: content.languageLabel,
           themeDarkLabel: content.themeDarkLabel,
           themeLightLabel: content.themeLightLabel,
+        }}
+      />
+      <SearchSheet
+        id={searchId}
+        isOpen={sheet.open === 'search'}
+        onClose={sheetState.close}
+        locale={locale}
+        home={home}
+        sosHref={sosHref}
+        content={{
+          siteName: content.siteName,
+          sosLabel: content.sosLabel,
+          ...content.search,
         }}
       />
       <TopNav
@@ -146,13 +184,14 @@ export function SiteHeader({
           </HStack>
         }
         endContent={
-          // The two settings sit together as a pair (4px apart), set 24px back
+          // Search and the two settings sit together (4px apart), set 24px back
           // from SOS so they never read as part of it. SOS keeps the column's
           // right edge: the same place on every page and at every width,
           // beside the menu on phones. The centred nav words re-centre in the
           // room left, so this gap doesn't crowd them at 1024px.
           <HStack gap={6} vAlign="center">
             <HStack gap={1} vAlign="center">
+              {search}
               <Button
                 label={content.languageLabel}
                 variant="ghost"

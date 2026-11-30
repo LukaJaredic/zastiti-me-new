@@ -1,21 +1,9 @@
 import {redirect} from 'next/navigation';
 import {locale} from 'next/root-params';
 import {defaultLocale, hasLocale, type Locale} from '@/lib/i18n';
-import type me from '@/content/messages/me.json';
+import {getMessages, type Messages} from '@/lib/messages';
 
-/**
- * The shape every locale must match: Montenegrin is the source of truth.
- * A key missing from (or extra in) en.json fails `tsc` here.
- */
-export type Messages = typeof me;
-
-const dictionaries: Record<Locale, () => Promise<Messages>> = {
-  me: () => import('@/content/messages/me.json').then((m) => m.default),
-  en: () =>
-    import('@/content/messages/en.json').then(
-      (m) => m.default satisfies Messages,
-    ),
-};
+export type {Messages};
 
 /**
  * The current request's locale, read from the [locale] root segment. An
@@ -32,5 +20,5 @@ export async function getLocale(): Promise<Locale> {
 
 /** Messages for the current locale. Server Components only. */
 export async function getDictionary(): Promise<Messages> {
-  return dictionaries[await getLocale()]();
+  return getMessages(await getLocale());
 }

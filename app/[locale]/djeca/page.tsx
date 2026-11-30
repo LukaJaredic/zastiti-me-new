@@ -24,6 +24,7 @@ import {Quiz} from '@/components/Quiz';
 import {ReportLinks} from '@/components/ReportLinks';
 import {sosPath} from '@/components/siteNav';
 import {pageMetadata} from '@/lib/metadata';
+import {sections as siteSections} from '@/lib/sections';
 import {sentenceCase} from '@/lib/text';
 import {getDictionary, getLocale} from '../dictionaries';
 
@@ -38,15 +39,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const sections = {
-  violence: 'nasilje',
-  questions: 'pitanja',
-  report: 'prijava',
-  tips: 'surfanje',
-  quiz: 'kviz',
-  videos: 'video',
-  books: 'knjige',
-} as const;
+const sections = siteSections.kids;
+const shelf = siteSections.library;
 
 const icon = (name: string) => `/images/kids/nasilje-${name}.webp`;
 
@@ -254,7 +248,7 @@ export default async function KidsPage() {
               {kids['videos-desc']}
             </Text>
             <ViewMore
-              href={`/${locale}/biblioteka#video`}
+              href={`/${locale}/biblioteka#${shelf.videos}`}
               label={rest['view-more']}
               shelf={videosTitle}
             />
@@ -272,7 +266,7 @@ export default async function KidsPage() {
               {kids['ebookstore-desc']}
             </Text>
             <ViewMore
-              href={`/${locale}/biblioteka#knjige`}
+              href={`/${locale}/biblioteka#${shelf.books}`}
               label={rest['view-more']}
               shelf={booksTitle}
             />

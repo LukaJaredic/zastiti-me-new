@@ -94,6 +94,16 @@ export default async function RootLayout({
                     languageLabel: components.header.languageSwitcherAria,
                     themeDarkLabel: components.header.themeDark,
                     themeLightLabel: components.header.themeLight,
+                    searchLabel: messages.search.open,
+                    search: {
+                      closeLabel: messages.search.close,
+                      label: messages.search.label,
+                      placeholder: messages.search.placeholder,
+                      found: messages.search.found,
+                      more: messages.search.more,
+                      empty: messages.search.empty,
+                      failed: messages.search.failed,
+                    },
                     primary: primaryLinks(messages),
                     menu: menuLinks(messages),
                   }}

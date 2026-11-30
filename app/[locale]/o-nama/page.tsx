@@ -15,6 +15,7 @@ import {PartnerList} from '@/components/PartnerList';
 import {team} from '@/content/team';
 import {partners} from '@/content/partners';
 import {pageMetadata} from '@/lib/metadata';
+import {sections} from '@/lib/sections';
 import {sentenceCase} from '@/lib/text';
 import {getDictionary, getLocale} from '../dictionaries';
 
@@ -72,7 +73,7 @@ export default async function AboutPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.about.mission} variant="split">
         <SplitText>
           <Heading level={2}>{sentenceCase(about.mission.title)}</Heading>
           <Para>{about.mission.para2}</Para>
@@ -85,7 +86,7 @@ export default async function AboutPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.about.activities} variant="split">
         <SplitText>
           <Heading level={2}>{sentenceCase(activities.title)}</Heading>
         </SplitText>
@@ -101,7 +102,7 @@ export default async function AboutPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="split">
+      <Section id={sections.about.team} variant="split">
         <SplitText>
           <Heading level={2}>{sentenceCase(collaborators['team-title'])}</Heading>
           <Para>{collaborators.description}</Para>
@@ -116,7 +117,7 @@ export default async function AboutPage() {
         </SplitArt>
       </Section>
 
-      <Section variant="band-muted" paddingBlock={10} paddingInline={0}>
+      <Section id={sections.about.partners} variant="band-muted" paddingBlock={10} paddingInline={0}>
         <Section variant="split">
           <SplitText>
             <Heading level={2}>{sentenceCase(collaborators['partners-title'])}</Heading>
@@ -130,7 +131,7 @@ export default async function AboutPage() {
         </Section>
       </Section>
 
-      <Section variant="band-brand" paddingBlock={10} paddingInline={0}>
+      <Section id={sections.about.support} variant="band-brand" paddingBlock={10} paddingInline={0}>
         <Section variant="split-lead">
           <SplitText centred>
             <Heading level={2}>{sentenceCase(support.title)}</Heading>

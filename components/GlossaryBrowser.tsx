@@ -5,21 +5,9 @@ import {MagnifyingGlassIcon} from '@phosphor-icons/react';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
+import {fold} from '@/lib/search';
 
 export type GlossaryItem = {slug: string; term: string; definition: string};
-
-/**
- * Folds text for matching, so a phone keyboard without š, č, ć, ž or đ
- * still finds the word: lower case, no accents, đ and dj as d.
- */
-function fold(text: string) {
-  return text
-    .toLocaleLowerCase('sr-Latn')
-    .replace(/đ/g, 'd')
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/dj/g, 'd');
-}
 
 /** "Blokiranje (block)" → ["Blokiranje", "(block)"]. */
 function splitTerm(term: string): [string, string | null] {

@@ -832,5 +832,40 @@
     "found": "Pronađeno pojmova: {count}",
     "empty": "Nijedan pojam ne odgovara pretrazi „{query}“.",
     "allTerms": "Svi pojmovi"
+  },
+  "search": {
+    "open": "Pretraži sajt",
+    "close": "Zatvori pretragu",
+    "label": "Pretraži sajt",
+    "placeholder": "npr. lažni profil",
+    "found": "Pronađeno: {count}",
+    "more": "Prikazano je prvih {shown}. Dopiši još koju riječ da suziš pretragu.",
+    "empty": "Ništa ne odgovara pretrazi „{query}“. Probaj drugu riječ.",
+    "failed": "Pretraga se nije učitala. Provjeri vezu i pokušaj ponovo.",
+    "kinds": {
+      "page": "Stranica",
+      "publication": "Publikacija",
+      "guide": "Vodič",
+      "video": "Video",
+      "book": "Knjiga",
+      "activity": "Aktivnost"
+    },
+    "keywords": {
+      "sos": "pomoć hitno sos prijava zlostavljanje maltretiranje uznemiravanje ucjena prijetnje cyberbullying sajber nasilje bullying",
+      "parents": "roditelj mama tata staratelj zaštita djeteta",
+      "emergency": "policija hitno opasnost pomoć šta da radim",
+      "report": "prijaviti profil objavu poruku komentar društvene mreže report",
+      "advice": "savjet pravila razgovor dokazi škola podrška",
+      "kids": "djeca dijete učenik tinejdžer sigurnost internet",
+      "violence": "cyberbullying sajber nasilje vršnjačko nasilje maltretiranje vrijeđanje ismijavanje uznemiravanje zlostavljanje bullying",
+      "tips": "savjeti lozinka linkovi lični podaci uzrast",
+      "quiz": "igra test znanje provjeri",
+      "app": "aplikacija android telefon nadzor roditeljska kontrola preuzimanje",
+      "install": "preuzmi instaliraj Google Play Android iPhone iOS",
+      "library": "knjige priručnici literatura čitanje pdf materijali",
+      "about": "ko smo udruženje nvo organizacija tim",
+      "contact": "telefon email mejl adresa poruka pišite nam",
+      "glossary": "rječnik pojmovi značenje riječi objašnjenje"
+    }
   }
 }

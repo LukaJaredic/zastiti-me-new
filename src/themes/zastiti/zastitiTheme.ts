@@ -415,8 +415,14 @@ export const zastitiTheme = defineTheme({
         borderTopColor: 'transparent',
       },
       // The menu sheet's paper: cream with grain, and a torn bottom edge cut
-      // by a mask (the paper above it, the torn tile along the bottom).
+      // by a mask (the paper above it, the torn tile along the bottom). Never
+      // taller than the screen less 64px of page to tap: a column, so what
+      // is under its first row scrolls inside it (TopSheet) and the torn
+      // edge stays in view.
       'variant:menu-sheet': {
+        display: 'flex',
+        flexDirection: 'column',
+        maxHeight: 'calc(100dvh - 16 * var(--spacing-1))',
         backgroundColor: 'var(--paper-sheet)',
         backgroundImage: 'var(--paper-grain)',
         maskImage: 'linear-gradient(#000 0 0), var(--paper-torn-edge)',

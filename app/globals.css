@@ -260,6 +260,14 @@
     scroll-margin-top: 73px;
   }
 
+  /* What the search opens inside a list (a publication, a video, a book;
+     one of the kids' questions, whose id is on its words): a little air
+     above it, where a section has its own padding. */
+  li[id],
+  .astryx-collapsible [id] {
+    scroll-margin-top: calc(73px + var(--spacing-5));
+  }
+
   [data-glossary-entry] {
     scroll-margin-top: calc(73px + var(--spacing-8));
     border-radius: var(--radius-container);

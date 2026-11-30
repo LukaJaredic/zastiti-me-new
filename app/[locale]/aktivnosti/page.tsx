@@ -38,6 +38,7 @@ export default async function ActivitiesPage() {
     title: a.title[locale],
     summary: a.summary[locale],
     demoLabel: a.demo ? copy.demo.label : undefined,
+    image: a.image,
   }));
 
   return (
@@ -57,7 +58,7 @@ export default async function ActivitiesPage() {
         <SplitArt>
           <VStack gap={4}>
             {hasDemo ? <Banner status="info" title={copy.demo.notice} /> : null}
-            <EntryList items={rows} />
+            <EntryList items={rows} withPictures />
           </VStack>
         </SplitArt>
       </Section>

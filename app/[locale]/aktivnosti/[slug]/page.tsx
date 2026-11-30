@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import {Suspense} from 'react';
 import {notFound} from 'next/navigation';
+import Image from 'next/image';
 import {ArrowLeftIcon} from '@phosphor-icons/react/dist/ssr';
 import {Section} from '@astryxdesign/core/Section';
 import {VStack} from '@astryxdesign/core/VStack';
@@ -38,8 +39,8 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
 /**
  * One activity (the Članak template): the way back, the title and the date
- * beside the text in the reading column. A demo activity says so above its
- * text.
+ * beside the text in the reading column, its picture above the text when
+ * it has one. A demo activity says so above it all.
  *
  * The slug is URL data, so it is read inside Suspense: the route's shared
  * shell stays free of it (Partial Prefetching, see Next's "Adopting Partial
@@ -78,6 +79,23 @@ async function ActivityArticle({params}: Props) {
         <SplitArt>
           <VStack gap={6}>
             {activity.demo ? <Banner status="info" title={copy.demo.articleNotice} /> : null}
+            {activity.image ? (
+              <Image
+                src={activity.image.src}
+                alt={activity.image.alt[locale]}
+                width={activity.image.width}
+                height={activity.image.height}
+                sizes="(min-width: 1024px) 608px, 100vw"
+                preload
+                style={{
+                  width: '100%',
+                  maxWidth: '38rem',
+                  height: 'auto',
+                  borderRadius: 'var(--radius-container)',
+                  boxShadow: 'var(--shadow-low)',
+                }}
+              />
+            ) : null}
             <ArticleBody blocks={activity.body[locale]} />
           </VStack>
         </SplitArt>

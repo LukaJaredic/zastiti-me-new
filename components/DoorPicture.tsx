@@ -21,13 +21,8 @@ export function DoorPicture({
 }) {
   return (
     // `default="none"`: the picture moves only as half of the pair, not on
-    // every other navigation. The second class marks the way in (home to
-    // this page), where only this picture is drawn (app/globals.css).
-    <ViewTransition
-      name={`door-${audience}`}
-      share="door-picture door-picture-arriving"
-      default="none"
-    >
+    // every other navigation.
+    <ViewTransition name={`door-${audience}`} share="door-picture" default="none">
       <Card
         variant={audience === 'kids' ? 'door-kids' : 'door-parents'}
         padding={0}

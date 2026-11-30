@@ -368,23 +368,6 @@
   animation-duration: 280ms;
 }
 
-/* On the way in (home to a door's page) only the page's picture is drawn,
-   shrinking from the door to its place. The door's own picture is cropped
-   differently, and cross-fading the two shows both at once: a full-size
-   ghost behind the one getting smaller. */
-::view-transition-old(.door-picture-arriving) {
-  display: none;
-}
-::view-transition-new(.door-picture-arriving) {
-  animation: none;
-}
-/* Only on the way in: the picture waits a beat so the doors start to fade
-   first. Scoped to the arriving class so the way back (page to home) keeps
-   its normal timing. */
-::view-transition-group(.door-picture-arriving) {
-  animation-delay: 120ms;
-}
-
 /* 2. Leaving. The doors step back a touch as they fade; a door's page
       sinks a little. */
 ::view-transition-old(home-doors):only-child {

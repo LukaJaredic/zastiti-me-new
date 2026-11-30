@@ -185,11 +185,13 @@ function Search({
       </HStack>
       <SheetScroll resetOn={query}>
         {/* Dragging the results puts a phone's keyboard away, as apps do:
-            the whole sheet is then theirs. The field stays in reach. */}
+            the whole sheet is then theirs. The field stays in reach. The
+            room under the results is their sheet's shadow (--shadow-cut
+            falls about 32px), which the scroll box would otherwise cut. */}
         <VStack
           gap={4}
           paddingInline={6}
-          paddingBlockEnd={2}
+          paddingBlockEnd={8}
           width="100%"
           style={column}
           onTouchMove={() => field.current?.blur()}

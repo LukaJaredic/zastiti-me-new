@@ -441,22 +441,6 @@ export const zastitiTheme = defineTheme({
       },
       // Inner pages: rows on the page column (see `row` and `split` above).
       'variant:row': row,
-      // The header strip without AppShell (the 404, which has no layout):
-      // the same paper, grain and shadow as the header, its two ends on the
-      // page column.
-      'variant:strip': {
-        ...row,
-        paddingBlock: 'var(--spacing-3)',
-        position: 'relative',
-        zIndex: '3',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 'var(--spacing-6)',
-        backgroundColor: 'var(--paper-strip)',
-        backgroundImage: 'var(--paper-grain)',
-        boxShadow: 'var(--shadow-strip)',
-      },
       'variant:split': split,
       'variant:split-lead': splitLead,
       // Text beside a form (Kontakt, the report page), a sheet of rows

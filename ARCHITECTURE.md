@@ -77,7 +77,7 @@ These are the rules the code relies on. Breaking one needs a discussion and an u
 
 ### Not found
 
-`app/[locale]/layout.tsx` is the root layout, and a `not-found.tsx` inside `[locale]` renders a broken error shell (tested on Next 16.4.6). Instead, `experimental.globalNotFound` is on, and `app/global-not-found.tsx` serves every 404: unmatched URLs and `notFound()` calls alike. It bypasses the layout, so it loads its own fonts, CSS and providers. It can't know the locale, so it shows Montenegrin and English together with links to `/me` and `/en`.
+`app/[locale]/layout.tsx` is the root layout, and a `not-found.tsx` inside `[locale]` renders a broken error shell (tested on Next 16.4.6). Instead, `experimental.globalNotFound` is on, and `app/global-not-found.tsx` serves every 404: unmatched URLs and `notFound()` calls alike. It bypasses the layout, so it loads its own fonts, CSS and providers. It can't know the locale, so it shows Montenegrin and English together with links to `/me` and `/en`. Its design is the canvas's 404 page: a cut-down header strip (Section `strip`: the logo and "Prijavi nasilje", no menu), then an inner page's opening row, Montenegrin first and English under a fold, beside the cut-paper child looking for a missing puzzle piece (`public/images/not-found/`).
 - **Long-form articles:** keep bodies as short paragraphs in the collection. When an article needs real formatting (headings, lists, embedded images), add `@next/mdx` and store `content/<collection>/<slug>.<locale>.mdx`. Do it once, for all articles.
 - **Images** go in `public/images/<collection>/<slug>.webp` and render through `next/image` with real `alt` text in both locales.
 

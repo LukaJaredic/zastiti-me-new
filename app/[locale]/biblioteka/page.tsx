@@ -55,8 +55,8 @@ export default async function LibraryPage() {
         </VStack>
       </Section>
 
-      {/* Heading beside the list on desktop; above it, full width, on
-          tablets and phones, where half the width is too narrow for a row. */}
+      {/* The heading as wide as it needs, the list taking the rest; stacked
+          on phones. */}
       <Section variant="split-list" id="publikacije">
         <SplitText>
           {/* Who the shelf is for, in the parents' teal and icon. */}

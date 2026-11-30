@@ -62,18 +62,22 @@ function RowBody({item, action}: {item: PublicationRow; action?: ReactNode}) {
   return (
     <HStack gap={5} vAlign="start" width="100%">
       <Cover cover={item.cover} />
-      <VStack gap={1} style={{flex: '1 1 auto', minWidth: 0}}>
-        <Text type="large" weight="semibold" style={{color: 'inherit'}}>
-          {item.title}
-        </Text>
-        <Text type="supporting">{item.byline}</Text>
-        <VStack paddingBlockStart={1}>
-          <Text color="secondary" as="p">
-            {item.description}
+      {/* The action sits beside the text while there's room (at least 12rem
+          of text), and wraps under it on a narrow row. */}
+      <HStack gap={3} wrap="wrap" vAlign="start" style={{flex: '1 1 auto', minWidth: 0}}>
+        <VStack gap={1} style={{flex: '1 1 12rem', minWidth: 0}}>
+          <Text type="large" weight="semibold" style={{color: 'inherit'}}>
+            {item.title}
           </Text>
+          <Text type="supporting">{item.byline}</Text>
+          <VStack paddingBlockStart={1}>
+            <Text color="secondary" as="p">
+              {item.description}
+            </Text>
+          </VStack>
         </VStack>
-      </VStack>
-      {action}
+        {action}
+      </HStack>
     </HStack>
   );
 }

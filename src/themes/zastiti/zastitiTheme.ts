@@ -47,7 +47,7 @@ export const t = (v: Pair | string): [string, string] | string =>
 // The home illustrations' own background colours, sampled from the files.
 // The doors are painted in them in both modes: the art is always light, so
 // the door around it must match it exactly, and the text on it stays dark.
-const doorArt = {kids: '#f9b52e', parents: '#c7e8eb'} as const;
+const doorArt = {kids: '#fcb623', parents: '#c0e9ed'} as const;
 
 // A door is a grid. On wide screens it is one cell: the art fills it and the
 // text sits over the art's empty corner (top-left for kids, top-right for
@@ -566,8 +566,8 @@ export const zastitiTheme = defineTheme({
     'clickable-card': {
       'variant:door-kids': {...doorLayout, backgroundColor: doorArt.kids},
       // The parents' art has mother and son on the left and open sky top
-      // right: the text goes there, right-aligned against the edge so its
-      // short lines stay clear of the speech bubbles, the art anchored left.
+      // right: the text goes there, right-aligned against the edge, the art
+      // anchored left.
       'variant:door-parents': {
         ...doorLayout,
         backgroundColor: doorArt.parents,

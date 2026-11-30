@@ -5,11 +5,11 @@ import {HStack} from '@astryxdesign/core/HStack';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Text} from '@astryxdesign/core/Text';
 
-export type ActivityRow = {
+export type EntryRow = {
   slug: string;
   href: string;
-  /** Already formatted for the page's language. */
-  date: string;
+  /** The line above the title: an activity's date, a guide's topic. */
+  meta: string;
   title: string;
   summary: string;
   /** The word that marks a made-up entry ("Demo"), or nothing. */
@@ -17,11 +17,12 @@ export type ActivityRow = {
 };
 
 /**
- * Activities on one sheet, newest first, one row each, split by hairlines:
- * the date, the title and one sentence, and an arrow to its own page. A
- * demo entry says so in words before its date, not by colour alone.
+ * Entries with pages of their own (activities, guides) on one sheet, one
+ * row each, split by hairlines: a short line (the date or the topic), the
+ * title and one sentence, and an arrow to the entry's page. A demo entry
+ * says so in words before that line, not by colour alone.
  */
-export function ActivityList({items}: {items: ActivityRow[]}) {
+export function EntryList({items}: {items: EntryRow[]}) {
   return (
     <Card variant="sheet-rows" padding={0}>
       <VStack as="ul" style={{margin: '-1px 0 0 0'}}>
@@ -36,7 +37,7 @@ export function ActivityList({items}: {items: ActivityRow[]}) {
                         {`${item.demoLabel} · `}
                       </Text>
                     ) : null}
-                    {item.date}
+                    {item.meta}
                   </Text>
                   <Text type="large" weight="semibold" style={{color: 'inherit'}}>
                     {item.title}

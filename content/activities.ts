@@ -1,4 +1,5 @@
 import type {Locale} from '@/lib/i18n';
+import type {Block} from './article';
 
 /**
  * What the organisation did (Aktivnosti), newest first. Each entry has its
@@ -12,11 +13,6 @@ import type {Locale} from '@/lib/i18n';
 
 type Localized = Record<Locale, string>;
 
-/** A piece of an activity's text: a paragraph, a subheading or a list. */
-export type Block =
-  | {type: 'p'; text: string}
-  | {type: 'h2'; text: string}
-  | {type: 'ul'; items: string[]};
 
 export type Activity = {
   slug: string;

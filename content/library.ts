@@ -1,4 +1,5 @@
 import type {Locale} from '@/lib/i18n';
+import type {Block} from './article';
 
 /**
  * The library's publications for parents (Biblioteka), newest first. The
@@ -72,5 +73,227 @@ export const publications: Publication[] = [
     // The PDF has no designed cover: this is its title page.
     cover: {src: '/images/library/rizicna-upotreba.webp', width: 288, height: 410},
     file: 'https://digitalna.ff.uns.ac.rs/sites/default/files/db/books/978-86-6065-650-8.pdf',
+  },
+];
+
+/*
+ * DEMO: the guides, videos and books below stand in until the client sends
+ * real ones. `demo: true` marks each on the page. The guides are made up;
+ * the videos and books are real, free material from other organisations
+ * (UNICEF Montenegro, the UK Safer Internet Centre, Childnet), picked to
+ * show the shelves, not chosen by the client. Replace them all.
+ */
+
+/** The three kinds of guide, with the approved names from the old site. */
+export type GuideTopic = 'techGuides' | 'legalAdvice' | 'psychSupport';
+
+export type Guide = {
+  slug: string;
+  topic: GuideTopic;
+  title: Localized;
+  summary: Localized;
+  body: Record<Locale, Block[]>;
+  demo?: boolean;
+};
+
+export const guides: Guide[] = [
+  {
+    slug: 'roditeljska-kontrola-na-telefonu',
+    topic: 'techGuides',
+    demo: true,
+    title: {
+      me: 'Kako uključiti roditeljsku kontrolu na djetetovom telefonu',
+      en: 'How to turn on parental controls on your child’s phone',
+    },
+    summary: {
+      me: 'Korak po korak za Android i iPhone, i šta te postavke mogu, a šta ne.',
+      en: 'Step by step for Android and iPhone, and what those settings can and can’t do.',
+    },
+    body: {
+      me: [
+        {
+          type: 'p',
+          text: 'Roditeljska kontrola ne zamjenjuje razgovor s djetetom, ali može da ograniči vrijeme pred ekranom i sadržaj koji nije za njegov uzrast.',
+        },
+        {type: 'h2', text: 'Na Android telefonu'},
+        {
+          type: 'ul',
+          items: [
+            'Instaliraj aplikaciju Google Family Link na svoj telefon.',
+            'Poveži djetetov Google nalog sa svojim.',
+            'Podesi dnevno vrijeme i odobravanje novih aplikacija.',
+          ],
+        },
+        {type: 'h2', text: 'Na iPhone telefonu'},
+        {
+          type: 'ul',
+          items: [
+            'Otvori Podešavanja, pa Vrijeme pred ekranom.',
+            'Uključi ograničenja sadržaja i privatnosti.',
+            'Postavi šifru koju dijete ne zna.',
+          ],
+        },
+      ],
+      en: [
+        {
+          type: 'p',
+          text: 'Parental controls don’t replace talking with your child, but they can limit screen time and content that isn’t right for their age.',
+        },
+        {type: 'h2', text: 'On an Android phone'},
+        {
+          type: 'ul',
+          items: [
+            'Install the Google Family Link app on your phone.',
+            'Link your child’s Google account to yours.',
+            'Set a daily time limit and approval for new apps.',
+          ],
+        },
+        {type: 'h2', text: 'On an iPhone'},
+        {
+          type: 'ul',
+          items: [
+            'Open Settings, then Screen Time.',
+            'Turn on Content & Privacy Restrictions.',
+            'Set a passcode your child doesn’t know.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'kada-se-obratiti-policiji',
+    topic: 'legalAdvice',
+    demo: true,
+    title: {
+      me: 'Kada se obratiti policiji zbog digitalnog nasilja',
+      en: 'When to go to the police about digital violence',
+    },
+    summary: {
+      me: 'Koji oblici nasilja na internetu su krivično djelo i kako sačuvati dokaze prije prijave.',
+      en: 'Which forms of online violence are a crime, and how to keep proof before you report.',
+    },
+    body: {
+      me: [
+        {
+          type: 'p',
+          text: 'Prijetnje, ucjena i dijeljenje intimnih snimaka djeteta nijesu samo kršenje pravila mreže: to su krivična djela i treba ih prijaviti policiji.',
+        },
+        {
+          type: 'p',
+          text: 'Prije prijave sačuvaj dokaze: snimke ekrana s datumom, linkove do profila i poruka. Ne briši ništa i ne odgovaraj nasilniku.',
+        },
+      ],
+      en: [
+        {
+          type: 'p',
+          text: 'Threats, blackmail and sharing a child’s intimate images aren’t just against a network’s rules: they are crimes and should be reported to the police.',
+        },
+        {
+          type: 'p',
+          text: 'Before you report, keep proof: dated screenshots and links to the profiles and messages. Don’t delete anything and don’t reply to the abuser.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'kako-podrzati-dijete',
+    topic: 'psychSupport',
+    demo: true,
+    title: {
+      me: 'Kako podržati dijete koje trpi nasilje na internetu',
+      en: 'How to support a child who is being abused online',
+    },
+    summary: {
+      me: 'Šta reći u prvom razgovoru, a šta izbjegavati, da bi dijete i sljedeći put došlo kod tebe.',
+      en: 'What to say in the first conversation, and what to avoid, so your child comes to you again.',
+    },
+    body: {
+      me: [
+        {
+          type: 'p',
+          text: 'Kada ti dijete kaže da ga neko vrijeđa ili prijeti na internetu, najvažnije je da ostaneš smiren i da mu zahvališ što ti je reklo.',
+        },
+        {type: 'h2', text: 'Šta izbjegavati'},
+        {
+          type: 'ul',
+          items: [
+            'Ne oduzimaj telefon kao kaznu: dijete će sljedeći put prećutati.',
+            'Ne krivi dijete za ono što mu se desilo.',
+            'Ne reaguj sam prema nasilniku bez dogovora s djetetom.',
+          ],
+        },
+      ],
+      en: [
+        {
+          type: 'p',
+          text: 'When your child tells you someone is insulting or threatening them online, the most important thing is to stay calm and thank them for telling you.',
+        },
+        {type: 'h2', text: 'What to avoid'},
+        {
+          type: 'ul',
+          items: [
+            'Don’t take their phone away as a punishment: next time they’ll keep quiet.',
+            'Don’t blame your child for what happened to them.',
+            'Don’t confront the abuser yourself without agreeing it with your child.',
+          ],
+        },
+      ],
+    },
+  },
+];
+
+export function findGuide(slug: string): Guide | undefined {
+  return guides.find((g) => g.slug === slug);
+}
+
+/** A video for kids, on YouTube; it plays on the page when tapped. */
+export type Video = {
+  youtubeId: string;
+  /** The video's own title, as its channel gives it. */
+  title: string;
+  /** Who made it. */
+  source: string;
+  demo?: boolean;
+};
+
+export const videos: Video[] = [
+  {
+    youtubeId: 'gL4_Nkqsods',
+    title: '#BirajmoStaGledamo: Djeca i putem medija stvaraju sliku o sebi',
+    source: 'UNICEF Montenegro',
+    demo: true,
+  },
+  {
+    youtubeId: 'Ub8tefWs7U4',
+    title: 'Hanni and the Magic Window',
+    source: 'UK Safer Internet Centre',
+    demo: true,
+  },
+];
+
+/** A book for kids: it opens at `url` in a new tab, like the publications. */
+export type Book = {
+  slug: string;
+  /** The book's own title. */
+  title: string;
+  source: string;
+  url: string;
+  demo?: boolean;
+};
+
+export const books: Book[] = [
+  {
+    slug: 'digiduck',
+    title: 'Digiduck’s Big Decision',
+    source: 'Childnet',
+    url: 'https://www.childnet.com/wp-content/uploads/2021/11/DigiDuck-eBook.pdf',
+    demo: true,
+  },
+  {
+    slug: 'hanni',
+    title: 'Hanni and the Magic Window',
+    source: 'Childnet',
+    url: 'https://www.childnet.com/blog/take-an-adventure-through-online-safety-with-our-new-book-hanni-and-the-magic-window/',
+    demo: true,
   },
 ];

@@ -165,12 +165,13 @@ const sheetCell = {
   boxShadow: 'inset 1px 0 0 var(--color-border), inset 0 1px 0 var(--color-border)',
 } as const;
 
-// A split whose text is a short heading (Section `split-list`): the text
-// column fits its content, up to a third of the row, and the list grows
-// into the rest.
+// A split whose text is a short heading (Section `split-list`): a narrow
+// text column (16rem, a short heading's width), the list growing into the
+// rest. The same width on every such row, so the lists of a page's shelves
+// start in one line.
 const splitList = {
   ...split,
-  gridTemplateColumns: 'fit-content(33%) minmax(0, 1fr)',
+  gridTemplateColumns: 'minmax(0, 16rem) minmax(0, 1fr)',
 } as const;
 
 // Tablets: equal halves, 32px apart.
@@ -448,9 +449,8 @@ export const zastitiTheme = defineTheme({
       // under the text at its full width.
       'variant:split-form': split,
       // A short heading beside a list of long rows (the library's shelves):
-      // the heading takes only the width it needs (at most a third of the
-      // column), the list takes the rest. Side by side down to tablets,
-      // stacked on phones.
+      // the heading in a narrow column, the list taking the rest. Side by
+      // side down to tablets, stacked on phones.
       'variant:split-list': splitList,
       // An inner page's first row fills the desktop screen under the header,
       // text and picture centred on each other. svh, like the doors.
@@ -827,6 +827,7 @@ export const zastitiTheme = defineTheme({
               'variant:split-list': {
                 paddingBlock: 'var(--spacing-8)',
                 columnGap: 'var(--spacing-8)',
+                gridTemplateColumns: 'minmax(0, 11rem) minmax(0, 1fr)',
               },
               'variant:split-lead-hero': {...halves, minHeight: '0'},
               'variant:split-lead-hero-flip': {...halves, minHeight: '0'},

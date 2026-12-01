@@ -351,16 +351,8 @@
     "hero-image-alt": "A mother and her son sit on a sofa, looking at a phone together",
     "hero-subtitle": "Tips & tools for parents in the fight against digital abuse",
     "key-advice-title": "Key Advice",
-    "advice1-title": {
-      "part1": "Don’t take",
-      "highlight": "digital abuse",
-      "part2": "lightly"
-    },
-    "advice1-item1": {
-      "part1": "The issue online isn’t \"kids’ stuff\"",
-      "highlight": "“kids’ stuff”",
-      "part2": "but a problem requiring the whole family’s involvement"
-    },
+    "advice1-title": "Don’t take digital abuse lightly",
+    "advice1-item1": "The issue online isn’t \"kids’ stuff\" **“kids’ stuff”** but a problem requiring the whole family’s involvement",
     "advice1-item2-intro": "Educate yourself about platforms:",
     "platform": {
       "Snapchat": "Snapchat",
@@ -368,82 +360,30 @@
       "Instagram": "Instagram",
       "Twitter": "Twitter"
     },
-    "advice1-item3": {
-      "highlight": "Keep computers",
-      "part2": "in shared spaces, not bedrooms"
-    },
-    "advice2-title": {
-      "highlight": "Control",
-      "part2": "devices & accounts"
-    },
-    "advice2-item1": {
-      "part1": "Set",
-      "highlight": "time limits",
-      "part2": "with explanations and safety-rule discussions"
-    },
-    "advice2-item2": {
-      "highlight": "Regular conversations",
-      "part2": "about specific online issues"
-    },
-    "advice2-item3": {
-      "highlight": "Save all evidence",
-      "part2": "(screenshots, messages, profiles) for any reports"
-    },
-    "advice2-item4": {
-      "part1": "Teach children to",
-      "highlight": "not respond",
-      "part2": "to threats, but never delete messages"
-    },
-    "advice3-title": {
-      "part1": "Support the",
-      "highlight": "child victim"
-    },
-    "advice3-item1": {
-      "highlight": "Never blame the child",
-      "part2": "- reassure them it’s not their fault"
-    },
-    "advice3-item2": {
-      "part1": "",
-      "highlight": "Avoid threats of taking devices away",
-      "part2": "which may lead to hiding the problem"
-    },
-    "advice3-item3": {
-      "highlight": "Collaborate with the school",
-      "part2": "- inform teachers and staff about the situation"
-    },
-    "advice3-item4": {
-      "part1": "Remember -",
-      "highlight": "emotional pain is real",
-      "part2": "and can have long-term effects"
-    },
+    "advice1-item3": "**Keep computers** in shared spaces, not bedrooms",
+    "advice2-title": "Control devices & accounts",
+    "advice2-item1": "Set **time limits** with explanations and safety-rule discussions",
+    "advice2-item2": "**Regular conversations** about specific online issues",
+    "advice2-item3": "**Save all evidence** (screenshots, messages, profiles) for any reports",
+    "advice2-item4": "Teach children to **not respond** to threats, but never delete messages",
+    "advice3-title": "Support the child victim",
+    "advice3-item1": "**Never blame the child** - reassure them it’s not their fault",
+    "advice3-item2": "**Avoid threats of taking devices away** which may lead to hiding the problem",
+    "advice3-item3": "**Collaborate with the school** - inform teachers and staff about the situation",
+    "advice3-item4": "Remember - **emotional pain is real** and can have long-term effects",
     "emergency-title": "Emergency Situations",
-    "emergency-description": {
-      "part1": "If there are",
-      "highlight": "threats of physical violence",
-      "part2": "or violence escalates:"
-    },
+    "emergency-description": "If there are **threats of physical violence** or violence escalates:",
     "emergency-item1": "Contact the police",
     "emergency-item2": "Report on Protect.me",
     "emergency-item3": "Seek psychological help",
     "emergency-item4": "Notify school authorities",
     "emergency-button": "Emergency Report",
     "resources-tech-title": "Technical Guides",
-    "resources-tech-desc": {
-      "part1": "Guides for setting up parental controls and",
-      "highlight": "safety settings"
-    },
+    "resources-tech-desc": "Guides for setting up parental controls and **safety settings**",
     "resources-legal-title": "Legal Advice",
-    "resources-legal-desc": {
-      "part1": "Your rights and",
-      "highlight": "legal provisions",
-      "part2": "against cyberbullying"
-    },
+    "resources-legal-desc": "Your rights and **legal provisions** against cyberbullying",
     "resources-psych-title": "Psychological Support",
-    "resources-psych-desc": {
-      "part1": "Tips for",
-      "highlight": "emotional support",
-      "part2": "for child victims"
-    },
+    "resources-psych-desc": "Tips for **emotional support** for child victims",
     "source-label": "Source:",
     "source-href": "https://cuvamte.gov.rs/sr/vest/18-prakticnih-saveta-za-roditelje-i-decu-kako-zaustaviti-digitalno-nasilje/3777.php",
     "source-link": "Ministry of IT & Telecommunications"
@@ -664,99 +604,31 @@
       "advice": {
         "title": "Key advice",
         "under8": [
-          {
-            "part1": "Always",
-            "highlight": "ask a parent or carer",
-            "part2": "before you click anything online."
-          },
-          {
-            "highlight": "Don’t share your name, school, address or photos",
-            "part2": "without a grown-up’s permission."
-          },
-          {
-            "part1": "If something online scares or confuses you,",
-            "highlight": "tell a parent or carer straight away."
-          },
-          {
-            "highlight": "Don’t accept messages or requests",
-            "part2": "from people you don’t know."
-          },
-          {
-            "part1": "Only play games and watch things",
-            "highlight": "your parents have said are OK."
-          },
-          {
-            "part1": "Only play games and watch things",
-            "highlight": "made for children your age."
-          },
-          {
-            "highlight": "You can always write to us",
-            "part2": "– we can help you feel safer online."
-          }
+          "Always **ask a parent or carer** before you click anything online.",
+          "**Don’t share your name, school, address or photos** without a grown-up’s permission.",
+          "If something online scares or confuses you, **tell a parent or carer straight away.**",
+          "**Don’t accept messages or requests** from people you don’t know.",
+          "Only play games and watch things **your parents have said are OK.**",
+          "Only play games and watch things **made for children your age.**",
+          "**You can always write to us** – we can help you feel safer online."
         ],
         "8-12": [
-          {
-            "highlight": "Don’t accept friend requests",
-            "part2": "from people you don’t know in real life."
-          },
-          {
-            "highlight": "Think before you post",
-            "part2": "– someone could misuse what you share."
-          },
-          {
-            "highlight": "Use strong passwords",
-            "part2": "and don’t share them with anyone except your parents."
-          },
-          {
-            "part1": "If someone is unpleasant online,",
-            "highlight": "block them and report them."
-          },
-          {
-            "part1": "Ask your parents, carers or teachers",
-            "highlight": "what digital violence is."
-          },
-          {
-            "highlight": "Check with your parents",
-            "part2": "which apps and games you install."
-          },
-          {
-            "part1": "If you are being harassed online,",
-            "highlight": "you can write to us",
-            "part2": "– we help children your age."
-          }
+          "**Don’t accept friend requests** from people you don’t know in real life.",
+          "**Think before you post** – someone could misuse what you share.",
+          "**Use strong passwords** and don’t share them with anyone except your parents.",
+          "If someone is unpleasant online, **block them and report them.**",
+          "Ask your parents, carers or teachers **what digital violence is.**",
+          "**Check with your parents** which apps and games you install.",
+          "If you are being harassed online, **you can write to us** – we help children your age."
         ],
         "13-plus": [
-          {
-            "highlight": "Set your privacy",
-            "part2": "on social media and control who sees your posts."
-          },
-          {
-            "highlight": "Don’t send personal details, photos or your location",
-            "part2": "to people you don’t know."
-          },
-          {
-            "part1": "Use",
-            "highlight": "two-step sign-in",
-            "part2": "to keep your accounts safer."
-          },
-          {
-            "part1": "Think about your",
-            "highlight": "digital footprint",
-            "part2": "– what you post can stay forever."
-          },
-          {
-            "highlight": "Find out what digital violence is",
-            "part2": "and what forms of violence there are online."
-          },
-          {
-            "part1": "If you experience digital violence,",
-            "highlight": "save the evidence",
-            "part2": "and get help from adults or your school."
-          },
-          {
-            "part1": "If you feel unsafe online,",
-            "highlight": "you can always contact us."
-          }
+          "**Set your privacy** on social media and control who sees your posts.",
+          "**Don’t send personal details, photos or your location** to people you don’t know.",
+          "Use **two-step sign-in** to keep your accounts safer.",
+          "Think about your **digital footprint** – what you post can stay forever.",
+          "**Find out what digital violence is** and what forms of violence there are online.",
+          "If you experience digital violence, **save the evidence** and get help from adults or your school.",
+          "If you feel unsafe online, **you can always contact us.**"
         ]
       }
     },

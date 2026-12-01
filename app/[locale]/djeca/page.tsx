@@ -12,7 +12,6 @@ import {AdviceList} from '@/components/AdviceList';
 import {Answer} from '@/components/Answer';
 import {DoorPicture} from '@/components/DoorPicture';
 import {GlossedText} from '@/components/GlossedText';
-import {MarkedText} from '@/components/MarkedText';
 import {IconList} from '@/components/IconList';
 import {JumpLinks} from '@/components/JumpLinks';
 import {
@@ -199,8 +198,8 @@ export default async function KidsPage() {
           </SplitText>
           <SplitArt>
             <AdviceList
-              points={points.map((point) => (
-                <MarkedText key={point.highlight} text={point} locale={locale} />
+              points={points.map((point, j) => (
+                <GlossedText key={j} text={point} locale={locale} />
               ))}
             />
           </SplitArt>

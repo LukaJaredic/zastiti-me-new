@@ -29,14 +29,12 @@ type Source = (locale: Locale, m: Messages) => SearchEntry[];
 /* ---- Reading the copy as plain text ---------------------------------- */
 
 /**
- * Running text without its glossary marks: "[[words|slug]]" is "words".
- * searchIndex() does this to every entry, so the sources don't have to.
+ * Running text without its marks: "[[words|slug]]" is "words", and
+ * "**key words**" is "key words". searchIndex() does this to every entry,
+ * so the sources don't have to.
  */
-const plain = (text: string) => text.replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, '$1');
-
-/** A sentence the copy gives in pieces (the parents' advice). */
-type Marked = {part1?: string; highlight: string; part2?: string};
-const marked = (text: Marked) => [text.part1, text.highlight, text.part2].filter(Boolean).join(' ');
+const plain = (text: string) =>
+  text.replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1');
 
 /** The kids' answers arrive as a little HTML. */
 const withoutTags = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -66,29 +64,29 @@ function pages(locale: Locale, m: Messages): Page[] {
   const networks = list(Object.values(violence.reportLinks).map((link) => link.name));
   const advice = [
     {
-      title: marked(parents['advice1-title']),
+      title: parents['advice1-title'],
       points: [
-        marked(parents['advice1-item1']),
+        parents['advice1-item1'],
         all(parents['advice1-item2-intro'], list(Object.values(parents.platform))),
-        marked(parents['advice1-item3']),
+        parents['advice1-item3'],
       ],
     },
     {
-      title: marked(parents['advice2-title']),
+      title: parents['advice2-title'],
       points: [
-        marked(parents['advice2-item1']),
-        marked(parents['advice2-item2']),
-        marked(parents['advice2-item3']),
-        marked(parents['advice2-item4']),
+        parents['advice2-item1'],
+        parents['advice2-item2'],
+        parents['advice2-item3'],
+        parents['advice2-item4'],
       ],
     },
     {
-      title: marked(parents['advice3-title']),
+      title: parents['advice3-title'],
       points: [
-        marked(parents['advice3-item1']),
-        marked(parents['advice3-item2']),
-        marked(parents['advice3-item3']),
-        marked(parents['advice3-item4']),
+        parents['advice3-item1'],
+        parents['advice3-item2'],
+        parents['advice3-item3'],
+        parents['advice3-item4'],
       ],
     },
   ];
@@ -115,7 +113,7 @@ function pages(locale: Locale, m: Messages): Page[] {
             parents['emergency-item3'],
             parents['emergency-item4'],
           ]),
-          more: all(marked(parents['emergency-description']), keywords.emergency),
+          more: all(parents['emergency-description'], keywords.emergency),
         },
         {
           id: sections.parents.report,
@@ -158,7 +156,7 @@ function pages(locale: Locale, m: Messages): Page[] {
           title: sentenceCase(tips.advice.title),
           text: list(Object.values(tips.ageGroups)),
           more: all(
-            ...[tips.advice.under8, tips.advice['8-12'], tips.advice['13-plus']].flat().map((tip) => plain(marked(tip))),
+            ...[tips.advice.under8, tips.advice['8-12'], tips.advice['13-plus']].flat(),
             keywords.tips,
           ),
         },

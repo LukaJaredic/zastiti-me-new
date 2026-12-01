@@ -16,7 +16,6 @@ import {SplitArt, SplitBelow, SplitText} from '@/components/Split';
 import {AdviceList} from '@/components/AdviceList';
 import {DoorPicture} from '@/components/DoorPicture';
 import {GlossedText} from '@/components/GlossedText';
-import {MarkedText, type Marked} from '@/components/MarkedText';
 import {IconList} from '@/components/IconList';
 import {Illustration} from '@/components/Illustration';
 import {JumpLinks} from '@/components/JumpLinks';
@@ -46,10 +45,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/** The same pieces as plain text, for a heading. */
-const plain = (text: Marked) =>
-  [text.part1, text.highlight, text.part2].filter(Boolean).join(' ');
-
 const sections = siteSections.parents;
 const shelf = siteSections.library;
 
@@ -71,36 +66,33 @@ export default async function ParentsPage() {
 
   const advice: {title: string; points: ReactNode[]}[] = [
     {
-      title: plain(parents['advice1-title']),
+      title: parents['advice1-title'],
       points: [
-        <MarkedText key="1" locale={locale} text={parents['advice1-item1']} />,
-        <MarkedText
+        <GlossedText key="1" locale={locale} text={parents['advice1-item1']} />,
+        <GlossedText
           key="2"
           locale={locale}
-          text={{
-            part1: parents['advice1-item2-intro'],
-            highlight: Object.values(parents.platform).join(', '),
-          }}
+          text={`${parents['advice1-item2-intro']} **${Object.values(parents.platform).join(', ')}**`}
         />,
-        <MarkedText key="3" locale={locale} text={parents['advice1-item3']} />,
+        <GlossedText key="3" locale={locale} text={parents['advice1-item3']} />,
       ],
     },
     {
-      title: plain(parents['advice2-title']),
+      title: parents['advice2-title'],
       points: [
-        <MarkedText key="1" locale={locale} text={parents['advice2-item1']} />,
-        <MarkedText key="2" locale={locale} text={parents['advice2-item2']} />,
-        <MarkedText key="3" locale={locale} text={parents['advice2-item3']} />,
-        <MarkedText key="4" locale={locale} text={parents['advice2-item4']} />,
+        <GlossedText key="1" locale={locale} text={parents['advice2-item1']} />,
+        <GlossedText key="2" locale={locale} text={parents['advice2-item2']} />,
+        <GlossedText key="3" locale={locale} text={parents['advice2-item3']} />,
+        <GlossedText key="4" locale={locale} text={parents['advice2-item4']} />,
       ],
     },
     {
-      title: plain(parents['advice3-title']),
+      title: parents['advice3-title'],
       points: [
-        <MarkedText key="1" locale={locale} text={parents['advice3-item1']} />,
-        <MarkedText key="2" locale={locale} text={parents['advice3-item2']} />,
-        <MarkedText key="3" locale={locale} text={parents['advice3-item3']} />,
-        <MarkedText key="4" locale={locale} text={parents['advice3-item4']} />,
+        <GlossedText key="1" locale={locale} text={parents['advice3-item1']} />,
+        <GlossedText key="2" locale={locale} text={parents['advice3-item2']} />,
+        <GlossedText key="3" locale={locale} text={parents['advice3-item3']} />,
+        <GlossedText key="4" locale={locale} text={parents['advice3-item4']} />,
       ],
     },
   ];
@@ -160,7 +152,7 @@ export default async function ParentsPage() {
           <SplitText>
             <Heading level={2}>{emergencyTitle}</Heading>
             <Text color="secondary" as="p">
-              <MarkedText text={parents['emergency-description']} locale={locale} />
+              <GlossedText text={parents['emergency-description']} locale={locale} />
             </Text>
             <HStack paddingBlockStart={2}>
               <Button

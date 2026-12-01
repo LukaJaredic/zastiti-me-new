@@ -238,6 +238,8 @@ export default async function KidsPage() {
                   average: quiz.results.average.message,
                   bad: quiz.results.bad.message,
                 },
+                help: quiz.help,
+                helpLink: { label: components.header.siteName, href: `/${locale}${sosPath}` },
                 questions: quiz.questions,
               }}
             />

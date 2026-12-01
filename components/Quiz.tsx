@@ -5,11 +5,12 @@ import { Card } from '@astryxdesign/core/Card';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { HStack } from '@astryxdesign/core/HStack';
 import { Icon } from '@astryxdesign/core/Icon';
+import { Link } from '@astryxdesign/core/Link';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
 import { ArrowCounterClockwiseIcon, ArrowLeftIcon } from '@phosphor-icons/react';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 type Choice = 'a' | 'b' | 'c';
 
@@ -22,6 +23,9 @@ export type QuizMessages = {
   resultTitle: string;
   tryAgain: string;
   results: { good: string; average: string; bad: string };
+  /** Under every result: "…posjeti ili kontaktiraj {link}!", the link leading to the report form. */
+  help: string;
+  helpLink: { label: string; href: string };
   questions: { question: string; options: Record<Choice, string> }[];
 };
 
@@ -73,7 +77,8 @@ function randomOrders(total: number): Orders {
 /**
  * The safety quiz on its sheet of paper: one question at a time, each
  * answer a button that moves on to the next, a step back, and at the end
- * one of three results with the way to start again. Nothing is stored or
+ * one of three results, where to turn if something goes wrong, and the way
+ * to start again. Nothing is stored or
  * sent: the answers live only in this component.
  */
 export function Quiz({ messages }: { messages: QuizMessages }) {
@@ -98,6 +103,18 @@ export function Quiz({ messages }: { messages: QuizMessages }) {
           <Heading level={3}>{messages.resultTitle}</Heading>
           <Text type="large" as="p">
             {messages.results[resultOf(answers)]}
+          </Text>
+          <Text as="p">
+            {messages.help.split('{link}').map((part, i) =>
+              i === 0 ? (
+                part
+              ) : (
+                <Fragment key={i}>
+                  <Link href={messages.helpLink.href}>{messages.helpLink.label}</Link>
+                  {part}
+                </Fragment>
+              ),
+            )}
           </Text>
           <HStack paddingBlockStart={2}>
             <Button

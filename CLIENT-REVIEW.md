@@ -19,6 +19,15 @@ Podaci koje sajt prikazuje, a koje klijent treba da potvrdi. Kad se stavka potvr
   - Šta je na stranici: sedam brošura za odrasle, uglavnom na druge teme (kupovina preko interneta, rezervne kopije, PEGI). Uz pitanje se uklapaju samo brošure o lozinkama i dvofaktorskoj autentifikaciji.
   - Pitanje: da li da linkujemo samo brošuru o lozinkama, naš rječnik "Šta znači" (privatnost naloga, dvofaktorska autentifikacija), ili da izostavimo link?
 
+## Hitne situacije na stranici "Za roditelje"
+
+- [ ] **Telefon CIRT-a +382 20 247 863.**
+  - Odakle je: iz korekcija klijenta, uz e-poštu kontakt@cirt.me.
+  - Šta smo provjerili: e-pošta stoji na stranici za prijavu incidenta Agencije za sajber bezbjednost (`gov.me/asb/prijavi-incident`), a broj telefona ne nalazimo nigdje na sajtu Agencije.
+  - Pitanje: da li je broj i dalje ispravan?
+- [ ] **Naziv "CIRT.ME"** u listi kontakata. Stranice CIRT-a sada pripadaju Agenciji za sajber bezbjednost, a stranica za prijavu tim i dalje zove "CIRT ME".
+  - Pitanje: da li ostaje "CIRT.ME" ili da pišemo naziv Agencije?
+
 ## Podaci na stranici "Kontakt"
 
 Ovako stoje u sajtu (`content/messages/me.json`, dio `contact`).

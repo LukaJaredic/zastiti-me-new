@@ -274,23 +274,22 @@
       }
     },
     "support": {
-      "title": "Podržite Naš Rad",
+      "title": "Podržite našu misiju",
       "donate": {
         "title": "Donirajte",
-        "description": "Vaša donacija direktno podržava naše programe",
+        "description": "Vaša donacija direktno podržava programe Zaštiti.me",
         "imageAlt": "Žena stavlja novac u kutiju za donacije"
       },
       "volunteer": {
         "title": "Volontirajte",
-        "description": "Postanite dio našeg tima stručnjaka i entuzijasta",
+        "description": "Postanite dio tima stručnjaka i entuzijasta",
         "imageAlt": "Odlučna žena zavrće rukave na košulji"
       },
       "spread": {
         "title": "Širite Riječ",
-        "description": "Podijelite naše resurse u vašoj zajednici",
+        "description": "Podijelite naše iskustvo i resurse u vašoj zajednici",
         "imageAlt": "Čovjek viče uz pomoć megafona"
       },
-      "ctaText": "Postanite Dio Promjene",
       "ctaHref": "/kontakt"
     },
     "images": {

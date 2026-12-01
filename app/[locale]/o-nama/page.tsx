@@ -1,5 +1,5 @@
-import { Button } from '@astryxdesign/core/Button';
 import { HStack } from '@astryxdesign/core/HStack';
+import { Link } from '@astryxdesign/core/Link';
 import { Section } from '@astryxdesign/core/Section';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
@@ -140,27 +140,29 @@ export default async function AboutPage() {
         <Section variant="split-lead">
           <SplitText centred>
             <Heading level={2}>{sentenceCase(support.title)}</Heading>
+            {/* Each way to help leads to the contact page. */}
             <VStack as="ul" gap={4} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
               {[support.donate, support.volunteer, support.spread].map((way) => (
                 <VStack as="li" key={way.title} gap={1}>
-                  <Text type="large" weight="semibold">
-                    {sentenceCase(way.title)}
-                  </Text>
+                  <Link
+                    href={`/${locale}${support.ctaHref}`}
+                    type="large"
+                    weight="semibold"
+                    // The band is the accent colour: the link takes its ink
+                    // and an underline instead.
+                    color="primary"
+                    hasUnderline
+                    isStandalone
+                  >
+                    <HStack as="span" gap={2} vAlign="center">
+                      {sentenceCase(way.title)}
+                      <ArrowRightIcon aria-hidden size="1em" />
+                    </HStack>
+                  </Link>
                   <Para>{way.description}</Para>
                 </VStack>
               ))}
             </VStack>
-            <HStack paddingBlockStart={4}>
-              <Button
-                variant="on-band"
-                size="lg"
-                href={`/${locale}${support.ctaHref}`}
-                label={sentenceCase(support.ctaText)}
-                // The SSR build of the icon: a server page can't hand a
-                // component to Astryx's client Icon.
-                icon={<ArrowRightIcon aria-hidden size="1.25em" />}
-              />
-            </HStack>
           </SplitText>
           <SplitArt centred>
             <Illustration

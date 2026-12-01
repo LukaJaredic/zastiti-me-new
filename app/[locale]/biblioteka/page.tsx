@@ -73,11 +73,10 @@ function Shelf({
 
 /**
  * Biblioteka: what there is to read and watch, grouped by who it is for.
- * Parents first (publications, then guides, each guide with its own page,
- * then the parents' videos),
- * then kids under a fold (videos that play on the page, then books that
- * open in a new tab). Jump links under the title lead to each shelf. No
- * picture: this page is for finding things.
+ * Kids first (videos that play on the page, then books that open in a new
+ * tab), then parents under a fold (publications, then guides, each guide
+ * with its own page, then the parents' videos). Jump links under the title
+ * lead to each shelf. No picture: this page is for finding things.
  */
 export default async function LibraryPage() {
   const locale = await getLocale();
@@ -107,17 +106,52 @@ export default async function LibraryPage() {
           <JumpLinks
             label={components.onThisPage}
             links={[
+              {id: shelf.videos, label: titles.videos},
+              {id: shelf.books, label: titles.books},
               {id: shelf.publications, label: titles.publications},
               {id: shelf.guides, label: titles.guides},
               ...(shelfHas.parentVideos
                 ? [{id: shelf.parentVideos, label: titles.parentVideos}]
                 : []),
-              {id: shelf.videos, label: titles.videos},
-              {id: shelf.books, label: titles.books},
             ]}
           />
           {hasDemo ? <Banner status="info" title={library.demo.notice} /> : null}
         </VStack>
+      </Section>
+
+      <Shelf
+        id={shelf.videos}
+        head={
+          <>
+            <ShelfFor audience="kids" label={quickLinks.kids} />
+            <Heading level={2}>{titles.videos}</Heading>
+            <Text color="secondary" as="p">
+              {kids['videos-desc']}
+            </Text>
+          </>
+        }
+      >
+        <VideoShelf audience="kids" locale={locale} messages={messages} />
+      </Shelf>
+
+      <Shelf
+        id={shelf.books}
+        head={
+          <>
+            <ShelfFor audience="kids" label={quickLinks.kids} />
+            <Heading level={2}>{titles.books}</Heading>
+            <Text color="secondary" as="p">
+              {kids['ebookstore-desc']}
+            </Text>
+          </>
+        }
+      >
+        <BookShelf locale={locale} messages={messages} />
+      </Shelf>
+
+      {/* The parents' half of the library, under a fold in the paper. */}
+      <Section variant="row">
+        <Divider variant="fold" />
       </Section>
 
       <Shelf
@@ -157,41 +191,6 @@ export default async function LibraryPage() {
           <VideoShelf audience="parents" locale={locale} messages={messages} />
         </Shelf>
       ) : null}
-
-      {/* The kids' half of the library, under a fold in the paper. */}
-      <Section variant="row">
-        <Divider variant="fold" />
-      </Section>
-
-      <Shelf
-        id={shelf.videos}
-        head={
-          <>
-            <ShelfFor audience="kids" label={quickLinks.kids} />
-            <Heading level={2}>{titles.videos}</Heading>
-            <Text color="secondary" as="p">
-              {kids['videos-desc']}
-            </Text>
-          </>
-        }
-      >
-        <VideoShelf audience="kids" locale={locale} messages={messages} />
-      </Shelf>
-
-      <Shelf
-        id={shelf.books}
-        head={
-          <>
-            <ShelfFor audience="kids" label={quickLinks.kids} />
-            <Heading level={2}>{titles.books}</Heading>
-            <Text color="secondary" as="p">
-              {kids['ebookstore-desc']}
-            </Text>
-          </>
-        }
-      >
-        <BookShelf locale={locale} messages={messages} />
-      </Shelf>
     </VStack>
   );
 }

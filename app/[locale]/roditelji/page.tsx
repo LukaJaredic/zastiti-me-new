@@ -1,7 +1,6 @@
 import { Button } from '@astryxdesign/core/Button';
 import { Divider } from '@astryxdesign/core/Divider';
 import { HStack } from '@astryxdesign/core/HStack';
-import { Link } from '@astryxdesign/core/Link';
 import { Section } from '@astryxdesign/core/Section';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
@@ -14,9 +13,9 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { AdviceList } from '@/components/AdviceList';
+import { ContactList, type Contact } from '@/components/ContactList';
 import { DoorPicture } from '@/components/DoorPicture';
 import { GlossedText } from '@/components/GlossedText';
-import { IconList, type IconItem } from '@/components/IconList';
 import { Illustration } from '@/components/Illustration';
 import { JumpLinks } from '@/components/JumpLinks';
 import {
@@ -71,47 +70,18 @@ export default async function ParentsPage() {
     points: group.points.map((point, i) => <GlossedText key={i} locale={locale} text={point} />),
   }));
 
-  // Who to call when it escalates: a name, a link where there is one, and
-  // the number or address under it.
+  // Whom to contact when it escalates, in the client's order.
   const contacts = parents['emergency-contacts'];
-  const { cirt } = contacts;
-  const tel = (phone: string) => `tel:${phone.replace(/\s/g, '')}`;
-  const emergency: IconItem[] = [
+  const emergency: Contact[] = [
+    { name: contacts.police.name, phone: contacts.police.phone },
     {
-      icon: '/images/parents/korak-1.webp',
-      title: contacts.police.name,
-      details: [
-        <>
-          {contacts.phoneLabel}:{' '}
-          <Link href={tel(contacts.police.phone)}>{contacts.police.phone}</Link>
-        </>,
-      ],
+      name: contacts.cirt.name,
+      href: contacts.cirt.href,
+      phone: contacts.cirt.phone,
+      email: contacts.cirt.email,
     },
-    {
-      icon: '/images/parents/korak-2.webp',
-      title: (
-        <Link href={cirt.href} target="_blank" rel="noopener noreferrer" weight="semibold">
-          {cirt.name}
-        </Link>
-      ),
-      details: [
-        <>
-          {contacts.phoneLabel}: <Link href={tel(cirt.phone)}>{cirt.phone}</Link>
-        </>,
-        <>
-          {contacts.emailLabel}: <Link href={`mailto:${cirt.email}`}>{cirt.email}</Link>
-        </>,
-      ],
-    },
-    {
-      icon: '/images/parents/korak-3.webp',
-      title: (
-        <Link href={`/${locale}${sosPath}`} weight="semibold">
-          {contacts.team.name}
-        </Link>
-      ),
-    },
-    { icon: '/images/parents/korak-4.webp', title: contacts.school.name },
+    { name: contacts.team.name, href: `/${locale}${sosPath}` },
+    { name: contacts.school.name },
   ];
 
   return (
@@ -174,7 +144,10 @@ export default async function ParentsPage() {
             </HStack>
           </SplitText>
           <SplitArt>
-            <IconList ordered items={emergency} />
+            <ContactList
+              contacts={emergency}
+              labels={{ phone: contacts.phoneLabel, email: contacts.emailLabel }}
+            />
           </SplitArt>
         </Section>
       </Section>

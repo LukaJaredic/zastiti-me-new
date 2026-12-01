@@ -1,17 +1,18 @@
-import {ArrowRightIcon} from '@phosphor-icons/react/dist/ssr';
-import {HStack} from '@astryxdesign/core/HStack';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Text} from '@astryxdesign/core/Text';
-import {Link} from '@astryxdesign/core/Link';
-import {PublicationList} from './PublicationList';
-import {EntryList} from './EntryList';
-import {VideoCard} from './VideoCard';
-import {BookCard} from './BookCard';
-import {listGrid} from './listGrid';
-import {books, guides, publications, videosFor} from '@/content/library';
-import type {VideoAudience} from '@/content/library';
-import type {Messages} from '@/app/[locale]/dictionaries';
-import type {Locale} from '@/lib/i18n';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Link } from '@astryxdesign/core/Link';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr';
+
+import type { Messages } from '@/app/[locale]/dictionaries';
+import { books, guides, publications, videosFor, type VideoAudience } from '@/content/library';
+import type { Locale } from '@/lib/i18n';
+
+import { BookCard } from './BookCard';
+import { EntryList } from './EntryList';
+import { listGrid } from './listGrid';
+import { PublicationList } from './PublicationList';
+import { VideoCard } from './VideoCard';
 
 /**
  * What is on the library's shelves, shared by the library page and the
@@ -33,7 +34,7 @@ type ShelfProps = {
 const demoLabel = (messages: Messages, isDemo?: boolean) =>
   isDemo ? messages.library.demo.label : undefined;
 
-export function PublicationShelf({locale, messages, limit}: ShelfProps) {
+export function PublicationShelf({ locale, messages, limit }: ShelfProps) {
   return (
     <PublicationList
       readLabel={messages.library.readButton}
@@ -49,7 +50,7 @@ export function PublicationShelf({locale, messages, limit}: ShelfProps) {
   );
 }
 
-export function GuideShelf({locale, messages, limit}: ShelfProps) {
+export function GuideShelf({ locale, messages, limit }: ShelfProps) {
   return (
     <EntryList
       items={guides.slice(0, limit).map((g) => ({
@@ -65,7 +66,11 @@ export function GuideShelf({locale, messages, limit}: ShelfProps) {
 }
 
 /** One audience's videos: the kids' shelf or the parents'. */
-export function VideoShelf({messages, limit, audience}: ShelfProps & {audience: VideoAudience}) {
+export function VideoShelf({
+  messages,
+  limit,
+  audience,
+}: ShelfProps & { audience: VideoAudience }) {
   return (
     <VStack
       as="ul"
@@ -75,23 +80,25 @@ export function VideoShelf({messages, limit, audience}: ShelfProps & {audience: 
         columnGap: 'var(--spacing-8)',
       })}
     >
-      {videosFor(audience).slice(0, limit).map((v) => (
-        <VStack as="li" key={v.youtubeId} id={v.youtubeId}>
-          <VideoCard
-            youtubeId={v.youtubeId}
-            title={v.title}
-            source={v.source}
-            thumbnail={v.thumbnail}
-            playLabel={messages.library.playVideo.replace('{title}', v.title)}
-            demoLabel={demoLabel(messages, v.demo)}
-          />
-        </VStack>
-      ))}
+      {videosFor(audience)
+        .slice(0, limit)
+        .map((v) => (
+          <VStack as="li" key={v.youtubeId} id={v.youtubeId}>
+            <VideoCard
+              youtubeId={v.youtubeId}
+              title={v.title}
+              source={v.source}
+              thumbnail={v.thumbnail}
+              playLabel={messages.library.playVideo.replace('{title}', v.title)}
+              demoLabel={demoLabel(messages, v.demo)}
+            />
+          </VStack>
+        ))}
     </VStack>
   );
 }
 
-export function BookShelf({messages, limit}: ShelfProps) {
+export function BookShelf({ messages, limit }: ShelfProps) {
   return (
     <VStack
       as="ul"
@@ -126,12 +133,12 @@ export function BookShelf({messages, limit}: ShelfProps) {
  * "Pogledaj više" under a door's shelf, to the same shelf in the library.
  * Its accessible name says which shelf ("Pogledaj više: Video vodiči").
  */
-export function ViewMore({href, label, shelf}: {href: string; label: string; shelf: string}) {
+export function ViewMore({ href, label, shelf }: { href: string; label: string; shelf: string }) {
   return (
     <HStack>
       <Link href={href} aria-label={`${label}: ${shelf}`}>
         <HStack as="span" gap={2} vAlign="center">
-          <Text weight="semibold" style={{color: 'inherit'}}>
+          <Text weight="semibold" style={{ color: 'inherit' }}>
             {label}
           </Text>
           <ArrowRightIcon aria-hidden size="1.25em" />

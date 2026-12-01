@@ -1,11 +1,12 @@
-import {Fragment} from 'react';
-import type {ReactNode} from 'react';
-import type {Locale} from '@/lib/i18n';
-import {getDictionary} from '@/app/[locale]/dictionaries';
-import {glossaryEntry, hasGlossary} from '@/content/glossary';
-import {GlossaryTerm} from './GlossaryTerm';
-import {glossaryPath} from './siteNav';
-import {glossaryMark, strongMark} from '@/lib/text';
+import { Fragment, type ReactNode } from 'react';
+
+import { getDictionary } from '@/app/[locale]/dictionaries';
+import { glossaryEntry, hasGlossary } from '@/content/glossary';
+import type { Locale } from '@/lib/i18n';
+import { glossaryMark, strongMark } from '@/lib/text';
+
+import { GlossaryTerm } from './GlossaryTerm';
+import { glossaryPath } from './siteNav';
 
 /**
  * The key words of a sentence: semibold, in ink rather than the running
@@ -26,8 +27,8 @@ const strongStyle = {
  * brackets. Where the glossary has its page, the popover links to the
  * term there.
  */
-export async function GlossedText({text, locale}: {text: string; locale: Locale}) {
-  const {glossary: messages} = await getDictionary();
+export async function GlossedText({ text, locale }: { text: string; locale: Locale }) {
+  const { glossary: messages } = await getDictionary();
   const page = hasGlossary(locale) ? `/${locale}${glossaryPath}` : null;
 
   /** One run of text, with its glossary marks as popovers. */
@@ -48,7 +49,7 @@ export async function GlossedText({text, locale}: {text: string; locale: Locale}
             key={keyBase + match.index}
             term={term}
             definition={definition}
-            more={page ? {href: `${page}#${slug}`, label: messages.allTerms} : undefined}
+            more={page ? { href: `${page}#${slug}`, label: messages.allTerms } : undefined}
           >
             {words}
           </GlossaryTerm>

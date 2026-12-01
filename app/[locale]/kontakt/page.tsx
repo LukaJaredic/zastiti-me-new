@@ -1,22 +1,24 @@
-import type {Metadata} from 'next';
+import { Divider } from '@astryxdesign/core/Divider';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Link } from '@astryxdesign/core/Link';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import {Fragment, type ReactNode} from 'react';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Divider} from '@astryxdesign/core/Divider';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {Link} from '@astryxdesign/core/Link';
-import {SplitArt, SplitText} from '@/components/Split';
-import {ContactForm} from '@/components/ContactForm';
-import {canSendMail} from '@/lib/email';
-import {pageMetadata} from '@/lib/metadata';
-import {sentenceCase} from '@/lib/text';
-import {getDictionary, getLocale} from '../dictionaries';
-import {sendContactMessage} from './actions';
+import { Fragment, type ReactNode } from 'react';
+
+import { ContactForm } from '@/components/ContactForm';
+import { SplitArt, SplitText } from '@/components/Split';
+import { canSendMail } from '@/lib/email';
+import { pageMetadata } from '@/lib/metadata';
+import { sentenceCase } from '@/lib/text';
+
+import { getDictionary, getLocale } from '../dictionaries';
+import { sendContactMessage } from './actions';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/kontakt',
@@ -34,11 +36,11 @@ const icon = (name: string) => `/images/contact/${name}.webp`;
  * comes after the link in the markup; `order` draws it first, as in
  * IconList.
  */
-function Way({icon, children}: {icon: string; children: ReactNode}) {
+function Way({ icon, children }: { icon: string; children: ReactNode }) {
   return (
     <HStack as="li" gap={6} vAlign="center">
       {children}
-      <Image src={icon} alt="" width={56} height={56} style={{flex: 'none', order: -1}} />
+      <Image src={icon} alt="" width={56} height={56} style={{ flex: 'none', order: -1 }} />
     </HStack>
   );
 }
@@ -52,13 +54,13 @@ function Way({icon, children}: {icon: string; children: ReactNode}) {
  * as a note under a fold.
  */
 export default async function ContactPage() {
-  const {contact, components} = await getDictionary();
+  const { contact, components } = await getDictionary();
   const form = components.contactForm;
 
   const register = [
-    {label: contact.regNumberLabel, value: contact.regNumberValue},
-    {label: contact.pibLabel, value: contact.pibValue},
-    {label: contact.accountLabel, value: contact.accountValue, note: contact.accountBank},
+    { label: contact.regNumberLabel, value: contact.regNumberValue },
+    { label: contact.pibLabel, value: contact.pibValue },
+    { label: contact.accountLabel, value: contact.accountValue, note: contact.accountBank },
   ];
 
   return (
@@ -66,8 +68,8 @@ export default async function ContactPage() {
       <Section variant="split-form">
         <SplitText>
           <Heading level={1}>{sentenceCase(contact.heroTitle)}</Heading>
-          <VStack as="address" paddingBlockStart={2} style={{fontStyle: 'normal'}}>
-            <VStack as="ul" gap={6} style={{listStyle: 'none', margin: 0, padding: 0}}>
+          <VStack as="address" paddingBlockStart={2} style={{ fontStyle: 'normal' }}>
+            <VStack as="ul" gap={6} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
               <Way icon={icon('telefon')}>
                 <Link href={`tel:${contact.phoneValue}`} weight="semibold" isStandalone>
                   {contact.phoneValueFormatted}
@@ -107,14 +109,14 @@ export default async function ContactPage() {
                 rowGap: 'var(--spacing-1)',
               }}
             >
-              {register.map(({label, value, note}) => (
+              {register.map(({ label, value, note }) => (
                 <Fragment key={label}>
                   <VStack as="dt">
                     <Text type="supporting" color="secondary">
                       {label}
                     </Text>
                   </VStack>
-                  <VStack as="dd" style={{margin: 0}}>
+                  <VStack as="dd" style={{ margin: 0 }}>
                     <Text type="supporting">{value}</Text>
                     {note ? (
                       <Text type="supporting" color="secondary">

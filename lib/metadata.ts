@@ -1,17 +1,16 @@
-import type {Metadata} from 'next';
-import {defaultLocale, htmlLang, locales, type Locale} from './i18n';
+import type { Metadata } from 'next';
+
+import { defaultLocale, htmlLang, locales, type Locale } from './i18n';
 
 /**
  * The live origin: https://zastiti.me in production. Set NEXT_PUBLIC_SITE_URL
  * for a staging or preview deploy. Next builds every absolute URL below
  * (canonical, hreflang, og:url, og:image) from this.
  */
-export const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://zastiti.me',
-);
+export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://zastiti.me');
 
 /** og:locale wants language_TERRITORY. */
-const ogLocale: Record<Locale, string> = {me: 'sr_ME', en: 'en_US'};
+const ogLocale: Record<Locale, string> = { me: 'sr_ME', en: 'en_US' };
 
 /** The 1200×630 share image: the logo on the paper ground. */
 const shareImage = {
@@ -60,10 +59,8 @@ export function pageMetadata({
       title,
       description,
       locale: ogLocale[locale],
-      alternateLocale: locales
-        .filter((l) => l !== locale)
-        .map((l) => ogLocale[l]),
-      images: [{...shareImage, alt: siteName}],
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
+      images: [{ ...shareImage, alt: siteName }],
     },
     twitter: {
       card: 'summary_large_image',

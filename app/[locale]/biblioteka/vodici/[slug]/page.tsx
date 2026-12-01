@@ -1,32 +1,34 @@
-import type {Metadata} from 'next';
-import {Suspense} from 'react';
-import {notFound} from 'next/navigation';
-import {ArrowLeftIcon} from '@phosphor-icons/react/dist/ssr';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Banner} from '@astryxdesign/core/Banner';
-import {Button} from '@astryxdesign/core/Button';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {SplitArt, SplitText} from '@/components/Split';
-import {ArticleBody} from '@/components/ArticleBody';
-import {findGuide, guides} from '@/content/library';
-import {pageMetadata} from '@/lib/metadata';
-import {sentenceCase} from '@/lib/text';
-import {getDictionary, getLocale} from '../../../dictionaries';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowLeftIcon } from '@phosphor-icons/react/dist/ssr';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 
-type Props = {params: Promise<{slug: string}>};
+import { ArticleBody } from '@/components/ArticleBody';
+import { SplitArt, SplitText } from '@/components/Split';
+import { findGuide, guides } from '@/content/library';
+import { pageMetadata } from '@/lib/metadata';
+import { sentenceCase } from '@/lib/text';
+
+import { getDictionary, getLocale } from '../../../dictionaries';
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return guides.map((g) => ({slug: g.slug}));
+  return guides.map((g) => ({ slug: g.slug }));
 }
 
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {slug} = await params;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   const guide = findGuide(slug);
   if (!guide) notFound();
   const locale = await getLocale();
-  const {components} = await getDictionary();
+  const { components } = await getDictionary();
   return pageMetadata({
     locale,
     path: `/biblioteka/vodici/${slug}`,
@@ -42,7 +44,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
  * above its text. The slug is read inside Suspense, as on an activity's
  * page.
  */
-export default function GuidePage({params}: Props) {
+export default function GuidePage({ params }: Props) {
   return (
     <Suspense fallback={null}>
       <GuideArticle params={params} />
@@ -50,12 +52,12 @@ export default function GuidePage({params}: Props) {
   );
 }
 
-async function GuideArticle({params}: Props) {
-  const {slug} = await params;
+async function GuideArticle({ params }: Props) {
+  const { slug } = await params;
   const guide = findGuide(slug);
   if (!guide) notFound();
   const locale = await getLocale();
-  const {library, rest} = await getDictionary();
+  const { library, rest } = await getDictionary();
 
   return (
     <VStack as="article">

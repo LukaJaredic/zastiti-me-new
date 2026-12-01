@@ -1,21 +1,22 @@
 'use client';
 
-import {useActionState, useState} from 'react';
-import {PaperPlaneTiltIcon, XIcon} from '@phosphor-icons/react';
-import {Card} from '@astryxdesign/core/Card';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {FormLayout} from '@astryxdesign/core/FormLayout';
-import {TextInput} from '@astryxdesign/core/TextInput';
-import {TextArea} from '@astryxdesign/core/TextArea';
-import {FileInput} from '@astryxdesign/core/FileInput';
-import {Thumbnail} from '@astryxdesign/core/Thumbnail';
-import {RadioList, RadioListItem} from '@astryxdesign/core/RadioList';
-import {Button} from '@astryxdesign/core/Button';
-import {Banner} from '@astryxdesign/core/Banner';
-import {Icon} from '@astryxdesign/core/Icon';
-import {Heading} from '@astryxdesign/core/Text';
-import type {ReportErrors, ReportState} from '@/lib/reports';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { FileInput } from '@astryxdesign/core/FileInput';
+import { FormLayout } from '@astryxdesign/core/FormLayout';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Icon } from '@astryxdesign/core/Icon';
+import { RadioList, RadioListItem } from '@astryxdesign/core/RadioList';
+import { Heading } from '@astryxdesign/core/Text';
+import { TextArea } from '@astryxdesign/core/TextArea';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { Thumbnail } from '@astryxdesign/core/Thumbnail';
+import { VStack } from '@astryxdesign/core/VStack';
+import { PaperPlaneTiltIcon, XIcon } from '@phosphor-icons/react';
+import { useActionState, useState } from 'react';
+
+import type { ReportErrors, ReportState } from '@/lib/reports';
 
 export type ReportFormMessages = {
   title: string;
@@ -47,25 +48,25 @@ export type ReportFormMessages = {
 };
 
 /** What a report's pictures may be (lib/reports.ts, passed by the page). */
-export type ReportFileLimits = {files: number; fileBytes: number; fileTypes: readonly string[]};
+export type ReportFileLimits = { files: number; fileBytes: number; fileTypes: readonly string[] };
 
 /** A picked picture and the address of its preview in this browser. */
-type Picked = {file: File; preview: string | undefined};
+type Picked = { file: File; preview: string | undefined };
 
 /** Formats a browser can't draw (iPhone photos) get no preview. */
 function pick(file: File): Picked {
   const drawable = file.type.startsWith('image/') && !/hei[cf]$/.test(file.type);
-  return {file, preview: drawable ? URL.createObjectURL(file) : undefined};
+  return { file, preview: drawable ? URL.createObjectURL(file) : undefined };
 }
 
 function release(picked: Picked[]) {
-  for (const {preview} of picked) if (preview) URL.revokeObjectURL(preview);
+  for (const { preview } of picked) if (preview) URL.revokeObjectURL(preview);
 }
 
-type FieldStatus = {type: 'error'; message: string} | undefined;
+type FieldStatus = { type: 'error'; message: string } | undefined;
 
 const failed = (message: string | undefined): FieldStatus =>
-  message ? {type: 'error', message} : undefined;
+  message ? { type: 'error', message } : undefined;
 
 /**
  * The report's fields and what the visitor has entered. Kept apart from the
@@ -97,7 +98,7 @@ function Fields({
   const filesFit =
     files.length <= limits.files &&
     files.every(
-      ({file}) => limits.fileTypes.includes(file.type) && file.size <= limits.fileBytes,
+      ({ file }) => limits.fileTypes.includes(file.type) && file.size <= limits.fileBytes,
     );
 
   return (
@@ -147,13 +148,13 @@ function Fields({
             gap={4}
             wrap="wrap"
             paddingBlockStart={2}
-            style={{listStyle: 'none', margin: 0, paddingInlineStart: 0}}
+            style={{ listStyle: 'none', margin: 0, paddingInlineStart: 0 }}
           >
             {files.map((picked, index) => (
               <VStack
                 as="li"
                 key={picked.preview ?? `${picked.file.name}-${index}`}
-                style={{position: 'relative'}}
+                style={{ position: 'relative' }}
               >
                 <Thumbnail src={picked.preview} alt={picked.file.name} label={picked.file.name} />
                 <Button
@@ -231,7 +232,7 @@ function Fields({
 /** A form is never wider than the reading column (38rem). */
 const formWidth = 'calc(152 * var(--spacing-1))';
 
-const idle: ReportState = {status: 'idle', sent: 0};
+const idle: ReportState = { status: 'idle', sent: 0 };
 
 /**
  * The SOS report form on its sheet of paper. One thing is required: what
@@ -257,7 +258,7 @@ export function ReportForm({
   const [files, setFiles] = useState<Picked[]>([]);
   const [state, submit, isPending] = useActionState(
     async (previous: ReportState, form: FormData) => {
-      for (const {file} of files) form.append('files', file);
+      for (const { file } of files) form.append('files', file);
       const next = await action(previous, form);
       if (next.status === 'sent') {
         release(files);

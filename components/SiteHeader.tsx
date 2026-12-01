@@ -1,25 +1,21 @@
 'use client';
 
-import {useEffect} from 'react';
-import {usePathname} from 'next/navigation';
-import {MagnifyingGlassIcon, TranslateIcon, WarningCircleIcon} from '@phosphor-icons/react';
-import {TopNav, TopNavItem} from '@astryxdesign/core/TopNav';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Button} from '@astryxdesign/core/Button';
-import {Icon} from '@astryxdesign/core/Icon';
-import {locales, type Locale} from '@/lib/i18n';
-import {Logo} from './Logo';
-import {MobileMenu} from './MobileMenu';
-import {SearchSheet, type SearchContent} from './SearchSheet';
-import {sheetState, useSheetState} from './sheetState';
-import {ThemeToggle} from './ThemeToggle';
-import {
-  isCurrentPath,
-  glyphOnEdge,
-  sosPath,
-  underlineSeed,
-  type NavLink,
-} from './siteNav';
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Icon } from '@astryxdesign/core/Icon';
+import { TopNav, TopNavItem } from '@astryxdesign/core/TopNav';
+import { MagnifyingGlassIcon, TranslateIcon, WarningCircleIcon } from '@phosphor-icons/react';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
+
+import { locales, type Locale } from '@/lib/i18n';
+
+import { Logo } from './Logo';
+import { MobileMenu } from './MobileMenu';
+import { SearchSheet, type SearchContent } from './SearchSheet';
+import { sheetState, useSheetState } from './sheetState';
+import { glyphOnEdge, isCurrentPath, sosPath, underlineSeed, type NavLink } from './siteNav';
+import { ThemeToggle } from './ThemeToggle';
 
 export type HeaderContent = {
   siteName: string;
@@ -52,13 +48,7 @@ const searchId = 'site-search';
  * tall, and the whole page jumped up 48px when it loaded. AppShell's own
  * mobile switch is off (layout.tsx) for the same reason.
  */
-export function SiteHeader({
-  locale,
-  content,
-}: {
-  locale: Locale;
-  content: HeaderContent;
-}) {
+export function SiteHeader({ locale, content }: { locale: Locale; content: HeaderContent }) {
   const pathname = usePathname();
   // The sheets' state is shared by both languages' headers (sheetState), so
   // a language switch from the menu arrives with the menu still open. Any
@@ -134,9 +124,9 @@ export function SiteHeader({
         home={home}
         sosHref={sosHref}
         languageHref={languageHref}
-        links={content.menu.map(({label, path}) => {
+        links={content.menu.map(({ label, path }) => {
           const href = `${home}${path}`;
-          return {label, href, isCurrent: isCurrentPath(pathname, href)};
+          return { label, href, isCurrent: isCurrentPath(pathname, href) };
         })}
         content={{
           siteName: content.siteName,
@@ -164,7 +154,7 @@ export function SiteHeader({
           // bar (TopNav's centerContent), so the words never crowd the buttons
           // at 1024px. The stretch comes from app/globals.css.
           <HStack hAlign="center" vAlign="center" data-site-nav-links="">
-            {content.primary.map(({label, path}, i) => {
+            {content.primary.map(({ label, path }, i) => {
               const href = `${home}${path}`;
               return (
                 <TopNavItem

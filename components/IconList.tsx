@@ -1,7 +1,7 @@
+import { HStack } from '@astryxdesign/core/HStack';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
 import Image from 'next/image';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Heading, Text} from '@astryxdesign/core/Text';
 
 export type IconItem = {
   /** A cut-paper icon in public/images/, 240px square. */
@@ -26,22 +26,18 @@ export function IconList({
   ordered?: boolean;
 }) {
   return (
-    <VStack
-      as={ordered ? 'ol' : 'ul'}
-      gap={6}
-      style={{listStyle: 'none', margin: 0, padding: 0}}
-    >
+    <VStack as={ordered ? 'ol' : 'ul'} gap={6} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
       {items.map((item) => (
         <HStack as="li" key={item.title} gap={6} vAlign="center">
           {item.description ? (
-            <VStack gap={1} style={{minWidth: 0}}>
+            <VStack gap={1} style={{ minWidth: 0 }}>
               <Heading level={3}>{item.title}</Heading>
               <Text color="secondary" as="p">
                 {item.description}
               </Text>
             </VStack>
           ) : (
-            <Text weight="semibold" as="p" style={{minWidth: 0}}>
+            <Text weight="semibold" as="p" style={{ minWidth: 0 }}>
               {item.title}
             </Text>
           )}
@@ -50,7 +46,7 @@ export function IconList({
             alt=""
             width={56}
             height={56}
-            style={{flex: 'none', order: -1}}
+            style={{ flex: 'none', order: -1 }}
           />
         </HStack>
       ))}

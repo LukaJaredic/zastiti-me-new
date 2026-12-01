@@ -1,9 +1,10 @@
 'use client';
 
-import {MoonIcon, SunIcon} from '@phosphor-icons/react';
-import {Button, type ButtonVariant} from '@astryxdesign/core/Button';
-import {Icon} from '@astryxdesign/core/Icon';
-import {useColorMode} from './ColorMode';
+import { Button, type ButtonVariant } from '@astryxdesign/core/Button';
+import { Icon } from '@astryxdesign/core/Icon';
+import { MoonIcon, SunIcon } from '@phosphor-icons/react';
+
+import { useColorMode } from './ColorMode';
 
 /**
  * Light/dark switch. Shows the mode it switches to: a moon on a light page,
@@ -25,7 +26,7 @@ export function ThemeToggle({
    * mobile menu. */
   variant?: ButtonVariant;
 }) {
-  const {setMode} = useColorMode();
+  const { setMode } = useColorMode();
   return (
     <>
       <Button

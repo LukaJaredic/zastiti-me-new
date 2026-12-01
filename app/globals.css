@@ -12,13 +12,13 @@
      full bar from 1024px. Chosen here, not in React, so the server's HTML
      already has the right one. */
   @media (width < 1024px) {
-    [data-site-header="desktop"] {
+    [data-site-header='desktop'] {
       display: none;
     }
   }
 
   @media (width >= 1024px) {
-    [data-site-header="mobile"] {
+    [data-site-header='mobile'] {
       display: none;
     }
   }
@@ -37,36 +37,36 @@
      saved pick on <html> before the first paint; a Theme wrapper following the system
      (no data-theme of its own) takes it from there. After hydration every
      wrapper carries the pick itself and this changes nothing. */
-  html[data-theme="light"] [data-astryx-theme]:not([data-theme]) {
+  html[data-theme='light'] [data-astryx-theme]:not([data-theme]) {
     color-scheme: light;
   }
 
-  html[data-theme="dark"] [data-astryx-theme]:not([data-theme]) {
+  html[data-theme='dark'] [data-astryx-theme]:not([data-theme]) {
     color-scheme: dark;
   }
 
   /* ThemeToggle renders a "to dark" and a "to light" button; show the one
      that leads away from the mode on screen. */
-  html[data-theme="light"] [data-theme-toggle="light"],
-  html[data-theme="dark"] [data-theme-toggle="dark"] {
+  html[data-theme='light'] [data-theme-toggle='light'],
+  html[data-theme='dark'] [data-theme-toggle='dark'] {
     display: none;
   }
 
   @media (prefers-color-scheme: light) {
-    html:not([data-theme]) [data-theme-toggle="light"] {
+    html:not([data-theme]) [data-theme-toggle='light'] {
       display: none;
     }
   }
 
   @media (prefers-color-scheme: dark) {
-    html:not([data-theme]) [data-theme-toggle="dark"] {
+    html:not([data-theme]) [data-theme-toggle='dark'] {
       display: none;
     }
   }
 
   /* The logo in dark mode (Logo.tsx): lift its dark green and blue until
      they read on the dark ground. */
-  html[data-theme="dark"] [data-logo] {
+  html[data-theme='dark'] [data-logo] {
     filter: brightness(2.6) saturate(0.9);
   }
 
@@ -97,7 +97,7 @@
      "menu-setting", MobileMenu): a 32px glyph. Icon sizes stop at 24px and
      its size type can't be extended, so the size is set here, on the
      button's data-variant. */
-  .astryx-button[data-variant="menu-setting"] .astryx-icon {
+  .astryx-button[data-variant='menu-setting'] .astryx-icon {
     width: var(--spacing-8);
     height: var(--spacing-8);
   }
@@ -138,7 +138,7 @@
   }
 
   [data-underline-seed]::after {
-    content: "";
+    content: '';
     position: absolute;
     z-index: -1;
     inset-inline: var(--underline-inset, 0);
@@ -155,17 +155,17 @@
     pointer-events: none;
   }
 
-  [data-underline-seed="2"]::after {
+  [data-underline-seed='2']::after {
     mask-image: var(--paper-pen-line-2);
     rotate: 0.8deg;
   }
 
-  [data-underline-seed="3"]::after {
+  [data-underline-seed='3']::after {
     mask-image: var(--paper-pen-line-3);
     rotate: -0.5deg;
   }
 
-  [data-underline-seed="4"]::after {
+  [data-underline-seed='4']::after {
     mask-image: var(--paper-pen-line-4);
     rotate: 1.3deg;
   }
@@ -179,7 +179,7 @@
     }
   }
 
-  [data-underline-seed][aria-current="page"]::after {
+  [data-underline-seed][aria-current='page']::after {
     opacity: 1;
     clip-path: inset(0);
   }
@@ -197,20 +197,18 @@
      the shadow still deepens, but the door stays put. Not while pressed:
      this layer beats the theme's, and the press (:active) lives there. */
   @media (hover: hover) and (width >= 1024px) {
-    .astryx-clickable-card:is(
-        [data-variant="door-kids"],
-        [data-variant="door-parents"]
-      ):hover:not(:active) {
+    .astryx-clickable-card:is([data-variant='door-kids'], [data-variant='door-parents']):hover:not(
+        :active
+      ) {
       transform: translateY(-2px);
       box-shadow: var(--shadow-cut-hover);
     }
   }
 
   @media (hover: hover) and (width >= 1024px) and (prefers-reduced-motion: reduce) {
-    .astryx-clickable-card:is(
-        [data-variant="door-kids"],
-        [data-variant="door-parents"]
-      ):hover:not(:active) {
+    .astryx-clickable-card:is([data-variant='door-kids'], [data-variant='door-parents']):hover:not(
+        :active
+      ) {
       transform: none;
     }
   }
@@ -219,10 +217,7 @@
      lays over itself). It rises and presses instead, and the wash would
      sit on the illustration: when the door opens, the picture lifts out
      from under it and jumps a shade brighter. */
-  .astryx-clickable-card:is(
-      [data-variant="door-kids"],
-      [data-variant="door-parents"]
-    )::after {
+  .astryx-clickable-card:is([data-variant='door-kids'], [data-variant='door-parents'])::after {
     background-color: transparent;
   }
 
@@ -320,19 +315,19 @@
   }
 
   /* After a language switch the menu is already open: no slide-in. */
-  .astryx-dialog[data-variant="menu-sheet"][data-in-place] {
+  .astryx-dialog[data-variant='menu-sheet'][data-in-place] {
     animation: none;
   }
 
   /* ...and folding back up when it closes. Dialog has no exit motion, so
      MobileMenu marks the sheet data-closing, waits out these 200ms, then
      closes the dialog. */
-  .astryx-dialog[data-variant="menu-sheet"][data-closing] {
+  .astryx-dialog[data-variant='menu-sheet'][data-closing] {
     animation: menu-sheet-up 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
     pointer-events: none;
   }
 
-  .astryx-dialog[data-variant="menu-sheet"][data-closing]::backdrop {
+  .astryx-dialog[data-variant='menu-sheet'][data-closing]::backdrop {
     opacity: 0;
     transition: opacity 200ms ease-in;
   }
@@ -344,7 +339,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .astryx-dialog[data-variant="menu-sheet"][data-closing] {
+    .astryx-dialog[data-variant='menu-sheet'][data-closing] {
       animation: none;
     }
   }
@@ -359,7 +354,7 @@
 
   [data-sheet-scroll]::before,
   [data-sheet-scroll]::after {
-    content: "";
+    content: '';
     position: absolute;
     inset-inline: 0;
     z-index: 1;

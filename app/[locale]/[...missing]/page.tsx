@@ -1,8 +1,10 @@
-import type {Metadata} from 'next';
-import {Suspense} from 'react';
-import {notFound} from 'next/navigation';
-import {sentenceCase} from '@/lib/text';
-import {getDictionary} from '../dictionaries';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+
+import { sentenceCase } from '@/lib/text';
+
+import { getDictionary } from '../dictionaries';
 
 /**
  * Any address under /me or /en that no page answers: hand it to the
@@ -13,7 +15,7 @@ import {getDictionary} from '../dictionaries';
  * notFound() called: the route's shared shell (built ahead, for every
  * address) stays free of it and builds.
  */
-type Props = {params: Promise<{missing: string[]}>};
+type Props = { params: Promise<{ missing: string[] }> };
 
 // The layout's header and footer read the address to mark the current link;
 // an unknown address is only known at request time, so this route may block.
@@ -24,11 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await getDictionary();
   return {
     title: `${sentenceCase(messages['not-found'].title)} – ${messages.components.header.siteName}`,
-    robots: {index: false},
+    robots: { index: false },
   };
 }
 
-export default function Missing({params}: Props) {
+export default function Missing({ params }: Props) {
   return (
     <Suspense fallback={null}>
       <Gone params={params} />
@@ -36,7 +38,7 @@ export default function Missing({params}: Props) {
   );
 }
 
-async function Gone({params}: Props) {
+async function Gone({ params }: Props) {
   await params;
   notFound();
   return null;

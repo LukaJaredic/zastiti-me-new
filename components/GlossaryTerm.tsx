@@ -1,9 +1,9 @@
 'use client';
 
-import {Popover} from '@astryxdesign/core/Popover';
-import {Link} from '@astryxdesign/core/Link';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Text} from '@astryxdesign/core/Text';
+import { Link } from '@astryxdesign/core/Link';
+import { Popover } from '@astryxdesign/core/Popover';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
 
 /**
  * A glossary term in running text: the words keep the sentence's colour and
@@ -20,7 +20,7 @@ export function GlossaryTerm({
 }: {
   term: string;
   definition: string;
-  more?: {href: string; label: string};
+  more?: { href: string; label: string };
   children: React.ReactNode;
 }) {
   return (
@@ -44,7 +44,7 @@ export function GlossaryTerm({
     >
       {/* Render-prop mode: Popover's default mode wraps the trigger in a
           <div>, which can't sit inside the paragraph a term lives in. */}
-      {({ref, ...triggerProps}) => (
+      {({ ref, ...triggerProps }) => (
         <Link
           ref={ref}
           {...triggerProps}

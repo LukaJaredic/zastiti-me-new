@@ -17,23 +17,22 @@ export type Mail = {
   attachments?: Attachment[];
 };
 
-export type Attachment = {filename: string; type: string; content: Uint8Array};
+export type Attachment = { filename: string; type: string; content: Uint8Array };
 
 /**
  * Local testing only: `MAIL_DRY_RUN=1 npm run dev` accepts every mail and
  * drops it, so the forms can be tried end to end. Ignored in production
  * builds, where a dropped report would be a lost report.
  */
-const dryRun =
-  process.env.NODE_ENV !== 'production' && process.env.MAIL_DRY_RUN === '1';
+const dryRun = process.env.NODE_ENV !== 'production' && process.env.MAIL_DRY_RUN === '1';
 
 /** Whether a form's message can go anywhere. Pages read it at build time. */
 export function canSendMail(): boolean {
   return dryRun;
 }
 
-export async function sendMail(mail: Mail): Promise<{ok: boolean}> {
+export async function sendMail(mail: Mail): Promise<{ ok: boolean }> {
   // `mail` is unused until the provider's call lands here.
   void mail;
-  return {ok: dryRun};
+  return { ok: dryRun };
 }

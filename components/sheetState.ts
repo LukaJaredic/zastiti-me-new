@@ -1,6 +1,6 @@
 'use client';
 
-import {useSyncExternalStore} from 'react';
+import { useSyncExternalStore } from 'react';
 
 /**
  * Which of the header's sheets is open (the menu or the search), shared by
@@ -23,7 +23,7 @@ type SheetState = {
   keepOpenOn: string | null;
 };
 
-const closed: SheetState = {open: null, opensInPlace: false, keepOpenOn: null};
+const closed: SheetState = { open: null, opensInPlace: false, keepOpenOn: null };
 let state = closed;
 const listeners = new Set<() => void>();
 
@@ -40,11 +40,10 @@ function subscribe(listener: () => void) {
 }
 
 export const sheetState = {
-  open: (sheet: Sheet) => set({open: sheet, opensInPlace: false, keepOpenOn: null}),
+  open: (sheet: Sheet) => set({ open: sheet, opensInPlace: false, keepOpenOn: null }),
   close: () => set(closed),
   /** A language switch from the menu: stay open on arrival at `href`. */
-  carryTo: (href: string) =>
-    set({open: 'menu', opensInPlace: true, keepOpenOn: href}),
+  carryTo: (href: string) => set({ open: 'menu', opensInPlace: true, keepOpenOn: href }),
   /**
    * A header showed `pathname`: close, unless a language switch led here.
    * While Next swaps pages, both the outgoing and the incoming header may
@@ -59,5 +58,9 @@ export const sheetState = {
 
 /** The sheets' state; closed on the server and while hydrating. */
 export function useSheetState(): SheetState {
-  return useSyncExternalStore(subscribe, () => state, () => closed);
+  return useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => closed,
+  );
 }

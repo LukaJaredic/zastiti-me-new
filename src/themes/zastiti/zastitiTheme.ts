@@ -1,6 +1,7 @@
-import {defineTheme} from '@astryxdesign/core/theme';
-import {neutralTheme} from '@astryxdesign/theme-neutral';
-import {zastitiIcons} from './icons';
+import { defineTheme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral';
+
+import { zastitiIcons } from './icons';
 
 /**
  * Zaštiti.me theme: the design system's tokens mapped onto Astryx roles.
@@ -47,7 +48,7 @@ export const t = (v: Pair | string): [string, string] | string =>
 // The home illustrations' own background colours, sampled from the files.
 // The doors are painted in them in both modes: the art is always light, so
 // the door around it must match it exactly, and the text on it stays dark.
-const doorArt = {kids: '#fcb623', parents: '#c0e9ed'} as const;
+const doorArt = { kids: '#fcb623', parents: '#c0e9ed' } as const;
 
 // A door is a grid. On wide screens it is one cell: the art fills it and the
 // text sits over the art's empty corner (top-left for kids, top-right for
@@ -211,7 +212,7 @@ export const zastitiTheme = defineTheme({
   icons: zastitiIcons,
 
   typography: {
-    scale: {base: 16, ratio: 1.25},
+    scale: { base: 16, ratio: 1.25 },
     body: {
       family: 'var(--font-onest)',
       fallbacks: '"Segoe UI", system-ui, sans-serif',
@@ -323,10 +324,8 @@ export const zastitiTheme = defineTheme({
     '--radius-page': '32px',
 
     // Elevation: borders do most of the work
-    '--shadow-low':
-      '0 1px 2px light-dark(rgba(22, 33, 27, 0.06), rgba(0, 0, 0, 0.4))',
-    '--shadow-med':
-      '0 8px 24px light-dark(rgba(22, 33, 27, 0.10), rgba(0, 0, 0, 0.5))',
+    '--shadow-low': '0 1px 2px light-dark(rgba(22, 33, 27, 0.06), rgba(0, 0, 0, 0.4))',
+    '--shadow-med': '0 8px 24px light-dark(rgba(22, 33, 27, 0.10), rgba(0, 0, 0, 0.5))',
   },
 
   // Paper craft. The grain is one transparent mid-grey tile: it darkens the
@@ -342,18 +341,23 @@ export const zastitiTheme = defineTheme({
     '--paper-sheet': t(c.sheet),
     // A torn paper edge, a 160px tile repeated along a sheet's bottom (used
     // as a mask, so it is the shape, not a colour).
-    '--paper-torn-edge': 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2214%22%20viewBox%3D%220%200%20160%2014%22%3E%3Cpath%20d%3D%22M0%200H160V6L154%209%20147%207%20141%2011%20133%208%20126%2010%20118%206%20111%209%20104%208%2097%2012%2090%209%2083%2010%2076%207%2069%2010%2061%208%2054%2011%2047%208%2040%209%2033%206%2026%2010%2019%208%2012%2011%206%208%200%209Z%22%2F%3E%3C%2Fsvg%3E")',
+    '--paper-torn-edge':
+      'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2214%22%20viewBox%3D%220%200%20160%2014%22%3E%3Cpath%20d%3D%22M0%200H160V6L154%209%20147%207%20141%2011%20133%208%20126%2010%20118%206%20111%209%20104%208%2097%2012%2090%209%2083%2010%2076%207%2069%2010%2061%208%2054%2011%2047%208%2040%209%2033%206%2026%2010%2019%208%2012%2011%206%208%200%209Z%22%2F%3E%3C%2Fsvg%3E")',
     // The current page in the nav: a hand-drawn pen line under the word (a
     // mask, drawn in the accent by the rule in app/globals.css). Four shapes;
     // links take them in turn with data-underline-seed (siteNav.ts).
     // 1: a gentle wave, lifting at the end.
-    '--paper-pen-line-1': 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%2011.5C12%209.6%2022%2010.4%2033%2010.1S55%208.4%2067%209.6%2088%2010.9%2098.5%208.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
+    '--paper-pen-line-1':
+      'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%2011.5C12%209.6%2022%2010.4%2033%2010.1S55%208.4%2067%209.6%2088%2010.9%2098.5%208.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
     // 2: a dip in the middle.
-    '--paper-pen-line-2': 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%208.8C14%2010.4%2027%2012.6%2044%2012.2S76%2010.1%2098.5%209.4%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
+    '--paper-pen-line-2':
+      'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%208.8C14%2010.4%2027%2012.6%2044%2012.2S76%2010.1%2098.5%209.4%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
     // 3: rising, then falling away.
-    '--paper-pen-line-3': 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%2012.2C16%209.4%2033%207.8%2052%208.6S82%2011.6%2098.5%2012%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
+    '--paper-pen-line-3':
+      'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%2012.2C16%209.4%2033%207.8%2052%208.6S82%2011.6%2098.5%2012%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
     // 4: a second pass at the end.
-    '--paper-pen-line-4': 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%2010.9C21%209.8%2042%209.4%2064%2010.1S88%2011.2%2097.5%209.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3Cpath%20d%3D%27M66%2013.2C76%2012.6%2086%2012.9%2095%2012.2%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
+    '--paper-pen-line-4':
+      'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1.5%2010.9C21%209.8%2042%209.4%2064%2010.1S88%2011.2%2097.5%209.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3Cpath%20d%3D%27M66%2013.2C76%2012.6%2086%2012.9%2095%2012.2%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E")',
     // A fold: a crease line, dark then light, like a folded sheet.
     '--paper-fold':
       'linear-gradient(light-dark(rgba(26, 67, 41, 0.1), rgba(0, 0, 0, 0.5)) 0 1px, light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.05)) 1px 2px)',
@@ -410,7 +414,7 @@ export const zastitiTheme = defineTheme({
     // The strip's shadow is its edge: no hairline under it. Only the site
     // header is a Layout header (AppShell's).
     'layout-header': {
-      base: {borderBottomColor: 'transparent'},
+      base: { borderBottomColor: 'transparent' },
     },
     // Quiet bands (the footer) are cream paper with a folded top edge
     // instead of a hairline.
@@ -500,8 +504,7 @@ export const zastitiTheme = defineTheme({
       'variant:band-brand': {
         backgroundColor: 'var(--color-accent)',
         '--color-text-primary': 'var(--color-on-accent)',
-        '--color-text-secondary':
-          'color-mix(in srgb, var(--color-on-accent) 82%, transparent)',
+        '--color-text-secondary': 'color-mix(in srgb, var(--color-on-accent) 82%, transparent)',
         '--color-icon-primary': 'var(--color-on-accent)',
       },
     },
@@ -537,7 +540,7 @@ export const zastitiTheme = defineTheme({
       base: {
         width: 'fit-content',
         backgroundColor: 'transparent',
-        ':hover': {backgroundColor: 'transparent'},
+        ':hover': { backgroundColor: 'transparent' },
       },
       'size:lg': {
         minHeight: '52px',
@@ -556,22 +559,22 @@ export const zastitiTheme = defineTheme({
     // lone last word. Both are progressive: browsers without support wrap
     // as usual.
     heading: {
-      base: {textWrap: 'balance'},
+      base: { textWrap: 'balance' },
     },
     text: {
-      base: {textWrap: 'pretty'},
+      base: { textWrap: 'pretty' },
     },
     // ClickableCard takes its variant names from Card's variant map, and the
     // theme build only augments that map from `card` (Astryx 0.7.15). Enrol
     // the door variants here so the type exists; ClickableCard paints them.
     card: {
-      'variant:door-kids': {backgroundColor: doorArt.kids},
-      'variant:door-parents': {backgroundColor: doorArt.parents},
-      'variant:logo': {backgroundColor: '#ffffff'},
-      'variant:cell': {backgroundColor: 'var(--color-background-card)'},
+      'variant:door-kids': { backgroundColor: doorArt.kids },
+      'variant:door-parents': { backgroundColor: doorArt.parents },
+      'variant:logo': { backgroundColor: '#ffffff' },
+      'variant:cell': { backgroundColor: 'var(--color-background-card)' },
       'variant:logo-wall': logoWall,
       // Enrolled for ClickableCard (see above): a quiz answer.
-      'variant:answer': {backgroundColor: 'var(--color-background-surface)'},
+      'variant:answer': { backgroundColor: 'var(--color-background-surface)' },
       // A form on one sheet of paper: white, with the paper shadow, 32px
       // inside (20px on phones, below).
       'variant:sheet': {
@@ -593,7 +596,7 @@ export const zastitiTheme = defineTheme({
       },
     },
     'clickable-card': {
-      'variant:door-kids': {...doorLayout, backgroundColor: doorArt.kids},
+      'variant:door-kids': { ...doorLayout, backgroundColor: doorArt.kids },
       // The parents' art has mother and son on the left and open sky top
       // right: the text goes there, right-aligned against the edge, the art
       // anchored left.
@@ -619,7 +622,7 @@ export const zastitiTheme = defineTheme({
         borderRadius: 'var(--radius-element)',
         boxShadow: `0 3px 0 ${paperEdge}`,
         transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
-        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}`},
+        ':active': { transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}` },
       },
     },
     // The header bar sits on the same 1120px column as the footer and pages,
@@ -640,7 +643,7 @@ export const zastitiTheme = defineTheme({
       base: {
         minHeight: '44px',
         backgroundColor: 'transparent',
-        ':hover': {backgroundColor: 'transparent'},
+        ':hover': { backgroundColor: 'transparent' },
       },
       selected: {
         backgroundColor: 'transparent',
@@ -656,7 +659,7 @@ export const zastitiTheme = defineTheme({
     // of its own: each question and answer keeps the sheet's margin, so a
     // question's hover and press shade the whole row.
     'collapsible-trigger': {
-      base: {paddingInline: 'var(--spacing-8)', paddingBlock: 'var(--spacing-5)'},
+      base: { paddingInline: 'var(--spacing-8)', paddingBlock: 'var(--spacing-5)' },
     },
     'collapsible-content': {
       base: {
@@ -666,10 +669,10 @@ export const zastitiTheme = defineTheme({
       },
     },
     'radio-list': {
-      'orientation:horizontal': {flexWrap: 'wrap', rowGap: 'var(--spacing-2)'},
+      'orientation:horizontal': { flexWrap: 'wrap', rowGap: 'var(--spacing-2)' },
     },
     'radio-list-item': {
-      base: {flexShrink: '0', maxWidth: '100%'},
+      base: { flexShrink: '0', maxWidth: '100%' },
     },
     // The report form's upload: a dashed slot cut into the sheet, the way a
     // paper form marks where something is to be attached.
@@ -686,7 +689,7 @@ export const zastitiTheme = defineTheme({
       },
     },
     'file-input-icon': {
-      'mode:dropzone': {color: 'var(--color-icon-accent)'},
+      'mode:dropzone': { color: 'var(--color-icon-accent)' },
     },
     button: {
       // Paper craft: every button with a surface sits on a darker paper
@@ -697,7 +700,7 @@ export const zastitiTheme = defineTheme({
       'variant:primary': {
         boxShadow: `0 3px 0 ${primaryEdge}`,
         transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
-        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${primaryEdge}`},
+        ':active': { transform: 'translateY(2px)', boxShadow: `0 1px 0 ${primaryEdge}` },
       },
       // Secondary: white surface with a 3:1 control border, not a grey fill.
       'variant:secondary': {
@@ -707,7 +710,7 @@ export const zastitiTheme = defineTheme({
         borderColor: 'var(--color-border-emphasized)',
         boxShadow: `0 3px 0 ${paperEdge}`,
         transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
-        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}`},
+        ':active': { transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}` },
       },
       // The one action on the brand band: paper white with green text,
       // stepping up on hover and pressing on its edge, like the SOS button.
@@ -716,8 +719,8 @@ export const zastitiTheme = defineTheme({
         color: 'var(--color-text-accent)',
         boxShadow: `0 3px 0 ${paperEdge}`,
         transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
-        ':hover': {transform: 'translateY(-1px)'},
-        ':active': {transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}`},
+        ':hover': { transform: 'translateY(-1px)' },
+        ':active': { transform: 'translateY(2px)', boxShadow: `0 1px 0 ${paperEdge}` },
       },
       // Takes one picked picture off the report form: a round ink chip on
       // the preview's top corner, ringed in paper so it reads on any
@@ -755,7 +758,7 @@ export const zastitiTheme = defineTheme({
         color: 'var(--color-on-error)',
         boxShadow: '0 3px 0 var(--sos-edge)',
         transition: 'transform 100ms ease-out, box-shadow 100ms ease-out',
-        ':active': {transform: 'translateY(2px)', boxShadow: '0 1px 0 var(--sos-edge)'},
+        ':active': { transform: 'translateY(2px)', boxShadow: '0 1px 0 var(--sos-edge)' },
       },
     },
   },
@@ -763,12 +766,12 @@ export const zastitiTheme = defineTheme({
   adaptations: {
     // Tablets start at 600px (Astryx's default sm is 640). The breakpoint
     // alone emits no CSS; only the rules below use it.
-    widthBreakpoints: {sm: 600},
+    widthBreakpoints: { sm: 600 },
     rules: [
       // Phones and tablets: the doors stack, edge to edge, each half of the
       // screen under the header, so both are visible at once.
       {
-        when: {width: {below: 'lg'}},
+        when: { width: { below: 'lg' } },
         value: {
           // Astryx's touch type scale resets display weights to normal
           // below lg; keep them bold like the rest of the headings.
@@ -800,7 +803,7 @@ export const zastitiTheme = defineTheme({
                 zIndex: '1',
                 boxShadow: 'var(--shadow-cut-stack)',
                 // Pressed: 1px down, flattening onto the parents' door.
-                ':active': {transform: 'translateY(1px)', boxShadow: 'none'},
+                ':active': { transform: 'translateY(1px)', boxShadow: 'none' },
                 '--door-text-col': '1',
                 '--door-art-width': '68%',
                 '--door-art-side': 'end',
@@ -810,7 +813,7 @@ export const zastitiTheme = defineTheme({
               'variant:door-parents': {
                 ...doorSideBySide,
                 boxShadow: 'none',
-                ':active': {transform: 'translateY(1px)', boxShadow: 'none'},
+                ':active': { transform: 'translateY(1px)', boxShadow: 'none' },
                 '--door-text-col': '2',
                 // Mother and son sit on the art's left, against the screen
                 // edge; its right side (the plant) fades out under the text.
@@ -829,21 +832,21 @@ export const zastitiTheme = defineTheme({
       // rows 64px apart. The hero stops filling the screen: on a portrait
       // tablet that is mostly empty paper.
       {
-        when: {width: {from: 'sm', below: 'lg'}},
+        when: { width: { from: 'sm', below: 'lg' } },
         value: {
           components: {
             section: {
-              'variant:row': {paddingBlock: 'var(--spacing-8)'},
+              'variant:row': { paddingBlock: 'var(--spacing-8)' },
               'variant:split': halves,
               'variant:split-lead': halves,
-              'variant:split-form': {...stacked, paddingBlock: 'var(--spacing-8)'},
+              'variant:split-form': { ...stacked, paddingBlock: 'var(--spacing-8)' },
               'variant:split-list': {
                 paddingBlock: 'var(--spacing-8)',
                 columnGap: 'var(--spacing-8)',
                 gridTemplateColumns: 'minmax(0, 11rem) minmax(0, 1fr)',
               },
-              'variant:split-lead-hero': {...halves, minHeight: '0'},
-              'variant:split-lead-hero-flip': {...halves, minHeight: '0'},
+              'variant:split-lead-hero': { ...halves, minHeight: '0' },
+              'variant:split-lead-hero-flip': { ...halves, minHeight: '0' },
             },
           },
         },
@@ -851,28 +854,28 @@ export const zastitiTheme = defineTheme({
       // Inner-page rows on phones (under 600px): splits stack, text first,
       // rows 48px apart (space-12).
       {
-        when: {width: {below: 'sm'}},
+        when: { width: { below: 'sm' } },
         value: {
           components: {
             section: {
-              'variant:row': {paddingBlock: 'var(--spacing-6)'},
+              'variant:row': { paddingBlock: 'var(--spacing-6)' },
               'variant:split': stacked,
               'variant:split-lead': stacked,
               'variant:split-form': stacked,
               'variant:split-list': stacked,
-              'variant:split-lead-hero': {...stacked, minHeight: '0'},
-              'variant:split-lead-hero-flip': {...stacked, minHeight: '0'},
-              'variant:band-muted': {marginBlockStart: 'var(--spacing-6)'},
-              'variant:band-tint': {marginBlockStart: 'var(--spacing-6)'},
+              'variant:split-lead-hero': { ...stacked, minHeight: '0' },
+              'variant:split-lead-hero-flip': { ...stacked, minHeight: '0' },
+              'variant:band-muted': { marginBlockStart: 'var(--spacing-6)' },
+              'variant:band-tint': { marginBlockStart: 'var(--spacing-6)' },
             },
             card: {
-              'variant:sheet': {padding: 'var(--spacing-5)'},
+              'variant:sheet': { padding: 'var(--spacing-5)' },
             },
             'collapsible-trigger': {
-              base: {paddingInline: 'var(--spacing-5)', paddingBlock: 'var(--spacing-4)'},
+              base: { paddingInline: 'var(--spacing-5)', paddingBlock: 'var(--spacing-4)' },
             },
             'collapsible-content': {
-              base: {paddingInline: 'var(--spacing-5)', paddingBlockEnd: 'var(--spacing-5)'},
+              base: { paddingInline: 'var(--spacing-5)', paddingBlockEnd: 'var(--spacing-5)' },
             },
           },
         },
@@ -880,26 +883,26 @@ export const zastitiTheme = defineTheme({
       // Reduced motion: the doors and the SOS button keep their shadows and
       // colour changes but no longer move.
       {
-        when: {motion: 'reduce'},
+        when: { motion: 'reduce' },
         value: {
           components: {
             'clickable-card': {
-              'variant:door-kids': {':active': {transform: 'none'}},
-              'variant:door-parents': {':active': {transform: 'none'}},
-              'variant:answer': {':active': {transform: 'none'}},
+              'variant:door-kids': { ':active': { transform: 'none' } },
+              'variant:door-parents': { ':active': { transform: 'none' } },
+              'variant:answer': { ':active': { transform: 'none' } },
             },
             button: {
-              'variant:sos': {':active': {transform: 'none'}},
-              'variant:primary': {':active': {transform: 'none'}},
-              'variant:secondary': {':active': {transform: 'none'}},
+              'variant:sos': { ':active': { transform: 'none' } },
+              'variant:primary': { ':active': { transform: 'none' } },
+              'variant:secondary': { ':active': { transform: 'none' } },
               'variant:on-band': {
-                ':hover': {transform: 'none'},
-                ':active': {transform: 'none'},
+                ':hover': { transform: 'none' },
+                ':active': { transform: 'none' },
               },
             },
             // The menu appears in place without sliding.
             dialog: {
-              'variant:menu-sheet': {animation: 'none'},
+              'variant:menu-sheet': { animation: 'none' },
             },
           },
         },

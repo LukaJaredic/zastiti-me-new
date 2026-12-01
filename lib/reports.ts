@@ -1,5 +1,6 @@
 import 'server-only';
-import type {Attachment, Mail} from './email';
+
+import type { Attachment, Mail } from './email';
 
 /**
  * What people send us through the site's forms: validated, bounded and
@@ -24,14 +25,14 @@ export type ContactState = {
   errors?: ContactErrors;
 };
 
-export type ContactMessage = {name: string; email: string; message: string};
+export type ContactMessage = { name: string; email: string; message: string };
 
 /** The contact form's rules. Its error messages state the same limits. */
 const contactRules = {
-  name: {min: 2, max: 100},
+  name: { min: 2, max: 100 },
   // The longest address a mail server accepts.
-  email: {max: 254},
-  message: {min: 10, max: 10_000},
+  email: { max: 254 },
+  message: { min: 10, max: 10_000 },
 } as const;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -48,7 +49,7 @@ function text(value: FormDataEntryValue | null): string {
 
 export function validateContact(
   form: FormData,
-): {ok: true; data: ContactMessage} | {ok: false; errors: ContactErrors} {
+): { ok: true; data: ContactMessage } | { ok: false; errors: ContactErrors } {
   // A name is one line: a line break in it could forge mail headers.
   const name = text(form.get('name')).replace(/\s+/g, ' ');
   const email = text(form.get('email'));
@@ -64,8 +65,8 @@ export function validateContact(
   else if (length(message) > contactRules.message.max) errors.message = 'max';
 
   return Object.keys(errors).length > 0
-    ? {ok: false, errors}
-    : {ok: true, data: {name, email, message}};
+    ? { ok: false, errors }
+    : { ok: true, data: { name, email, message } };
 }
 
 /** Text made safe to place inside HTML. */
@@ -83,7 +84,7 @@ export function escapeHtml(value: string): string {
  * to the sender. The team reads Montenegrin, so the mail is in Montenegrin
  * whichever language the form was in.
  */
-export function contactMail({name, email, message}: ContactMessage): Mail {
+export function contactMail({ name, email, message }: ContactMessage): Mail {
   return {
     subject: `Poruka sa sajta: ${name}`,
     replyTo: email,
@@ -127,12 +128,12 @@ export type ReportState = {
 export type Report = {
   description: string;
   /** Absent on an anonymous report, whatever the fields held. */
-  contact?: {name: string; email: string; phone: string};
+  contact?: { name: string; email: string; phone: string };
   files: Attachment[];
 };
 
 /** Whether a picture may be attached. The form asks the same question. */
-export function isAllowedFile(file: {type: string; size: number}): boolean {
+export function isAllowedFile(file: { type: string; size: number }): boolean {
   return (
     (reportLimits.fileTypes as readonly string[]).includes(file.type) &&
     file.size > 0 &&
@@ -149,10 +150,12 @@ function safeFilename(name: string): string {
 
 export async function validateReport(
   form: FormData,
-): Promise<{ok: true; data: Report} | {ok: false; errors: ReportErrors}> {
+): Promise<{ ok: true; data: Report } | { ok: false; errors: ReportErrors }> {
   const description = text(form.get('description'));
   const wantsContact = form.get('contact') === 'contact';
-  const name = [...text(form.get('name')).replace(/\s+/g, ' ')].slice(0, reportLimits.name).join('');
+  const name = [...text(form.get('name')).replace(/\s+/g, ' ')]
+    .slice(0, reportLimits.name)
+    .join('');
   const email = text(form.get('email'));
   const phone = text(form.get('phone')).replace(/\s+/g, ' ').slice(0, reportLimits.phone);
   // A browser sends one empty file when nothing was chosen.
@@ -164,11 +167,15 @@ export async function validateReport(
   if (description.length === 0) errors.description = 'required';
   else if (length(description) > reportLimits.description) errors.description = 'max';
   // Contact details are optional, but an email that is given must be one.
-  if (wantsContact && email && (email.length > contactRules.email.max || !emailPattern.test(email))) {
+  if (
+    wantsContact &&
+    email &&
+    (email.length > contactRules.email.max || !emailPattern.test(email))
+  ) {
     errors.email = 'invalid';
   }
   if (uploads.length > reportLimits.files || !uploads.every(isAllowedFile)) errors.files = 'limits';
-  if (Object.keys(errors).length > 0) return {ok: false, errors};
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
 
   const files = await Promise.all(
     uploads.map(async (file) => ({
@@ -183,14 +190,14 @@ export async function validateReport(
       description,
       // An anonymous report carries no name, email or phone, even if the
       // fields were filled in before the visitor switched to anonymous.
-      contact: wantsContact && (name || email || phone) ? {name, email, phone} : undefined,
+      contact: wantsContact && (name || email || phone) ? { name, email, phone } : undefined,
       files,
     },
   };
 }
 
 /** The email the team receives for a report, in Montenegrin. */
-export function reportMail({description, contact, files}: Report): Mail {
+export function reportMail({ description, contact, files }: Report): Mail {
   const who = contact
     ? [
         contact.name && `Ime: ${contact.name}`,

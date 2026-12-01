@@ -1,10 +1,11 @@
 'use client';
 
-import {usePathname} from 'next/navigation';
-import {Link} from '@astryxdesign/core/Link';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {isCurrentPath, underlineSeed} from './siteNav';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Link } from '@astryxdesign/core/Link';
+import { VStack } from '@astryxdesign/core/VStack';
+import { usePathname } from 'next/navigation';
+
+import { isCurrentPath, underlineSeed } from './siteNav';
 
 /**
  * A footer list of page links with the nav's hand-drawn underline (design
@@ -17,13 +18,13 @@ export function FooterLinks({
   links,
   layout,
 }: {
-  links: {label: string; href: string}[];
+  links: { label: string; href: string }[];
   /** `column`: the quick links, body text in ink. `row`: the legal row,
    * small and muted. */
   layout: 'column' | 'row';
 }) {
   const pathname = usePathname();
-  const items = links.map(({label, href}, i) => {
+  const items = links.map(({ label, href }, i) => {
     const isCurrent = isCurrentPath(pathname, href);
     return (
       <Link

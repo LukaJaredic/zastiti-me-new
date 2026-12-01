@@ -1,4 +1,4 @@
-import type {Locale} from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n';
 
 /**
  * Partners on the About page: a logo wall, each tile linking to the
@@ -18,13 +18,13 @@ type Localized = Record<Locale, string>;
 export type Partner = {
   name: Localized;
   href: string;
-  logo?: {src: string; width: number; height: number};
+  logo?: { src: string; width: number; height: number };
   ground?: string;
   /** Takes a whole row, with a larger logo. */
   featured?: boolean;
 };
 
-const same = (name: string): Localized => ({me: name, en: name});
+const same = (name: string): Localized => ({ me: name, en: name });
 
 export const partners: Partner[] = [
   {
@@ -36,19 +36,19 @@ export const partners: Partner[] = [
     href: 'https://www.gov.me/mps',
   },
   {
-    name: {me: '.ME domen', en: '.ME domain'},
+    name: { me: '.ME domen', en: '.ME domain' },
     href: 'https://domen.me/',
-    logo: {src: '/images/partners/domen.webp', width: 256, height: 256},
+    logo: { src: '/images/partners/domen.webp', width: 256, height: 256 },
   },
   {
     name: same('UNICEF'),
     href: 'https://www.unicef.org/montenegro/',
-    logo: {src: '/images/partners/unicef.webp', width: 1204, height: 150},
+    logo: { src: '/images/partners/unicef.webp', width: 1204, height: 150 },
   },
   {
     name: same('UNDP'),
     href: 'https://www.undp.org/cnr/montenegro',
-    logo: {src: '/images/partners/undp.svg', width: 60, height: 122},
+    logo: { src: '/images/partners/undp.svg', width: 60, height: 122 },
   },
   {
     name: {
@@ -56,18 +56,18 @@ export const partners: Partner[] = [
       en: 'Association of Psychologists of Montenegro',
     },
     href: 'https://udruzenjepsihologa.me/',
-    logo: {src: '/images/partners/udruzenje-psihologa.png', width: 235, height: 204},
+    logo: { src: '/images/partners/udruzenje-psihologa.png', width: 235, height: 204 },
   },
   {
     name: same('Roditelji.me'),
     href: 'https://roditelji.me/',
-    logo: {src: '/images/partners/roditelji.svg', width: 241, height: 45},
+    logo: { src: '/images/partners/roditelji.svg', width: 241, height: 45 },
     ground: '#1c75bc',
   },
   {
     name: same('INHOPE'),
     href: 'https://www.inhope.org/EN',
-    logo: {src: '/images/partners/inhope.png', width: 500, height: 97},
+    logo: { src: '/images/partners/inhope.png', width: 500, height: 97 },
     featured: true,
   },
 ];

@@ -1,15 +1,15 @@
 'use client';
 
-import {useRouter} from 'next/navigation';
-import {ArrowUUpLeftIcon} from '@phosphor-icons/react';
-import {Button} from '@astryxdesign/core/Button';
+import { Button } from '@astryxdesign/core/Button';
+import { ArrowUUpLeftIcon } from '@phosphor-icons/react';
+import { useRouter } from 'next/navigation';
 
 /**
  * One step back in the browser's history, like its own back button. Opened
  * with nothing behind it (a link from outside, a new tab), it goes to
  * `fallbackHref` instead, so the button never does nothing.
  */
-export function BackButton({label, fallbackHref}: {label: string; fallbackHref: string}) {
+export function BackButton({ label, fallbackHref }: { label: string; fallbackHref: string }) {
   const router = useRouter();
   return (
     <Button

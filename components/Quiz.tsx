@@ -1,15 +1,15 @@
 'use client';
 
-import {useEffect, useState} from 'react';
-import {ArrowLeftIcon, ArrowCounterClockwiseIcon} from '@phosphor-icons/react';
-import {Card} from '@astryxdesign/core/Card';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Button} from '@astryxdesign/core/Button';
-import {Icon} from '@astryxdesign/core/Icon';
-import {ProgressBar} from '@astryxdesign/core/ProgressBar';
-import {Heading, Text} from '@astryxdesign/core/Text';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Icon } from '@astryxdesign/core/Icon';
+import { ProgressBar } from '@astryxdesign/core/ProgressBar';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowCounterClockwiseIcon, ArrowLeftIcon } from '@phosphor-icons/react';
+import { useEffect, useState } from 'react';
 
 type Choice = 'a' | 'b' | 'c';
 
@@ -21,8 +21,8 @@ export type QuizMessages = {
   previous: string;
   resultTitle: string;
   tryAgain: string;
-  results: {good: string; average: string; bad: string};
-  questions: {question: string; options: Record<Choice, string>}[];
+  results: { good: string; average: string; bad: string };
+  questions: { question: string; options: Record<Choice, string> }[];
 };
 
 /**
@@ -55,12 +55,12 @@ function fixedOrders(total: number): Orders {
     ['c', 'b', 'a'],
     ['b', 'a', 'c'],
   ];
-  return Array.from({length: total}, (_, i) => patterns[i % patterns.length]);
+  return Array.from({ length: total }, (_, i) => patterns[i % patterns.length]);
 }
 
 /** A fresh random order for every question (Fisher–Yates). */
 function randomOrders(total: number): Orders {
-  return Array.from({length: total}, () => {
+  return Array.from({ length: total }, () => {
     const order = [...CHOICES];
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -76,7 +76,7 @@ function randomOrders(total: number): Orders {
  * one of three results with the way to start again. Nothing is stored or
  * sent: the answers live only in this component.
  */
-export function Quiz({messages}: {messages: QuizMessages}) {
+export function Quiz({ messages }: { messages: QuizMessages }) {
   const total = messages.questions.length;
   const [answers, setAnswers] = useState<Choice[]>([]);
   // The order is drawn once per attempt, so going back shows the same one.

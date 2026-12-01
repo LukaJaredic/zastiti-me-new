@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   // Retired addresses keep working (ARCHITECTURE.md, invariant 5).
@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
     // The SOS form takes up to 5 pictures of 4 MB (lib/reports.ts): the
     // Server Action limit sits just above that, instead of the default 1 MB.
-    serverActions: {bodySizeLimit: '21mb'},
+    serverActions: { bodySizeLimit: '21mb' },
   },
 };
 

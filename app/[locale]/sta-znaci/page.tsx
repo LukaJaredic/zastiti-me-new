@@ -1,15 +1,17 @@
-import type {Metadata} from 'next';
-import {notFound} from 'next/navigation';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {GlossaryBrowser} from '@/components/GlossaryBrowser';
-import {glossary, hasGlossary} from '@/content/glossary';
-import {htmlLang} from '@/lib/i18n';
-import {pageMetadata} from '@/lib/metadata';
-import {getDictionary, getLocale} from '../dictionaries';
+import { Section } from '@astryxdesign/core/Section';
+import { VStack } from '@astryxdesign/core/VStack';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+
+import { GlossaryBrowser } from '@/components/GlossaryBrowser';
+import { glossary, hasGlossary } from '@/content/glossary';
+import { htmlLang } from '@/lib/i18n';
+import { pageMetadata } from '@/lib/metadata';
+
+import { getDictionary, getLocale } from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/sta-znaci',
@@ -28,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GlossaryPage() {
   const locale = await getLocale();
   if (!hasGlossary(locale)) notFound();
-  const {glossary: messages} = await getDictionary();
+  const { glossary: messages } = await getDictionary();
 
   return (
     <VStack as="article">

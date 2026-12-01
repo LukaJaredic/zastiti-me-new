@@ -32,7 +32,7 @@ export function Illustration({
       preload={priority}
       fetchPriority={priority ? 'high' : 'auto'}
       loading={priority ? 'eager' : 'lazy'}
-      style={{width: '100%', height: 'auto', filter: 'var(--shadow-sheet)'}}
+      style={{ width: '100%', height: 'auto', filter: 'var(--shadow-sheet)' }}
     />
   );
 }

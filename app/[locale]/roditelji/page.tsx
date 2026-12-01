@@ -1,41 +1,43 @@
-import type {Metadata} from 'next';
-import type {ReactNode} from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { Divider } from '@astryxdesign/core/Divider';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Link } from '@astryxdesign/core/Link';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
 import {
   ArrowRightIcon,
   BookOpenTextIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react/dist/ssr';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Button} from '@astryxdesign/core/Button';
-import {Divider} from '@astryxdesign/core/Divider';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {Link} from '@astryxdesign/core/Link';
-import {SplitArt, SplitBelow, SplitText} from '@/components/Split';
-import {AdviceList} from '@/components/AdviceList';
-import {DoorPicture} from '@/components/DoorPicture';
-import {GlossedText} from '@/components/GlossedText';
-import {IconList} from '@/components/IconList';
-import {Illustration} from '@/components/Illustration';
-import {JumpLinks} from '@/components/JumpLinks';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+
+import { AdviceList } from '@/components/AdviceList';
+import { DoorPicture } from '@/components/DoorPicture';
+import { GlossedText } from '@/components/GlossedText';
+import { IconList } from '@/components/IconList';
+import { Illustration } from '@/components/Illustration';
+import { JumpLinks } from '@/components/JumpLinks';
 import {
+  doorShelfSize,
   GuideShelf,
   PublicationShelf,
+  shelfHas,
   VideoShelf,
   ViewMore,
-  doorShelfSize,
-  shelfHas,
 } from '@/components/LibraryShelves';
-import {ReportLinks} from '@/components/ReportLinks';
-import {sosPath} from '@/components/siteNav';
-import {pageMetadata} from '@/lib/metadata';
-import {sections as siteSections} from '@/lib/sections';
-import {sentenceCase} from '@/lib/text';
-import {getDictionary, getLocale} from '../dictionaries';
+import { ReportLinks } from '@/components/ReportLinks';
+import { sosPath } from '@/components/siteNav';
+import { SplitArt, SplitBelow, SplitText } from '@/components/Split';
+import { pageMetadata } from '@/lib/metadata';
+import { sections as siteSections } from '@/lib/sections';
+import { sentenceCase } from '@/lib/text';
+
+import { getDictionary, getLocale } from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/roditelji',
@@ -57,14 +59,14 @@ const shelf = siteSections.library;
 export default async function ParentsPage() {
   const locale = await getLocale();
   const dictionary = await getDictionary();
-  const {parents, home, app, components, library, rest} = dictionary;
+  const { parents, home, app, components, library, rest } = dictionary;
   const libraryTitle = sentenceCase(library.heading);
   const report = dictionary['digital-violence'];
 
   const emergencyTitle = sentenceCase(parents['emergency-title']);
   const adviceTitle = sentenceCase(parents['key-advice-title']);
 
-  const advice: {title: string; points: ReactNode[]}[] = [
+  const advice: { title: string; points: ReactNode[] }[] = [
     {
       title: parents['advice1-title'],
       points: [
@@ -104,12 +106,12 @@ export default async function ParentsPage() {
           {/* The opening text is one piece of the door transition: it
               rises in after the picture has set off from the home page's
               door, and sinks out on the way back (app/globals.css). */}
-          <VStack gap={4} style={{viewTransitionName: 'door-intro'}}>
+          <VStack gap={4} style={{ viewTransitionName: 'door-intro' }}>
             <HStack gap={2} vAlign="center">
               <BookOpenTextIcon
                 aria-hidden
                 size="1.25em"
-                style={{flex: 'none', color: 'var(--color-icon-accent)'}}
+                style={{ flex: 'none', color: 'var(--color-icon-accent)' }}
               />
               <Text weight="semibold" color="accent">
                 {home.parentsTitle}
@@ -123,10 +125,10 @@ export default async function ParentsPage() {
               <JumpLinks
                 label={components.onThisPage}
                 links={[
-                  {id: sections.emergency, label: emergencyTitle},
-                  {id: sections.report, label: report.reportSectionTitle},
-                  {id: sections.advice, label: adviceTitle},
-                  {id: sections.publications, label: libraryTitle},
+                  { id: sections.emergency, label: emergencyTitle },
+                  { id: sections.report, label: report.reportSectionTitle },
+                  { id: sections.advice, label: adviceTitle },
+                  { id: sections.publications, label: libraryTitle },
                 ]}
               />
             </VStack>
@@ -142,12 +144,7 @@ export default async function ParentsPage() {
       </Section>
 
       {/* If it is happening now. Neutral ground: coral is the only colour. */}
-      <Section
-        id={sections.emergency}
-        variant="band-muted"
-        paddingBlock={10}
-        paddingInline={0}
-      >
+      <Section id={sections.emergency} variant="band-muted" paddingBlock={10} paddingInline={0}>
         <Section variant="split">
           <SplitText>
             <Heading level={2}>{emergencyTitle}</Heading>
@@ -172,7 +169,7 @@ export default async function ParentsPage() {
                 parents['emergency-item2'],
                 parents['emergency-item3'],
                 parents['emergency-item4'],
-              ].map((title, i) => ({icon: `/images/parents/korak-${i + 1}.webp`, title}))}
+              ].map((title, i) => ({ icon: `/images/parents/korak-${i + 1}.webp`, title }))}
             />
           </SplitArt>
         </Section>
@@ -259,7 +256,12 @@ export default async function ParentsPage() {
             />
           </SplitText>
           <SplitArt>
-            <VideoShelf audience="parents" locale={locale} messages={dictionary} limit={doorShelfSize} />
+            <VideoShelf
+              audience="parents"
+              locale={locale}
+              messages={dictionary}
+              limit={doorShelfSize}
+            />
           </SplitArt>
         </Section>
       ) : null}

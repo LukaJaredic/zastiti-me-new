@@ -1,33 +1,35 @@
-import type {Metadata} from 'next';
-import {Suspense} from 'react';
-import {notFound} from 'next/navigation';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowLeftIcon } from '@phosphor-icons/react/dist/ssr';
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import {ArrowLeftIcon} from '@phosphor-icons/react/dist/ssr';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Banner} from '@astryxdesign/core/Banner';
-import {Button} from '@astryxdesign/core/Button';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {SplitArt, SplitText} from '@/components/Split';
-import {ArticleBody} from '@/components/ArticleBody';
-import {activities, findActivity} from '@/content/activities';
-import {pageMetadata} from '@/lib/metadata';
-import {formatDate} from '@/lib/text';
-import {getDictionary, getLocale} from '../../dictionaries';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 
-type Props = {params: Promise<{slug: string}>};
+import { ArticleBody } from '@/components/ArticleBody';
+import { SplitArt, SplitText } from '@/components/Split';
+import { activities, findActivity } from '@/content/activities';
+import { pageMetadata } from '@/lib/metadata';
+import { formatDate } from '@/lib/text';
+
+import { getDictionary, getLocale } from '../../dictionaries';
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return activities.map((a) => ({slug: a.slug}));
+  return activities.map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {slug} = await params;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   const activity = findActivity(slug);
   if (!activity) notFound();
   const locale = await getLocale();
-  const {components} = await getDictionary();
+  const { components } = await getDictionary();
   return pageMetadata({
     locale,
     path: `/aktivnosti/${slug}`,
@@ -46,7 +48,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
  * shell stays free of it (Partial Prefetching, see Next's "Adopting Partial
  * Prefetching" guide). Every article is prerendered, so it arrives at once.
  */
-export default function ActivityPage({params}: Props) {
+export default function ActivityPage({ params }: Props) {
   return (
     <Suspense fallback={null}>
       <ActivityArticle params={params} />
@@ -54,12 +56,12 @@ export default function ActivityPage({params}: Props) {
   );
 }
 
-async function ActivityArticle({params}: Props) {
-  const {slug} = await params;
+async function ActivityArticle({ params }: Props) {
+  const { slug } = await params;
   const activity = findActivity(slug);
   if (!activity) notFound();
   const locale = await getLocale();
-  const {activities: copy} = await getDictionary();
+  const { activities: copy } = await getDictionary();
 
   return (
     <VStack as="article">

@@ -1,16 +1,18 @@
-import {Section} from '@astryxdesign/core/Section';
-import {Center} from '@astryxdesign/core/Center';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Grid} from '@astryxdesign/core/Grid';
-import {Divider} from '@astryxdesign/core/Divider';
-import {Text} from '@astryxdesign/core/Text';
-import {Link} from '@astryxdesign/core/Link';
-import type {Locale} from '@/lib/i18n';
-import type {Messages} from '@/app/[locale]/dictionaries';
-import {FooterLinks} from './FooterLinks';
-import {Logo} from './Logo';
-import {footerLinks, legalLinks} from './siteNav';
+import { Center } from '@astryxdesign/core/Center';
+import { Divider } from '@astryxdesign/core/Divider';
+import { Grid } from '@astryxdesign/core/Grid';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Link } from '@astryxdesign/core/Link';
+import { Section } from '@astryxdesign/core/Section';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+
+import type { Messages } from '@/app/[locale]/dictionaries';
+import type { Locale } from '@/lib/i18n';
+
+import { FooterLinks } from './FooterLinks';
+import { Logo } from './Logo';
+import { footerLinks, legalLinks } from './siteNav';
 
 type FooterMessages = Messages['components']['footer'];
 
@@ -21,13 +23,7 @@ async function buildYear() {
 }
 
 /** A small label over a column; the column is its own landmark. */
-function Column({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function Column({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <VStack as="nav" gap={4} aria-label={label}>
       <Text type="label" color="secondary">
@@ -64,7 +60,7 @@ export async function SiteFooter({
       <Section variant="muted" dividers={['top']} padding={0}>
         <Center axis="horizontal" paddingInline={6} paddingBlock={10}>
           <VStack gap={10} width="100%" maxWidth={1120}>
-            <Grid columns={{minWidth: 240, max: 3}} gap={8}>
+            <Grid columns={{ minWidth: 240, max: 3 }} gap={8}>
               <VStack gap={3}>
                 <Logo name={siteName} href={home} size="3xl" />
                 <Text type="large" color="secondary">
@@ -88,18 +84,14 @@ export async function SiteFooter({
                   <Text color="secondary">{footer.addressLine1}</Text>
                   <Text color="secondary">{footer.addressLine2}</Text>
                 </VStack>
-                <Link href={`mailto:${footer.emailAddress}`}>
-                  {footer.emailAddress}
-                </Link>
+                <Link href={`mailto:${footer.emailAddress}`}>{footer.emailAddress}</Link>
               </Column>
             </Grid>
 
             <VStack gap={6}>
               <Divider />
               <HStack gap={6} wrap="wrap" vAlign="center">
-                <Text type="supporting">
-                  {footer.copyright.replace('{year}', String(year))}
-                </Text>
+                <Text type="supporting">{footer.copyright.replace('{year}', String(year))}</Text>
                 <VStack as="nav" aria-label={footer.legalLinksTitle}>
                   <FooterLinks
                     layout="row"

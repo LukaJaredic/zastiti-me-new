@@ -1,19 +1,21 @@
 'use client';
 
-import {useEffect, useRef, useState, type RefObject} from 'react';
-import {ArrowRightIcon, MagnifyingGlassIcon} from '@phosphor-icons/react';
-import {Button} from '@astryxdesign/core/Button';
-import {Card} from '@astryxdesign/core/Card';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Icon} from '@astryxdesign/core/Icon';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Text} from '@astryxdesign/core/Text';
-import {TextInput} from '@astryxdesign/core/TextInput';
-import type {Locale} from '@/lib/i18n';
-import {findEntries, type SearchEntry} from '@/lib/search';
-import {SheetScroll, TopSheet} from './TopSheet';
-import {glyphOnEdge} from './siteNav';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Text } from '@astryxdesign/core/Text';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowRightIcon, MagnifyingGlassIcon } from '@phosphor-icons/react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+
+import type { Locale } from '@/lib/i18n';
+import { findEntries, type SearchEntry } from '@/lib/search';
+
+import { glyphOnEdge } from './siteNav';
+import { SheetScroll, TopSheet } from './TopSheet';
 
 export type SearchContent = {
   label: string;
@@ -26,7 +28,7 @@ export type SearchContent = {
 };
 
 /** The reading column, centred in the sheet: the field and the results share it. */
-const column = {maxWidth: '38rem', marginInline: 'auto'} as const;
+const column = { maxWidth: '38rem', marginInline: 'auto' } as const;
 
 /** The best matches only: a longer list is a reason to type another word. */
 const maxShown = 8;
@@ -85,13 +87,7 @@ export function SearchSheet({
   const field = useRef<HTMLInputElement>(null);
 
   return (
-    <TopSheet
-      id={id}
-      label={content.label}
-      isOpen={isOpen}
-      focus={field}
-      onClose={onClose}
-    >
+    <TopSheet id={id} label={content.label} isOpen={isOpen} focus={field} onClose={onClose}>
       {(close) =>
         isOpen ? <Search field={field} locale={locale} content={content} onClose={close} /> : null
       }
@@ -152,7 +148,7 @@ function Search({
         paddingInline={6}
         paddingBlock={2}
         width="100%"
-        style={{...column, flex: 'none'}}
+        style={{ ...column, flex: 'none' }}
       >
         <TextInput
           ref={field}
@@ -180,7 +176,7 @@ function Search({
           isIconOnly
           icon={<Icon icon="close" />}
           onClick={onClose}
-          style={{...glyphOnEdge, flex: 'none'}}
+          style={{ ...glyphOnEdge, flex: 'none' }}
         />
       </HStack>
       <SheetScroll resetOn={query}>
@@ -219,11 +215,11 @@ function Search({
  * that several fit above a phone's keyboard. The row is a link, named by
  * its title.
  */
-function Results({entries}: {entries: SearchEntry[]}) {
+function Results({ entries }: { entries: SearchEntry[] }) {
   return (
     <Card variant="sheet-rows" padding={0}>
       {/* -1px: the first row's hairline tucks under the sheet's edge. */}
-      <VStack as="ul" style={{margin: '-1px 0 0 0'}}>
+      <VStack as="ul" style={{ margin: '-1px 0 0 0' }}>
         {entries.map((entry) => (
           <VStack as="li" key={entry.href}>
             <ClickableCard variant="cell" href={entry.href} label={entry.title} padding={5}>
@@ -233,14 +229,14 @@ function Results({entries}: {entries: SearchEntry[]}) {
                   <ArrowRightIcon
                     aria-hidden
                     size="1rem"
-                    style={{flex: 'none', color: 'var(--color-icon-accent)'}}
+                    style={{ flex: 'none', color: 'var(--color-icon-accent)' }}
                   />
                 </HStack>
                 <Text
                   weight="semibold"
                   maxLines={2}
                   hasTruncateTooltip={false}
-                  style={{color: 'inherit'}}
+                  style={{ color: 'inherit' }}
                 >
                   {entry.title}
                 </Text>

@@ -1,4 +1,4 @@
-import {c, t} from './zastitiTheme';
+import { c, t } from './zastitiTheme';
 
 /**
  * The three doors as accent overrides. An audience theme extends `zastiti`
@@ -31,6 +31,6 @@ export const accents = {
     tint: c.parentsTint,
   },
   // Sun is a fill only: text on light grounds uses the darker kidsText.
-  kids: {fill: c.kids, onFill: c.onKids, text: c.kidsText, tint: c.kidsTint},
-  sos: {fill: c.sos, onFill: c.onSos, text: c.sos, tint: c.sosTint},
+  kids: { fill: c.kids, onFill: c.onKids, text: c.kidsText, tint: c.kidsTint },
+  sos: { fill: c.sos, onFill: c.onSos, text: c.sos, tint: c.sosTint },
 } satisfies Record<string, Accent>;

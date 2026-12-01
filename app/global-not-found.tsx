@@ -1,5 +1,6 @@
-import {redirect} from 'next/navigation';
-import {defaultLocale} from '@/lib/i18n';
+import { redirect } from 'next/navigation';
+
+import { defaultLocale } from '@/lib/i18n';
 
 /**
  * Only for the little that reaches Next without a language (a missing

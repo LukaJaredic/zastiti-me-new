@@ -1,26 +1,28 @@
-import type {Metadata} from 'next';
-import type {ReactNode} from 'react';
-import {ArrowRightIcon} from '@phosphor-icons/react/dist/ssr';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Button} from '@astryxdesign/core/Button';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {SplitArt, SplitText} from '@/components/Split';
-import {GlossedText} from '@/components/GlossedText';
-import {Illustration} from '@/components/Illustration';
-import {IconList} from '@/components/IconList';
-import {TeamList} from '@/components/TeamList';
-import {PartnerList} from '@/components/PartnerList';
-import {team} from '@/content/team';
-import {partners} from '@/content/partners';
-import {pageMetadata} from '@/lib/metadata';
-import {sections} from '@/lib/sections';
-import {sentenceCase} from '@/lib/text';
-import {getDictionary, getLocale} from '../dictionaries';
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+
+import { GlossedText } from '@/components/GlossedText';
+import { IconList } from '@/components/IconList';
+import { Illustration } from '@/components/Illustration';
+import { PartnerList } from '@/components/PartnerList';
+import { SplitArt, SplitText } from '@/components/Split';
+import { TeamList } from '@/components/TeamList';
+import { partners } from '@/content/partners';
+import { team } from '@/content/team';
+import { pageMetadata } from '@/lib/metadata';
+import { sections } from '@/lib/sections';
+import { sentenceCase } from '@/lib/text';
+
+import { getDictionary, getLocale } from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/o-nama',
@@ -33,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const icon = (name: string) => `/images/about/aktivnost-${name}.webp`;
 
 /** A paragraph of a row's text: body size (16px). */
-function Para({children}: {children: ReactNode}) {
+function Para({ children }: { children: ReactNode }) {
   return (
     <Text color="secondary" as="p">
       {children}
@@ -50,8 +52,8 @@ function Para({children}: {children: ReactNode}) {
  */
 export default async function AboutPage() {
   const locale = await getLocale();
-  const {about, collaborators} = await getDictionary();
-  const {activities, support} = about;
+  const { about, collaborators } = await getDictionary();
+  const { activities, support } = about;
 
   return (
     <VStack as="article">
@@ -93,10 +95,10 @@ export default async function AboutPage() {
         <SplitArt>
           <IconList
             items={[
-              {icon: icon('pomoc'), ...activities.freeHelp},
-              {icon: icon('edukacija'), ...activities.education},
-              {icon: icon('radionice'), ...activities.workshops},
-              {icon: icon('istrazivanje'), ...activities.research},
+              { icon: icon('pomoc'), ...activities.freeHelp },
+              { icon: icon('edukacija'), ...activities.education },
+              { icon: icon('radionice'), ...activities.workshops },
+              { icon: icon('istrazivanje'), ...activities.research },
             ]}
           />
         </SplitArt>
@@ -111,22 +113,25 @@ export default async function AboutPage() {
           <TeamList
             fields={team.map((field) => ({
               label: field.label[locale],
-              members: field.members.map((m) => ({name: m.name, role: m.role[locale]})),
+              members: field.members.map((m) => ({ name: m.name, role: m.role[locale] })),
             }))}
           />
         </SplitArt>
       </Section>
 
-      <Section id={sections.about.partners} variant="band-muted" paddingBlock={10} paddingInline={0}>
+      <Section
+        id={sections.about.partners}
+        variant="band-muted"
+        paddingBlock={10}
+        paddingInline={0}
+      >
         <Section variant="split">
           <SplitText>
             <Heading level={2}>{sentenceCase(collaborators['partners-title'])}</Heading>
             <Para>{collaborators['partners-description']}</Para>
           </SplitText>
           <SplitArt>
-            <PartnerList
-              partners={partners.map((p) => ({...p, name: p.name[locale]}))}
-            />
+            <PartnerList partners={partners.map((p) => ({ ...p, name: p.name[locale] }))} />
           </SplitArt>
         </Section>
       </Section>
@@ -135,7 +140,7 @@ export default async function AboutPage() {
         <Section variant="split-lead">
           <SplitText centred>
             <Heading level={2}>{sentenceCase(support.title)}</Heading>
-            <VStack as="ul" gap={4} style={{listStyle: 'none', margin: 0, padding: 0}}>
+            <VStack as="ul" gap={4} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
               {[support.donate, support.volunteer, support.spread].map((way) => (
                 <VStack as="li" key={way.title} gap={1}>
                   <Text type="large" weight="semibold">

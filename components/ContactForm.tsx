@@ -1,18 +1,19 @@
 'use client';
 
-import {useActionState, useState} from 'react';
-import {PaperPlaneTiltIcon} from '@phosphor-icons/react';
-import {Card} from '@astryxdesign/core/Card';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {FormLayout} from '@astryxdesign/core/FormLayout';
-import {TextInput} from '@astryxdesign/core/TextInput';
-import {TextArea} from '@astryxdesign/core/TextArea';
-import {Button} from '@astryxdesign/core/Button';
-import {Banner} from '@astryxdesign/core/Banner';
-import {Icon} from '@astryxdesign/core/Icon';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import type {ContactErrors, ContactState} from '@/lib/reports';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { FormLayout } from '@astryxdesign/core/FormLayout';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { TextArea } from '@astryxdesign/core/TextArea';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { VStack } from '@astryxdesign/core/VStack';
+import { PaperPlaneTiltIcon } from '@phosphor-icons/react';
+import { useActionState, useState } from 'react';
+
+import type { ContactErrors, ContactState } from '@/lib/reports';
 
 export type ContactFormMessages = {
   title: string;
@@ -35,10 +36,10 @@ export type ContactFormMessages = {
   failure: string;
 };
 
-type FieldStatus = {type: 'error'; message: string} | undefined;
+type FieldStatus = { type: 'error'; message: string } | undefined;
 
 const failed = (message: string | undefined): FieldStatus =>
-  message ? {type: 'error', message} : undefined;
+  message ? { type: 'error', message } : undefined;
 
 /**
  * The three fields and what the visitor has typed. Kept apart from the form
@@ -116,7 +117,7 @@ function Fields({
 /** A form is never wider than the reading column (38rem). */
 const formWidth = 'calc(152 * var(--spacing-1))';
 
-const idle: ContactState = {status: 'idle', sent: 0};
+const idle: ContactState = { status: 'idle', sent: 0 };
 
 /**
  * The contact form on its sheet of paper. The server action checks every

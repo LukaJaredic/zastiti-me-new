@@ -1,29 +1,31 @@
-import type {Metadata} from 'next';
-import type {ReactNode} from 'react';
-import {BookOpenTextIcon, GameControllerIcon} from '@phosphor-icons/react/dist/ssr';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Banner} from '@astryxdesign/core/Banner';
-import {Divider} from '@astryxdesign/core/Divider';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {SplitArt, SplitText} from '@/components/Split';
-import {JumpLinks} from '@/components/JumpLinks';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Divider } from '@astryxdesign/core/Divider';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { BookOpenTextIcon, GameControllerIcon } from '@phosphor-icons/react/dist/ssr';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+
+import { JumpLinks } from '@/components/JumpLinks';
 import {
   BookShelf,
   GuideShelf,
   PublicationShelf,
-  VideoShelf,
   shelfHas,
+  VideoShelf,
 } from '@/components/LibraryShelves';
-import {books, guides, videos} from '@/content/library';
-import {pageMetadata} from '@/lib/metadata';
-import {sections} from '@/lib/sections';
-import {sentenceCase} from '@/lib/text';
-import {getDictionary, getLocale} from '../dictionaries';
+import { SplitArt, SplitText } from '@/components/Split';
+import { books, guides, videos } from '@/content/library';
+import { pageMetadata } from '@/lib/metadata';
+import { sections } from '@/lib/sections';
+import { sentenceCase } from '@/lib/text';
+
+import { getDictionary, getLocale } from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/biblioteka',
@@ -37,16 +39,18 @@ export async function generateMetadata(): Promise<Metadata> {
 const shelf = sections.library;
 
 /** Who a shelf is for: the audience's icon and name, in its colour. */
-function ShelfFor({audience, label}: {audience: 'parents' | 'kids'; label: string}) {
+function ShelfFor({ audience, label }: { audience: 'parents' | 'kids'; label: string }) {
   const Icon = audience === 'parents' ? BookOpenTextIcon : GameControllerIcon;
   return (
     <HStack
       gap={2}
       vAlign="center"
-      style={{color: audience === 'parents' ? 'var(--color-text-info)' : 'var(--color-text-warning)'}}
+      style={{
+        color: audience === 'parents' ? 'var(--color-text-info)' : 'var(--color-text-warning)',
+      }}
     >
       <Icon aria-hidden size="1.25em" />
-      <Text type="supporting" weight="semibold" style={{color: 'inherit'}}>
+      <Text type="supporting" weight="semibold" style={{ color: 'inherit' }}>
         {label}
       </Text>
     </HStack>
@@ -54,15 +58,7 @@ function ShelfFor({audience, label}: {audience: 'parents' | 'kids'; label: strin
 }
 
 /** A shelf: who it is for and its heading beside what is on it. */
-function Shelf({
-  id,
-  head,
-  children,
-}: {
-  id: string;
-  head: ReactNode;
-  children: ReactNode;
-}) {
+function Shelf({ id, head, children }: { id: string; head: ReactNode; children: ReactNode }) {
   return (
     <Section variant="split-list" id={id}>
       <SplitText>{head}</SplitText>
@@ -81,8 +77,8 @@ function Shelf({
 export default async function LibraryPage() {
   const locale = await getLocale();
   const messages = await getDictionary();
-  const {library, kids, components} = messages;
-  const {quickLinks} = components.footer;
+  const { library, kids, components } = messages;
+  const { quickLinks } = components.footer;
   const hasDemo = [...guides, ...videos, ...books].some((item) => item.demo);
 
   const titles = {
@@ -98,7 +94,7 @@ export default async function LibraryPage() {
       <Section variant="row">
         <VStack gap={6}>
           <Heading level={1}>{sentenceCase(library.heading)}</Heading>
-          <VStack style={{maxWidth: '38rem'}}>
+          <VStack style={{ maxWidth: '38rem' }}>
             <Text color="secondary" as="p">
               {library.subheading}
             </Text>
@@ -106,12 +102,12 @@ export default async function LibraryPage() {
           <JumpLinks
             label={components.onThisPage}
             links={[
-              {id: shelf.videos, label: titles.videos},
-              {id: shelf.books, label: titles.books},
-              {id: shelf.publications, label: titles.publications},
-              {id: shelf.guides, label: titles.guides},
+              { id: shelf.videos, label: titles.videos },
+              { id: shelf.books, label: titles.books },
+              { id: shelf.publications, label: titles.publications },
+              { id: shelf.guides, label: titles.guides },
               ...(shelfHas.parentVideos
-                ? [{id: shelf.parentVideos, label: titles.parentVideos}]
+                ? [{ id: shelf.parentVideos, label: titles.parentVideos }]
                 : []),
             ]}
           />

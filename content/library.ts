@@ -1,5 +1,6 @@
-import type {Locale} from '@/lib/i18n';
-import type {Block} from './article';
+import type { Locale } from '@/lib/i18n';
+
+import type { Block } from './article';
 
 /**
  * The library's publications for parents (Biblioteka): the three the
@@ -27,7 +28,7 @@ export type Publication = {
   publisher: Localized;
   /** Left out where the client sent none. */
   description?: Localized;
-  cover?: {src: string; width: number; height: number};
+  cover?: { src: string; width: number; height: number };
   file?: string;
 };
 
@@ -41,13 +42,17 @@ export const publications: Publication[] = [
       en: 'Centre for Civic Education (CGO), 2025',
     },
     // The brochure is landscape: this is the half of its cover with the title.
-    cover: {src: '/images/library/razumijevanje-digitalnog-nasilja.webp', width: 288, height: 410},
+    cover: {
+      src: '/images/library/razumijevanje-digitalnog-nasilja.webp',
+      width: 288,
+      height: 410,
+    },
     file: 'https://media.cgo-cce.org/2025/09/Brosura_digitalno-nasilje.pdf',
   },
   {
     slug: 'sta-je-digitalno-nasilje',
     title: 'Šta je digitalno nasilje i kako da ga zaustavimo?',
-    publisher: {me: 'UNICEF', en: 'UNICEF'},
+    publisher: { me: 'UNICEF', en: 'UNICEF' },
     // The publisher's own subtitle, from its Serbian and English pages.
     description: {
       me: '10 stvari koje adolescenti i mladi žele da znaju o nasilju na internetu',
@@ -65,7 +70,7 @@ export const publications: Publication[] = [
       en: 'Council of Europe, 2020',
     },
     // Landscape, with the title across it: shown whole on the paper slip.
-    cover: {src: '/images/library/sta-je-seksualno-zlostavljanje.webp', width: 288, height: 192},
+    cover: { src: '/images/library/sta-je-seksualno-zlostavljanje.webp', width: 288, height: 192 },
     // The PDF itself, which the gov.me article the client named links to.
     file: 'https://rm.coe.int/translation-so-this-is-sexual-abuse-mon/16809ee4fd',
   },
@@ -81,7 +86,7 @@ export const publications: Publication[] = [
       me: 'Priručnik o fenomenu digitalnog nasilja sa analizom oblika, posljedica i strategija prevazilaženja.',
       en: 'A handbook on the phenomenon of digital violence with analysis of forms, consequences, and strategies for overcoming.',
     },
-    cover: {src: '/images/library/digitalno-nasilje.webp', width: 288, height: 411},
+    cover: { src: '/images/library/digitalno-nasilje.webp', width: 288, height: 411 },
     file: 'https://digitalna.ff.uns.ac.rs/sites/default/files/db/books/978-86-6065-705-5-korigovano%20BD.pdf',
   },
   {
@@ -96,7 +101,7 @@ export const publications: Publication[] = [
       me: 'Praktični vodič za roditelje i nastavnike o prevenciji rizičnog ponašanja.',
       en: 'A practical guide for parents and teachers on preventing risky behavior.',
     },
-    cover: {src: '/images/library/vodic-za-prevenciju.webp', width: 288, height: 387},
+    cover: { src: '/images/library/vodic-za-prevenciju.webp', width: 288, height: 387 },
     file: 'https://digitalna.ff.uns.ac.rs/sites/default/files/db/books/978-86-6065-654-6.pdf',
   },
   {
@@ -112,7 +117,7 @@ export const publications: Publication[] = [
       en: 'A study of the causes and effects of excessive social media use among young people.',
     },
     // The PDF has no designed cover: this is its title page.
-    cover: {src: '/images/library/rizicna-upotreba.webp', width: 288, height: 410},
+    cover: { src: '/images/library/rizicna-upotreba.webp', width: 288, height: 410 },
     file: 'https://digitalna.ff.uns.ac.rs/sites/default/files/db/books/978-86-6065-650-8.pdf',
   },
 ];
@@ -155,7 +160,7 @@ export const guides: Guide[] = [
           type: 'p',
           text: 'Roditeljska kontrola ne zamjenjuje razgovor s djetetom, ali može da ograniči vrijeme pred ekranom i sadržaj koji nije za njegov uzrast.',
         },
-        {type: 'h2', text: 'Na Android telefonu'},
+        { type: 'h2', text: 'Na Android telefonu' },
         {
           type: 'ul',
           items: [
@@ -164,7 +169,7 @@ export const guides: Guide[] = [
             'Podesi dnevno vrijeme i odobravanje novih aplikacija.',
           ],
         },
-        {type: 'h2', text: 'Na iPhone telefonu'},
+        { type: 'h2', text: 'Na iPhone telefonu' },
         {
           type: 'ul',
           items: [
@@ -179,7 +184,7 @@ export const guides: Guide[] = [
           type: 'p',
           text: 'Parental controls don’t replace talking with your child, but they can limit screen time and content that isn’t right for their age.',
         },
-        {type: 'h2', text: 'On an Android phone'},
+        { type: 'h2', text: 'On an Android phone' },
         {
           type: 'ul',
           items: [
@@ -188,7 +193,7 @@ export const guides: Guide[] = [
             'Set a daily time limit and approval for new apps.',
           ],
         },
-        {type: 'h2', text: 'On an iPhone'},
+        { type: 'h2', text: 'On an iPhone' },
         {
           type: 'ul',
           items: [
@@ -253,7 +258,7 @@ export const guides: Guide[] = [
           type: 'p',
           text: 'Kada ti dijete kaže da ga neko vrijeđa ili prijeti na internetu, najvažnije je da ostaneš smiren i da mu zahvališ što ti je reklo.',
         },
-        {type: 'h2', text: 'Šta izbjegavati'},
+        { type: 'h2', text: 'Šta izbjegavati' },
         {
           type: 'ul',
           items: [
@@ -268,7 +273,7 @@ export const guides: Guide[] = [
           type: 'p',
           text: 'When your child tells you someone is insulting or threatening them online, the most important thing is to stay calm and thank them for telling you.',
         },
-        {type: 'h2', text: 'What to avoid'},
+        { type: 'h2', text: 'What to avoid' },
         {
           type: 'ul',
           items: [
@@ -306,7 +311,7 @@ export type Video = {
    * page asks nothing of YouTube before the visitor taps play. Without one
    * the frame is plain paper.
    */
-  thumbnail?: {src: string; width: number; height: number};
+  thumbnail?: { src: string; width: number; height: number };
   demo?: boolean;
 };
 
@@ -362,8 +367,7 @@ export const videos: Video[] = [
 ];
 
 /** The videos on one audience's shelf. */
-export const videosFor = (audience: VideoAudience) =>
-  videos.filter((v) => v.audience === audience);
+export const videosFor = (audience: VideoAudience) => videos.filter((v) => v.audience === audience);
 
 /** A book for kids: it opens at `url` in a new tab, like the publications. */
 export type Book = {
@@ -373,7 +377,7 @@ export type Book = {
   source: string;
   url: string;
   /** A 3:4 cover in public/images/library/; without one, a paper slip. */
-  cover?: {src: string; width: number; height: number};
+  cover?: { src: string; width: number; height: number };
   demo?: boolean;
 };
 
@@ -384,7 +388,7 @@ export const books: Book[] = [
     source: 'Childnet',
     url: 'https://www.childnet.com/wp-content/uploads/2021/11/DigiDuck-eBook.pdf',
     // The book's first page.
-    cover: {src: '/images/library/digiduck.webp', width: 288, height: 384},
+    cover: { src: '/images/library/digiduck.webp', width: 288, height: 384 },
     demo: true,
   },
   {
@@ -393,7 +397,7 @@ export const books: Book[] = [
     source: 'Childnet',
     url: 'https://www.childnet.com/blog/take-an-adventure-through-online-safety-with-our-new-book-hanni-and-the-magic-window/',
     // Childnet's cover picture is a two-page spread: its left half.
-    cover: {src: '/images/library/hanni.webp', width: 288, height: 384},
+    cover: { src: '/images/library/hanni.webp', width: 288, height: 384 },
     demo: true,
   },
 ];

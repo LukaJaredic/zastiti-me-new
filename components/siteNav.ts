@@ -1,6 +1,6 @@
-import type {Messages} from '@/app/[locale]/dictionaries';
-import {locales, type Locale} from '@/lib/i18n';
-import {hasGlossary} from '@/content/glossary';
+import type { Messages } from '@/app/[locale]/dictionaries';
+import { hasGlossary } from '@/content/glossary';
+import { locales, type Locale } from '@/lib/i18n';
 
 /**
  * Header and footer link config. Paths are locale-relative and keep the live
@@ -20,7 +20,7 @@ export function audienceOf(pathname: string): Audience | null {
   return null;
 }
 
-export type NavLink = {label: string; path: string};
+export type NavLink = { label: string; path: string };
 
 /**
  * The five words in the middle of the desktop bar, Kontakt last. The two
@@ -30,11 +30,11 @@ export type NavLink = {label: string; path: string};
 export function primaryLinks(m: Messages): NavLink[] {
   const menu = m.components.header.menu;
   return [
-    {label: menu.app, path: '/aplikacija'},
-    {label: menu.activities, path: '/aktivnosti'},
-    {label: menu.library, path: '/biblioteka'},
-    {label: menu.about, path: '/o-nama'},
-    {label: menu.contact, path: '/kontakt'},
+    { label: menu.app, path: '/aplikacija' },
+    { label: menu.activities, path: '/aktivnosti' },
+    { label: menu.library, path: '/biblioteka' },
+    { label: menu.about, path: '/o-nama' },
+    { label: menu.contact, path: '/kontakt' },
   ];
 }
 
@@ -46,9 +46,9 @@ export function primaryLinks(m: Messages): NavLink[] {
 export function menuLinks(m: Messages): NavLink[] {
   const doors = m.components.footer.quickLinks;
   return [
-    {label: m.components.header.menu.home, path: ''},
-    {label: doors.parents, path: '/roditelji'},
-    {label: doors.kids, path: '/djeca'},
+    { label: m.components.header.menu.home, path: '' },
+    { label: doors.parents, path: '/roditelji' },
+    { label: doors.kids, path: '/djeca' },
     ...primaryLinks(m),
   ];
 }
@@ -61,9 +61,7 @@ export function menuLinks(m: Messages): NavLink[] {
  */
 export function isCurrentPath(pathname: string, href: string): boolean {
   const isHome = locales.some((l) => href === `/${l}`);
-  return isHome
-    ? pathname === href
-    : pathname === href || pathname.startsWith(`${href}/`);
+  return isHome ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
 /** How many hand-drawn underline shapes the theme has (--paper-pen-line-N). */
@@ -83,7 +81,7 @@ export function underlineSeed(index: number): string {
  * sheet's close button): the glyph sits on the row's edge, and the button's
  * own 12px margin hangs over it.
  */
-export const glyphOnEdge = {marginInlineEnd: 'calc(-1 * var(--spacing-3))'} as const;
+export const glyphOnEdge = { marginInlineEnd: 'calc(-1 * var(--spacing-3))' } as const;
 
 export const sosPath = '/sos';
 
@@ -92,21 +90,21 @@ export const glossaryPath = '/sta-znaci';
 /** The glossary's link only where the glossary has its page. */
 export function footerLinks(f: Footer, locale: Locale): NavLink[] {
   return [
-    {label: f.quickLinks.parents, path: '/roditelji'},
-    {label: f.quickLinks.kids, path: '/djeca'},
-    {label: f.quickLinks.app, path: '/aplikacija'},
-    {label: f.quickLinks.about, path: '/o-nama'},
-    {label: f.quickLinks.activities, path: '/aktivnosti'},
-    {label: f.quickLinks.library, path: '/biblioteka'},
-    ...(hasGlossary(locale) ? [{label: f.quickLinks.glossary, path: glossaryPath}] : []),
-    {label: f.quickLinks.contact, path: '/kontakt'},
+    { label: f.quickLinks.parents, path: '/roditelji' },
+    { label: f.quickLinks.kids, path: '/djeca' },
+    { label: f.quickLinks.app, path: '/aplikacija' },
+    { label: f.quickLinks.about, path: '/o-nama' },
+    { label: f.quickLinks.activities, path: '/aktivnosti' },
+    { label: f.quickLinks.library, path: '/biblioteka' },
+    ...(hasGlossary(locale) ? [{ label: f.quickLinks.glossary, path: glossaryPath }] : []),
+    { label: f.quickLinks.contact, path: '/kontakt' },
   ];
 }
 
 export function legalLinks(f: Footer): NavLink[] {
   return [
-    {label: f.legalLinks.terms, path: '/uslovi-koristenja'},
-    {label: f.legalLinks.privacy, path: '/politika-privatnosti'},
-    {label: f.legalLinks.accessibility, path: '/pristupacnost'},
+    { label: f.legalLinks.terms, path: '/uslovi-koristenja' },
+    { label: f.legalLinks.privacy, path: '/politika-privatnosti' },
+    { label: f.legalLinks.accessibility, path: '/pristupacnost' },
   ];
 }

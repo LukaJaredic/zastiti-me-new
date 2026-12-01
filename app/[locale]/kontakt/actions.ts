@@ -1,7 +1,7 @@
 'use server';
 
-import {sendMail} from '@/lib/email';
-import {contactMail, validateContact, type ContactState} from '@/lib/reports';
+import { sendMail } from '@/lib/email';
+import { contactMail, validateContact, type ContactState } from '@/lib/reports';
 
 /**
  * The contact form's submit. Anyone can post here, so the form's own checks
@@ -16,8 +16,8 @@ export async function sendContactMessage(
   const sent = Number.isInteger(previous?.sent) ? previous.sent : 0;
 
   const result = validateContact(form);
-  if (!result.ok) return {status: 'invalid', sent, errors: result.errors};
+  if (!result.ok) return { status: 'invalid', sent, errors: result.errors };
 
-  const {ok} = await sendMail(contactMail(result.data));
-  return ok ? {status: 'sent', sent: sent + 1} : {status: 'failed', sent};
+  const { ok } = await sendMail(contactMail(result.data));
+  return ok ? { status: 'sent', sent: sent + 1 } : { status: 'failed', sent };
 }

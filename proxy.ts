@@ -1,5 +1,6 @@
-import {NextResponse, type NextRequest} from 'next/server';
-import {defaultLocale, hasLocale} from './lib/i18n';
+import { NextResponse, type NextRequest } from 'next/server';
+
+import { defaultLocale, hasLocale } from './lib/i18n';
 
 /**
  * Every page lives under /me or /en. A path without a locale prefix always
@@ -7,7 +8,7 @@ import {defaultLocale, hasLocale} from './lib/i18n';
  * English is reached through the language switcher.
  */
 export function proxy(request: NextRequest) {
-  const {pathname} = request.nextUrl;
+  const { pathname } = request.nextUrl;
   const first = pathname.split('/')[1] ?? '';
   if (hasLocale(first)) return;
 

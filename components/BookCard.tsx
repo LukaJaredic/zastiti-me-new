@@ -1,9 +1,9 @@
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowUpRightIcon, BookOpenTextIcon } from '@phosphor-icons/react/dist/ssr';
 import Image from 'next/image';
-import {ArrowUpRightIcon, BookOpenTextIcon} from '@phosphor-icons/react/dist/ssr';
-import {Button} from '@astryxdesign/core/Button';
-import {HStack} from '@astryxdesign/core/HStack';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Text} from '@astryxdesign/core/Text';
 
 /**
  * A book for kids: its cover (or a paper slip with a book while there is
@@ -21,7 +21,7 @@ export function BookCard({
   title: string;
   source: string;
   url: string;
-  cover?: {src: string; width: number; height: number};
+  cover?: { src: string; width: number; height: number };
   readLabel: string;
   demoLabel?: string;
 }) {
@@ -66,7 +66,7 @@ export function BookCard({
         </Text>
         <Text type="supporting">
           {demoLabel ? (
-            <Text type="inherit" weight="semibold" style={{color: 'var(--color-text-accent)'}}>
+            <Text type="inherit" weight="semibold" style={{ color: 'var(--color-text-accent)' }}>
               {`${demoLabel} · `}
             </Text>
           ) : null}

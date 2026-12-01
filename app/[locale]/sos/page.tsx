@@ -1,17 +1,19 @@
-import type {Metadata} from 'next';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {SplitArt, SplitText} from '@/components/Split';
-import {ReportForm} from '@/components/ReportForm';
-import {canSendMail} from '@/lib/email';
-import {pageMetadata} from '@/lib/metadata';
-import {reportLimits} from '@/lib/reports';
-import {getDictionary, getLocale} from '../dictionaries';
-import {sendReport} from './actions';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import type { Metadata } from 'next';
+
+import { ReportForm } from '@/components/ReportForm';
+import { SplitArt, SplitText } from '@/components/Split';
+import { canSendMail } from '@/lib/email';
+import { pageMetadata } from '@/lib/metadata';
+import { reportLimits } from '@/lib/reports';
+
+import { getDictionary, getLocale } from '../dictionaries';
+import { sendReport } from './actions';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/sos',
@@ -28,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * The page wears the SOS accent (AudienceTheme, by URL).
  */
 export default async function ReportPage() {
-  const {sos, components} = await getDictionary();
-  const {reportForm: form, fileUpload, contactForm} = components;
+  const { sos, components } = await getDictionary();
+  const { reportForm: form, fileUpload, contactForm } = components;
 
   return (
     <VStack as="article">

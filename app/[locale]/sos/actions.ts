@@ -1,7 +1,7 @@
 'use server';
 
-import {sendMail} from '@/lib/email';
-import {reportMail, validateReport, type ReportState} from '@/lib/reports';
+import { sendMail } from '@/lib/email';
+import { reportMail, validateReport, type ReportState } from '@/lib/reports';
 
 /**
  * The SOS form's submit. Anyone can post here, so the form's own checks
@@ -10,16 +10,13 @@ import {reportMail, validateReport, type ReportState} from '@/lib/reports';
  * without name, email or phone. Returns only what the form shows: which
  * rules failed, or whether it went. Nothing about a report is logged.
  */
-export async function sendReport(
-  previous: ReportState,
-  form: FormData,
-): Promise<ReportState> {
+export async function sendReport(previous: ReportState, form: FormData): Promise<ReportState> {
   // The count comes back from the browser: trust it only as a number.
   const sent = Number.isInteger(previous?.sent) ? previous.sent : 0;
 
   const result = await validateReport(form);
-  if (!result.ok) return {status: 'invalid', sent, errors: result.errors};
+  if (!result.ok) return { status: 'invalid', sent, errors: result.errors };
 
-  const {ok} = await sendMail(reportMail(result.data));
-  return ok ? {status: 'sent', sent: sent + 1} : {status: 'failed', sent};
+  const { ok } = await sendMail(reportMail(result.data));
+  return ok ? { status: 'sent', sent: sent + 1 } : { status: 'failed', sent };
 }

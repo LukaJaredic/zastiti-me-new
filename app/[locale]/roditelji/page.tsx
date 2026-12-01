@@ -13,6 +13,7 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {SplitArt, SplitBelow, SplitText} from '@/components/Split';
+import {AdviceList} from '@/components/AdviceList';
 import {DoorPicture} from '@/components/DoorPicture';
 import {GlossedText} from '@/components/GlossedText';
 import {IconList} from '@/components/IconList';
@@ -21,6 +22,7 @@ import {JumpLinks} from '@/components/JumpLinks';
 import {
   GuideShelf,
   PublicationShelf,
+  VideoShelf,
   ViewMore,
   doorShelfSize,
   shelfHas,
@@ -30,7 +32,6 @@ import {sosPath} from '@/components/siteNav';
 import {pageMetadata} from '@/lib/metadata';
 import {sections as siteSections} from '@/lib/sections';
 import {sentenceCase} from '@/lib/text';
-import type {Locale} from '@/lib/i18n';
 import {getDictionary, getLocale} from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,47 +43,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: metadata['parents-description'],
     siteName: components.header.siteName,
   });
-}
-
-/** A sentence the copy gives in pieces, with its key words set apart. */
-type Marked = {part1?: string; highlight: string; part2?: string};
-
-/**
- * The pieces as one sentence, the key words in ink and semibold. The plain
- * parts may carry glossary marks ([[words|slug]]), which become popovers.
- */
-function Mark({text, locale}: {text: Marked; locale: Locale}) {
-  return (
-    <>
-      {text.part1 ? (
-        <>
-          <GlossedText text={text.part1} locale={locale} />{' '}
-        </>
-      ) : null}
-      <Text as="span" weight="semibold" color="primary">
-        {text.highlight}
-      </Text>
-      {text.part2 ? (
-        <>
-          {' '}
-          <GlossedText text={text.part2} locale={locale} />
-        </>
-      ) : null}
-    </>
-  );
-}
-
-/** The same pieces as plain text, for a heading. */
-const plain = (text: Marked) =>
-  [text.part1, text.highlight, text.part2].filter(Boolean).join(' ');
-
-/** One point of advice: a list item in the running text's colour. */
-function Point({children}: {children: ReactNode}) {
-  return (
-    <VStack as="li">
-      <Text color="secondary">{children}</Text>
-    </VStack>
-  );
 }
 
 const sections = siteSections.parents;
@@ -106,36 +66,33 @@ export default async function ParentsPage() {
 
   const advice: {title: string; points: ReactNode[]}[] = [
     {
-      title: plain(parents['advice1-title']),
+      title: parents['advice1-title'],
       points: [
-        <Mark key="1" locale={locale} text={parents['advice1-item1']} />,
-        <Mark
+        <GlossedText key="1" locale={locale} text={parents['advice1-item1']} />,
+        <GlossedText
           key="2"
           locale={locale}
-          text={{
-            part1: parents['advice1-item2-intro'],
-            highlight: Object.values(parents.platform).join(', '),
-          }}
+          text={`${parents['advice1-item2-intro']} **${Object.values(parents.platform).join(', ')}**`}
         />,
-        <Mark key="3" locale={locale} text={parents['advice1-item3']} />,
+        <GlossedText key="3" locale={locale} text={parents['advice1-item3']} />,
       ],
     },
     {
-      title: plain(parents['advice2-title']),
+      title: parents['advice2-title'],
       points: [
-        <Mark key="1" locale={locale} text={parents['advice2-item1']} />,
-        <Mark key="2" locale={locale} text={parents['advice2-item2']} />,
-        <Mark key="3" locale={locale} text={parents['advice2-item3']} />,
-        <Mark key="4" locale={locale} text={parents['advice2-item4']} />,
+        <GlossedText key="1" locale={locale} text={parents['advice2-item1']} />,
+        <GlossedText key="2" locale={locale} text={parents['advice2-item2']} />,
+        <GlossedText key="3" locale={locale} text={parents['advice2-item3']} />,
+        <GlossedText key="4" locale={locale} text={parents['advice2-item4']} />,
       ],
     },
     {
-      title: plain(parents['advice3-title']),
+      title: parents['advice3-title'],
       points: [
-        <Mark key="1" locale={locale} text={parents['advice3-item1']} />,
-        <Mark key="2" locale={locale} text={parents['advice3-item2']} />,
-        <Mark key="3" locale={locale} text={parents['advice3-item3']} />,
-        <Mark key="4" locale={locale} text={parents['advice3-item4']} />,
+        <GlossedText key="1" locale={locale} text={parents['advice3-item1']} />,
+        <GlossedText key="2" locale={locale} text={parents['advice3-item2']} />,
+        <GlossedText key="3" locale={locale} text={parents['advice3-item3']} />,
+        <GlossedText key="4" locale={locale} text={parents['advice3-item4']} />,
       ],
     },
   ];
@@ -195,7 +152,7 @@ export default async function ParentsPage() {
           <SplitText>
             <Heading level={2}>{emergencyTitle}</Heading>
             <Text color="secondary" as="p">
-              <Mark text={parents['emergency-description']} locale={locale} />
+              <GlossedText text={parents['emergency-description']} locale={locale} />
             </Text>
             <HStack paddingBlockStart={2}>
               <Button
@@ -239,11 +196,7 @@ export default async function ParentsPage() {
             <Heading level={3}>{group.title}</Heading>
           </SplitText>
           <SplitArt>
-            <VStack as="ul" gap={4} style={{listStyle: 'none', margin: 0, padding: 0}}>
-              {group.points.map((point, j) => (
-                <Point key={j}>{point}</Point>
-              ))}
-            </VStack>
+            <AdviceList points={group.points} />
           </SplitArt>
           <SplitBelow>
             <VStack gap={5} paddingBlockStart={10}>
@@ -261,8 +214,8 @@ export default async function ParentsPage() {
         </Section>
       ))}
 
-      {/* From the library, as on the kids' door: the publications, then
-          the guides, two of each, with the way to the rest of the shelf.
+      {/* From the library, as on the kids' door: the publications, the
+          guides and the parents' videos, two of each, with the way to the rest of the shelf.
           Below desktop the list goes under the text, at full width. */}
       <Section id={sections.publications} variant="split-form">
         <SplitText>
@@ -292,6 +245,21 @@ export default async function ParentsPage() {
           </SplitText>
           <SplitArt>
             <GuideShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
+          </SplitArt>
+        </Section>
+      ) : null}
+      {shelfHas.parentVideos ? (
+        <Section id={sections.videos} variant="split-form">
+          <SplitText>
+            <Heading level={2}>{library.shelves.parentVideos}</Heading>
+            <ViewMore
+              href={`/${locale}/biblioteka#${shelf.parentVideos}`}
+              label={rest['view-more']}
+              shelf={library.shelves.parentVideos}
+            />
+          </SplitText>
+          <SplitArt>
+            <VideoShelf audience="parents" locale={locale} messages={dictionary} limit={doorShelfSize} />
           </SplitArt>
         </Section>
       ) : null}

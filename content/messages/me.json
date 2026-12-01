@@ -20,11 +20,12 @@
     "alt-cover": "Naslovna strana: „{title}”",
     "shelves": {
       "publications": "Publikacije",
-      "guides": "Vodiči za roditelje"
+      "guides": "Vodiči za roditelje",
+      "parentVideos": "Video za roditelje"
     },
     "demo": {
       "label": "Demo",
-      "notice": "Vodiči, video snimci i knjige ispod su demo sadržaj: primjeri koji stoje ovdje dok ne stignu pravi.",
+      "notice": "Vodiči i knjige ispod su demo sadržaj: primjeri koji stoje ovdje dok ne stignu pravi.",
       "guideNotice": "Ovo je demo vodič: primjer koji stoji ovdje dok ne stignu pravi."
     },
     "playVideo": "Pusti video: {title}"
@@ -129,16 +130,8 @@
     "hero-image-alt": "Majka i sin sjede na kauču i zajedno gledaju u telefon",
     "hero-subtitle": "Savjeti i alati za roditelje u borbi protiv [[digitalnog nasilja|digitalno-nasilje]]",
     "key-advice-title": "Ključni Savjeti",
-    "advice1-title": {
-      "part1": "Ne shvatajte",
-      "highlight": "digitalno nasilje",
-      "part2": "olako"
-    },
-    "advice1-item1": {
-      "part1": "Problem na mreži nijesu",
-      "highlight": "\"dječija posla\"",
-      "part2": "već problem koji zahtijeva uključivanje cijele porodice"
-    },
+    "advice1-title": "Ne shvatajte digitalno nasilje olako",
+    "advice1-item1": "Problem na mreži nijesu **\"dječija posla\"** već problem koji zahtijeva uključivanje cijele porodice",
     "advice1-item2-intro": "Edukujte se o platformama:",
     "platform": {
       "Snapchat": "Snapchat",
@@ -146,82 +139,30 @@
       "Instagram": "Instagram",
       "Twitter": "Twitter"
     },
-    "advice1-item3": {
-      "highlight": "Držite računare",
-      "part2": "u zajedničkim prostorima, ne u dječijim sobama"
-    },
-    "advice2-title": {
-      "highlight": "Kontrola",
-      "part2": "uređaja i naloga"
-    },
-    "advice2-item1": {
-      "part1": "Postavite",
-      "highlight": "vremenska ograničenja",
-      "part2": "uz objašnjenje razloga i razgovor o pravilima sigurnosti"
-    },
-    "advice2-item2": {
-      "highlight": "Redovni razgovori",
-      "part2": "o konkretnim problemima na mreži"
-    },
-    "advice2-item3": {
-      "highlight": "Sačuvajte sve dokaze",
-      "part2": "([[screenshots|screenshot]], poruke, profile) za eventualne prijave"
-    },
-    "advice2-item4": {
-      "part1": "Podučite djecu da",
-      "highlight": "ne reaguju",
-      "part2": "na prijetnje, ali da nikad ne brišu poruke"
-    },
-    "advice3-title": {
-      "part1": "Podrška",
-      "highlight": "djetetu žrtvi"
-    },
-    "advice3-item1": {
-      "highlight": "Nikako ne krivite dijete",
-      "part2": "- ponovite im da nisu krivi što su žrtve"
-    },
-    "advice3-item2": {
-      "part1": "Izbjegavajte",
-      "highlight": "prijetnje oduzimanjem uređaja",
-      "part2": "koje mogu dovesti do skrivanja problema"
-    },
-    "advice3-item3": {
-      "highlight": "Saradnja sa školom",
-      "part2": "- obavijestite učitelje i nastavnike o situaciji"
-    },
-    "advice3-item4": {
-      "part1": "Zapamtite -",
-      "highlight": "emotivna bol je stvarna",
-      "part2": "i može imati dugotrajne posljedice"
-    },
+    "advice1-item3": "**Držite računare** u zajedničkim prostorima, ne u dječijim sobama",
+    "advice2-title": "Kontrola uređaja i naloga",
+    "advice2-item1": "Postavite **vremenska ograničenja** uz objašnjenje razloga i razgovor o pravilima sigurnosti",
+    "advice2-item2": "**Redovni razgovori** o konkretnim problemima na mreži",
+    "advice2-item3": "**Sačuvajte sve dokaze** ([[screenshots|screenshot]], poruke, profile) za eventualne prijave",
+    "advice2-item4": "Podučite djecu da **ne reaguju** na prijetnje, ali da nikad ne brišu poruke",
+    "advice3-title": "Podrška djetetu žrtvi",
+    "advice3-item1": "**Nikako ne krivite dijete** - ponovite im da nisu krivi što su žrtve",
+    "advice3-item2": "Izbjegavajte **prijetnje oduzimanjem uređaja** koje mogu dovesti do skrivanja problema",
+    "advice3-item3": "**Saradnja sa školom** - obavijestite učitelje i nastavnike o situaciji",
+    "advice3-item4": "Zapamtite - **emotivna bol je stvarna** i može imati dugotrajne posljedice",
     "emergency-title": "Hitne Situacije",
-    "emergency-description": {
-      "part1": "Ukoliko postoje",
-      "highlight": "prijetnje fizičkim nasiljem",
-      "part2": "ili nasilje eskalira:"
-    },
+    "emergency-description": "Ukoliko postoje **prijetnje fizičkim nasiljem** ili nasilje eskalira:",
     "emergency-item1": "Kontaktirajte policiju",
     "emergency-item2": "Prijavite na Zaštiti.me",
     "emergency-item3": "Zatražite psihološku pomoć",
     "emergency-item4": "Obavijestite školske službe",
     "emergency-button": "Hitna Prijava",
     "resources-tech-title": "Tehnička Upustva",
-    "resources-tech-desc": {
-      "part1": "Vodiči za postavljanje parental kontrola i",
-      "highlight": "sigurnosnih postavki"
-    },
+    "resources-tech-desc": "Vodiči za postavljanje parental kontrola i **sigurnosnih postavki**",
     "resources-legal-title": "Pravni Savjeti",
-    "resources-legal-desc": {
-      "part1": "Vaša prava i",
-      "highlight": "zakonske odredbe",
-      "part2": "protiv cyber nasilja"
-    },
+    "resources-legal-desc": "Vaša prava i **zakonske odredbe** protiv cyber nasilja",
     "resources-psych-title": "Psihološka Podrška",
-    "resources-psych-desc": {
-      "part1": "Savjeti za",
-      "highlight": "emocionalnu podršku",
-      "part2": "djeci žrtvama"
-    },
+    "resources-psych-desc": "Savjeti za **emocionalnu podršku** djeci žrtvama",
     "source-label": "Izvor:",
     "source-href": "https://cuvamte.gov.rs/sr/vest/18-prakticnih-saveta-za-roditelje-i-decu-kako-zaustaviti-digitalno-nasilje/3777.php",
     "source-link": "Ministarstvo za IT i telekomunikacije"
@@ -657,14 +598,38 @@
     "tips": {
       "ageGroups": {
         "under8": "Djeca do 8 godina",
-        "8-12": "Djeca 9-12 godina",
+        "8-12": "Djeca 9–12 godina",
         "13-plus": "Tinejdžeri 13+"
       },
       "advice": {
-        "title": "Sigurno Surfanje",
-        "under8": "Uvijek pitaj roditelje prije klika na nepoznate linkove!",
-        "8-12": "Provjeri sa odraslima prije dijeljenja bilo kakvih podataka",
-        "13-plus": "Koristi [[dvofaktorsku autentifikaciju|dvofaktorska-autentifikacija]] za sve važne naloge (dodatni sloj zaštite pored lozinke)"
+        "title": "Ključni savjeti",
+        "under8": [
+          "Uvijek **pitaj roditelja ili staratelja** prije nego što klikneš nešto na internetu.",
+          "**Ne dijeli svoje ime, školu, adresu ili fotografije** bez dozvole odraslih.",
+          "Ako te nešto na internetu uplaši ili zbuni – **odmah reci roditelju ili staratelju.**",
+          "**Ne prihvataj poruke ili zahtjeve** od nepoznatih osoba.",
+          "Igraj samo igrice i gledaj sadržaje koji su **roditelji odobrili.**",
+          "Igraj samo igrice i gledaj sadržaje koji su **namijenjeni djeci tvog uzrasta.**",
+          "**Uvijek možeš da nam pišeš** – možemo da ti pomognemo da se osjećaš sigurnije na internetu."
+        ],
+        "8-12": [
+          "**Ne prihvataj zahtjeve za prijateljstvo** od ljudi koje ne poznaješ u stvarnom životu.",
+          "**Razmisli prije nego što nešto objaviš** – ono što objaviš neko može da zloupotrijebi.",
+          "**Koristi jake lozinke** i ne dijeli ih ni sa kim osim s roditeljima.",
+          "Ako neko bude neprijatan online, **[[blokiraj|blokiranje]] ga i prijavi.**",
+          "Pitaj roditelje, staratelje ili nastavnike u školi **šta je to digitalno nasilje.**",
+          "**Provjeravaj s roditeljima** koje aplikacije i igrice instaliraš.",
+          "Ako trpiš uznemiravanje na internetu, **možeš da nam pišeš** – mi pomažemo djeci tvog uzrasta."
+        ],
+        "13-plus": [
+          "**Podesi privatnost** na društvenim mrežama i kontroliši ko vidi tvoje objave.",
+          "**Ne šalji lične podatke, fotografije ili lokaciju** nepoznatim osobama.",
+          "Koristi **[[prijavu u dva koraka|dvofaktorska-autentifikacija]]** kako bi tvoji nalozi bili sigurniji.",
+          "Razmišljaj o **digitalnom tragu** – ono što objaviš može ostati trajno.",
+          "**Istraži šta je to digitalno nasilje** i koji oblici nasilja na internetu postoje.",
+          "Ako doživiš digitalno nasilje, **sačuvaj dokaze** i potraži pomoć odraslih ili škole.",
+          "Ako se osjećaš ugroženo na internetu, **možeš uvijek da nas kontaktiraš.**"
+        ]
       }
     },
     "quiz": {

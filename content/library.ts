@@ -2,16 +2,18 @@ import type {Locale} from '@/lib/i18n';
 import type {Block} from './article';
 
 /**
- * The library's publications for parents (Biblioteka), newest first. The
- * text is the approved copy from the old site, with its all-caps titles in
- * sentence case. Titles stay in the original in both languages, matching
- * the covers and the PDFs.
+ * The library's publications for parents (Biblioteka): the three the
+ * client sent in November 2026 first, then the old site's three, newest
+ * first. The text is the approved copy, with all-caps titles in sentence
+ * case. Titles stay in the original in both languages, matching the covers
+ * and the PDFs.
  *
  * `cover` is a file in public/images/library/; a publication without one
- * shows a plain paper slip. `file` is where the row opens the publication:
- * the publisher's own copy on the digital library of the Faculty of
- * Philosophy in Novi Sad (linked, not copied here). A publication without
- * one is a plain row.
+ * shows a plain paper slip. `file` is where the row opens the publication,
+ * linked, not copied here: for the client's three, the publisher's copy
+ * the client named; for the old site's, the publisher's own copy on the digital library
+ * of the Faculty of Philosophy in Novi Sad. A publication without one is a
+ * plain row.
  */
 
 type Localized = Record<Locale, string>;
@@ -20,14 +22,53 @@ export type Publication = {
   slug: string;
   /** The original title: the books are only in Serbian, so English keeps it. */
   title: string;
-  author: string;
+  /** Left out where the publisher names no author. */
+  author?: string;
   publisher: Localized;
-  description: Localized;
+  /** Left out where the client sent none. */
+  description?: Localized;
   cover?: {src: string; width: number; height: number};
   file?: string;
 };
 
 export const publications: Publication[] = [
+  {
+    slug: 'razumijevanje-digitalnog-nasilja',
+    title: 'Razumijevanje digitalnog nasilja',
+    author: 'Branko Džakula',
+    publisher: {
+      me: 'Centar za građansko obrazovanje (CGO), 2025',
+      en: 'Centre for Civic Education (CGO), 2025',
+    },
+    // The brochure is landscape: this is the half of its cover with the title.
+    cover: {src: '/images/library/razumijevanje-digitalnog-nasilja.webp', width: 288, height: 410},
+    file: 'https://media.cgo-cce.org/2025/09/Brosura_digitalno-nasilje.pdf',
+  },
+  {
+    slug: 'sta-je-digitalno-nasilje',
+    title: 'Šta je digitalno nasilje i kako da ga zaustavimo?',
+    publisher: {me: 'UNICEF', en: 'UNICEF'},
+    // The publisher's own subtitle, from its Serbian and English pages.
+    description: {
+      me: '10 stvari koje adolescenti i mladi žele da znaju o nasilju na internetu',
+      en: '10 things teens want to know about cyberbullying',
+    },
+    // A web page, not a PDF, so there is no cover.
+    file: 'https://www.unicef.org/serbia/zaustavimo-digitalno-nasilje',
+  },
+  {
+    slug: 'sta-je-seksualno-zlostavljanje',
+    title: 'Dakle, što je to seksualno zlostavljanje?',
+    author: 'Jovana Bujišić',
+    publisher: {
+      me: 'Savjet Evrope, 2020',
+      en: 'Council of Europe, 2020',
+    },
+    // Landscape, with the title across it: shown whole on the paper slip.
+    cover: {src: '/images/library/sta-je-seksualno-zlostavljanje.webp', width: 288, height: 192},
+    // The PDF itself, which the gov.me article the client named links to.
+    file: 'https://rm.coe.int/translation-so-this-is-sexual-abuse-mon/16809ee4fd',
+  },
   {
     slug: 'digitalno-nasilje',
     title: 'Digitalno nasilje',
@@ -77,11 +118,10 @@ export const publications: Publication[] = [
 ];
 
 /*
- * DEMO: the guides, videos and books below stand in until the client sends
- * real ones. `demo: true` marks each on the page. The guides are made up;
- * the videos and books are real, free material from other organisations
- * (UNICEF Montenegro, the UK Safer Internet Centre, Childnet), picked to
- * show the shelves, not chosen by the client. Replace them all.
+ * DEMO: the guides and books below stand in until the client sends real
+ * ones. `demo: true` marks each on the page. The guides are made up; the
+ * books are real, free material from Childnet, picked to show the shelves,
+ * not chosen by the client. Replace them all. (The videos are the client's.)
  */
 
 /** The three kinds of guide, with the approved names from the old site. */
@@ -246,12 +286,20 @@ export function findGuide(slug: string): Guide | undefined {
   return guides.find((g) => g.slug === slug);
 }
 
-/** A video for kids, on YouTube; it plays on the page when tapped. */
+/** Who a video is for: its shelf in the library and the door that shows it. */
+export type VideoAudience = 'kids' | 'parents';
+
+/**
+ * A video on YouTube; it plays on the page when tapped. The client's
+ * spots, with the titles and authors as the client sent them (titles in
+ * sentence case). The PRIMA spots speak to adults, so they are on the
+ * parents' shelf.
+ */
 export type Video = {
   youtubeId: string;
-  /** The video's own title, as its channel gives it. */
+  audience: VideoAudience;
   title: string;
-  /** Who made it. */
+  /** Who made it, as the client credits it. */
   source: string;
   /**
    * The video's thumbnail, a file in public/images/library/video/, so the
@@ -262,22 +310,60 @@ export type Video = {
   demo?: boolean;
 };
 
+const thumbnail = (youtubeId: string) => ({
+  src: `/images/library/video/${youtubeId}.webp`,
+  width: 640,
+  height: 360,
+});
+
 export const videos: Video[] = [
   {
-    youtubeId: 'gL4_Nkqsods',
-    title: '#BirajmoStaGledamo: Djeca i putem medija stvaraju sliku o sebi',
-    source: 'UNICEF Montenegro',
-    thumbnail: {src: '/images/library/video/gL4_Nkqsods.webp', width: 640, height: 360},
-    demo: true,
+    youtubeId: 'KvBrbLyRw8U',
+    audience: 'kids',
+    title: 'Suzbijanje nasilja na internetu',
+    source: 'Djeca Crne Gore',
+    thumbnail: thumbnail('KvBrbLyRw8U'),
   },
   {
-    youtubeId: 'Ub8tefWs7U4',
-    title: 'Hanni and the Magic Window',
-    source: 'UK Safer Internet Centre',
-    thumbnail: {src: '/images/library/video/Ub8tefWs7U4.webp', width: 640, height: 360},
-    demo: true,
+    youtubeId: 'gUsXc91y75c',
+    audience: 'kids',
+    title: 'Vršnjačko nasilje: šta je i kako se boriti protiv njega?',
+    source: 'UKMD Sarajevo',
+    thumbnail: thumbnail('gUsXc91y75c'),
+  },
+  {
+    youtubeId: 'FAPcOyNMR90',
+    audience: 'kids',
+    title: 'Cyberbullying - prevencija nasilja na internetu i društvenim mrežama',
+    source: 'Centar Krugovi - Circles Center',
+    thumbnail: thumbnail('FAPcOyNMR90'),
+  },
+  {
+    youtubeId: 'SHogU2AmIY8',
+    audience: 'kids',
+    title: 'Tolerancija',
+    source: 'Zlatko Grgić, 1967. (Zagreb Film - Atlantic Film, Zurich)',
+    thumbnail: thumbnail('SHogU2AmIY8'),
+  },
+  {
+    youtubeId: 'JGqJ4zpObdw',
+    audience: 'parents',
+    title: 'Seksualno nasilje nije dječija igra I',
+    source: 'NVO PRIMA',
+    thumbnail: thumbnail('JGqJ4zpObdw'),
+  },
+  {
+    youtubeId: 'np3Jkj9GY5Y',
+    audience: 'parents',
+    title: 'Seksualno nasilje nije dječija igra II',
+    source: 'NVO PRIMA',
+    thumbnail: thumbnail('np3Jkj9GY5Y'),
   },
 ];
+
+/** The videos on one audience's shelf. */
+export const videosFor = (audience: VideoAudience) =>
+  videos.filter((v) => v.audience === audience);
 
 /** A book for kids: it opens at `url` in a new tab, like the publications. */
 export type Book = {

@@ -1,7 +1,7 @@
 import {activities} from '@/content/activities';
 import type {Block} from '@/content/article';
 import {glossary, hasGlossary} from '@/content/glossary';
-import {books, guides, publications, videos} from '@/content/library';
+import {books, guides, publications, videos, videosFor} from '@/content/library';
 import {partners} from '@/content/partners';
 import {team} from '@/content/team';
 import {glossaryPath, sosPath} from '@/components/siteNav';
@@ -9,7 +9,7 @@ import type {Locale} from './i18n';
 import type {Messages} from './messages';
 import type {SearchEntry} from './search';
 import {sections} from './sections';
-import {sentenceCase} from './text';
+import {sentenceCase, withoutMarks} from './text';
 
 /**
  * Everything the search can find, in one language: the pages and their
@@ -27,16 +27,6 @@ import {sentenceCase} from './text';
 type Source = (locale: Locale, m: Messages) => SearchEntry[];
 
 /* ---- Reading the copy as plain text ---------------------------------- */
-
-/**
- * Running text without its glossary marks: "[[words|slug]]" is "words".
- * searchIndex() does this to every entry, so the sources don't have to.
- */
-const plain = (text: string) => text.replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, '$1');
-
-/** A sentence the copy gives in pieces (the parents' advice). */
-type Marked = {part1?: string; highlight: string; part2?: string};
-const marked = (text: Marked) => [text.part1, text.highlight, text.part2].filter(Boolean).join(' ');
 
 /** The kids' answers arrive as a little HTML. */
 const withoutTags = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -66,29 +56,29 @@ function pages(locale: Locale, m: Messages): Page[] {
   const networks = list(Object.values(violence.reportLinks).map((link) => link.name));
   const advice = [
     {
-      title: marked(parents['advice1-title']),
+      title: parents['advice1-title'],
       points: [
-        marked(parents['advice1-item1']),
+        parents['advice1-item1'],
         all(parents['advice1-item2-intro'], list(Object.values(parents.platform))),
-        marked(parents['advice1-item3']),
+        parents['advice1-item3'],
       ],
     },
     {
-      title: marked(parents['advice2-title']),
+      title: parents['advice2-title'],
       points: [
-        marked(parents['advice2-item1']),
-        marked(parents['advice2-item2']),
-        marked(parents['advice2-item3']),
-        marked(parents['advice2-item4']),
+        parents['advice2-item1'],
+        parents['advice2-item2'],
+        parents['advice2-item3'],
+        parents['advice2-item4'],
       ],
     },
     {
-      title: marked(parents['advice3-title']),
+      title: parents['advice3-title'],
       points: [
-        marked(parents['advice3-item1']),
-        marked(parents['advice3-item2']),
-        marked(parents['advice3-item3']),
-        marked(parents['advice3-item4']),
+        parents['advice3-item1'],
+        parents['advice3-item2'],
+        parents['advice3-item3'],
+        parents['advice3-item4'],
       ],
     },
   ];
@@ -115,7 +105,7 @@ function pages(locale: Locale, m: Messages): Page[] {
             parents['emergency-item3'],
             parents['emergency-item4'],
           ]),
-          more: all(marked(parents['emergency-description']), keywords.emergency),
+          more: all(parents['emergency-description'], keywords.emergency),
         },
         {
           id: sections.parents.report,
@@ -158,9 +148,7 @@ function pages(locale: Locale, m: Messages): Page[] {
           title: sentenceCase(tips.advice.title),
           text: list(Object.values(tips.ageGroups)),
           more: all(
-            tips.advice.under8,
-            tips.advice['8-12'],
-            tips.advice['13-plus'],
+            ...[tips.advice.under8, tips.advice['8-12'], tips.advice['13-plus']].flat(),
             keywords.tips,
           ),
         },
@@ -272,6 +260,16 @@ function pages(locale: Locale, m: Messages): Page[] {
           title: library.shelves.guides,
           text: list([m.rest.techGuides, m.rest.legalAdvice, m.rest.psychSupport]),
         },
+        // Only while the shelf is on the page (it has videos).
+        ...(videosFor('parents').length > 0
+          ? [
+              {
+                id: sections.library.parentVideos,
+                title: library.shelves.parentVideos,
+                text: list(videosFor('parents').map((v) => v.title)),
+              },
+            ]
+          : []),
         {
           id: sections.library.videos,
           title: sentenceCase(kids['videos-title']),
@@ -407,8 +405,8 @@ const publicationEntries: Source = (locale, m) =>
     href: `/biblioteka#${p.slug}`,
     kind: m.search.kinds.publication,
     title: p.title,
-    text: p.description[locale],
-    more: all(p.author, p.publisher[locale]),
+    text: p.description?.[locale] ?? p.publisher[locale],
+    more: all(p.author ?? '', p.publisher[locale]),
   }));
 
 const guideEntries: Source = (locale, m) =>
@@ -426,6 +424,8 @@ const videoEntries: Source = (locale, m) =>
     kind: kindOf(m.search.kinds.video, m, v.demo),
     title: v.title,
     text: v.source,
+    // The shelf it is on, so "video za roditelje" finds the parents' ones.
+    more: v.audience === 'parents' ? m.library.shelves.parentVideos : sentenceCase(m.kids['videos-title']),
   }));
 
 const bookEntries: Source = (locale, m) =>
@@ -470,6 +470,10 @@ const sources: Source[] = [
   termEntries,
 ];
 
+/**
+ * Every entry, its text without the copy's marks, so the sources don't
+ * have to strip them.
+ */
 export function searchIndex(locale: Locale, m: Messages): SearchEntry[] {
   return sources
     .flatMap((source) => source(locale, m))
@@ -477,7 +481,7 @@ export function searchIndex(locale: Locale, m: Messages): SearchEntry[] {
       href: `/${locale}${entry.href}`,
       kind: entry.kind,
       title: entry.title,
-      text: plain(entry.text),
-      more: entry.more && plain(entry.more),
+      text: withoutMarks(entry.text),
+      more: entry.more && withoutMarks(entry.more),
     }));
 }

@@ -4,9 +4,11 @@ import {Section} from '@astryxdesign/core/Section';
 import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Button} from '@astryxdesign/core/Button';
+import {Divider} from '@astryxdesign/core/Divider';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
-import {SplitArt, SplitText} from '@/components/Split';
+import {SplitArt, SplitBelow, SplitText} from '@/components/Split';
+import {AdviceList} from '@/components/AdviceList';
 import {Answer} from '@/components/Answer';
 import {DoorPicture} from '@/components/DoorPicture';
 import {GlossedText} from '@/components/GlossedText';
@@ -48,7 +50,7 @@ const icon = (name: string) => `/images/kids/nasilje-${name}.webp`;
  * Za djecu: the kids' door. In the order of a child's questions: what is
  * it (digital violence, with three examples), is it happening to me (the
  * ten questions), what do I do (report to us or on the network), how do I
- * stay safe (a tip per age), then the quiz. The first three parts are the
+ * stay safe (the tips for each age), then the quiz. The first three parts are the
  * old Digitalno nasilje page, which this one replaces. The links under the
  * title jump to each part. The page wears the kids' sun (AudienceTheme).
  */
@@ -64,9 +66,9 @@ export default async function KidsPage() {
   const tipsTitle = sentenceCase(tips.advice.title);
   const quizTitle = sentenceCase(quiz.title);
   const ages = [
-    {age: tips.ageGroups.under8, tip: tips.advice.under8},
-    {age: tips.ageGroups['8-12'], tip: tips.advice['8-12']},
-    {age: tips.ageGroups['13-plus'], tip: tips.advice['13-plus']},
+    {age: tips.ageGroups.under8, points: tips.advice.under8},
+    {age: tips.ageGroups['8-12'], points: tips.advice['8-12']},
+    {age: tips.ageGroups['13-plus'], points: tips.advice['13-plus']},
   ];
 
   return (
@@ -185,27 +187,31 @@ export default async function KidsPage() {
         </Section>
       </Section>
 
-      <Section id={sections.tips} variant="split">
-        <SplitText>
-          <Heading level={2}>{tipsTitle}</Heading>
-        </SplitText>
-        <SplitArt>
-          <VStack as="dl" gap={6} style={{margin: 0}}>
-            {ages.map(({age, tip}) => (
-              <VStack key={age} gap={1}>
-                <VStack as="dt">
-                  <Text color="secondary">{age}</Text>
-                </VStack>
-                <VStack as="dd" style={{margin: 0}}>
-                  <Text type="large" weight="semibold">
-                    <GlossedText text={tip} locale={locale} />
-                  </Text>
-                </VStack>
-              </VStack>
-            ))}
-          </VStack>
-        </SplitArt>
+      {/* The tips, a group per age, laid out like the parents' advice. */}
+      <Section id={sections.tips} variant="row" paddingBlockEnd={0}>
+        <Heading level={2}>{tipsTitle}</Heading>
       </Section>
+      {ages.map(({age, points}, i) => (
+        <Section key={age} variant="split" paddingBlock={5}>
+          <SplitText>
+            <Heading level={3}>{age}</Heading>
+          </SplitText>
+          <SplitArt>
+            <AdviceList
+              points={points.map((point, j) => (
+                <GlossedText key={j} text={point} locale={locale} />
+              ))}
+            />
+          </SplitArt>
+          {i < ages.length - 1 ? (
+            <SplitBelow>
+              <VStack paddingBlockStart={10}>
+                <Divider variant="fold" />
+              </VStack>
+            </SplitBelow>
+          ) : null}
+        </Section>
+      ))}
 
       {/* The page's one thing to do, on the door's own tint. */}
       <Section id={sections.quiz} variant="band-tint" paddingBlock={10} paddingInline={0}>
@@ -254,7 +260,7 @@ export default async function KidsPage() {
             />
           </SplitText>
           <SplitArt>
-            <VideoShelf locale={locale} messages={dictionary} limit={doorShelfSize} />
+            <VideoShelf audience="kids" locale={locale} messages={dictionary} limit={doorShelfSize} />
           </SplitArt>
         </Section>
       ) : null}

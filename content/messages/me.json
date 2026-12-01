@@ -433,14 +433,14 @@
     "call-button": "Pozovi 19833"
   },
   "kids": {
-    "hero-title": "Digitalna Sigurnost za Mlađe",
+    "hero-title": "Upoznaj sigurnu stranu interneta",
     "hero-image-alt": "Dječak sjedi na jastuku i gleda u tablet, oko njega igrica, srce i katanac",
     "hero-subtitle": "Upoznaj svijet interneta na siguran način kroz edukativne materijale prilagođene tvojim godinama!",
-    "videos-title": "Video Vodiči",
+    "videos-title": "Spotovi",
     "videos-desc": "Zabavni edukativni spotovi sa našim digitalnim herojima. Nauči kroz priče i animacije!",
     "interactive-title": "Interaktivno učenje",
     "interactive-desc": "Postani cyber branitelj kroz zabavne igre i kvizove. Testiraj svoje vještine!",
-    "ebookstore-title": "E-Knjižara",
+    "ebookstore-title": "Pročitaj",
     "ebookstore-desc": "Knjige, stripovi i savjeti prilagođeni svakom uzrastu. Preuzmi i uči bilo kada!"
   },
   "technical-guides": {
@@ -841,9 +841,10 @@
           "message": "Na dobrom si putu. Uz još malo pažnje, bićeš pravi digitalni heroj!"
         },
         "bad": {
-          "message": "Vrijeme je da naučiš više o sigurnosti na internetu. Posjeti ili kontaktiraj Zastiti.me!"
+          "message": "Vrijeme je da naučiš više o sigurnosti na internetu."
         }
-      }
+      },
+      "help": "Ako ti se ikada pojavi problem na internetu – posjeti ili kontaktiraj {link}!"
     },
     "cardGrid": {
       "readMore": "Pročitaj više",

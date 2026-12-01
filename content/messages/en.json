@@ -433,14 +433,14 @@
     "call-button": "Call 19833"
   },
   "kids": {
-    "hero-title": "Digital Safety for Younger Kids",
+    "hero-title": "Discover the safe side of the internet",
     "hero-image-alt": "A boy sits on a cushion looking at a tablet, with a game, a heart and a padlock around him",
     "hero-subtitle": "Explore the internet safely with educational materials tailored to your age!",
-    "videos-title": "Video Guides",
+    "videos-title": "Clips",
     "videos-desc": "Fun educational clips featuring our digital heroes. Learn through stories and animations!",
     "interactive-title": "Interactive Learning",
     "interactive-desc": "Become a cyber defender with fun games and quizzes. Test your skills!",
-    "ebookstore-title": "E-Bookstore",
+    "ebookstore-title": "Read",
     "ebookstore-desc": "Books, comics and tips for every age. Download and learn anytime!"
   },
   "technical-guides": {
@@ -841,9 +841,10 @@
           "message": "You’re on the right track. With a bit more caution, you’ll be a digital hero!"
         },
         "bad": {
-          "message": "It’s time to learn more about online safety. Visit or contact Protect.me!"
+          "message": "It’s time to learn more about online safety."
         }
-      }
+      },
+      "help": "If you ever run into a problem online, visit or contact {link}!"
     },
     "cardGrid": {
       "readMore": "Read more",

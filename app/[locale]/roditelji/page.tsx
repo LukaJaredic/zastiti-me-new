@@ -127,8 +127,8 @@ export default async function ParentsPage() {
         </SplitArt>
       </Section>
 
-      {/* If it is happening now. Neutral ground: coral is the only colour. */}
-      <Section id={sections.emergency} variant="band-muted" paddingBlock={10} paddingInline={0}>
+      {/* If it is happening now: whom to contact, on the SOS button's coral. */}
+      <Section id={sections.emergency} variant="band-sos" paddingBlock={10} paddingInline={0}>
         <Section variant="split">
           <SplitText>
             <Heading level={2}>{emergencyTitle}</Heading>

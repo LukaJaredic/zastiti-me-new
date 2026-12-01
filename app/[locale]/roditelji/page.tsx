@@ -1,22 +1,17 @@
 import { Button } from '@astryxdesign/core/Button';
 import { Divider } from '@astryxdesign/core/Divider';
 import { HStack } from '@astryxdesign/core/HStack';
-import { Link } from '@astryxdesign/core/Link';
 import { Section } from '@astryxdesign/core/Section';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
-import {
-  ArrowRightIcon,
-  BookOpenTextIcon,
-  WarningCircleIcon,
-} from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, BookOpenTextIcon } from '@phosphor-icons/react/dist/ssr';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { AdviceList } from '@/components/AdviceList';
+import { ContactList, type Contact } from '@/components/ContactList';
 import { DoorPicture } from '@/components/DoorPicture';
 import { GlossedText } from '@/components/GlossedText';
-import { IconList } from '@/components/IconList';
 import { Illustration } from '@/components/Illustration';
 import { JumpLinks } from '@/components/JumpLinks';
 import {
@@ -59,44 +54,36 @@ const shelf = siteSections.library;
 export default async function ParentsPage() {
   const locale = await getLocale();
   const dictionary = await getDictionary();
-  const { parents, home, app, components, library, rest } = dictionary;
+  const { parents, home, app, components, library, rest, contact } = dictionary;
   const libraryTitle = sentenceCase(library.heading);
   const report = dictionary['digital-violence'];
 
   const emergencyTitle = sentenceCase(parents['emergency-title']);
   const adviceTitle = sentenceCase(parents['key-advice-title']);
 
-  const advice: { title: string; points: ReactNode[] }[] = [
+  const advice: { title: string; points: ReactNode[] }[] = parents.advice.map((group) => ({
+    title: group.title,
+    points: group.points.map((point, i) => <GlossedText key={i} locale={locale} text={point} />),
+  }));
+
+  // Whom to contact when it escalates, in the client's order.
+  const contacts = parents['emergency-contacts'];
+  const emergency: Contact[] = [
+    { name: contacts.police.name, href: contacts.police.href, phone: contacts.police.phone },
     {
-      title: parents['advice1-title'],
-      points: [
-        <GlossedText key="1" locale={locale} text={parents['advice1-item1']} />,
-        <GlossedText
-          key="2"
-          locale={locale}
-          text={`${parents['advice1-item2-intro']} **${Object.values(parents.platform).join(', ')}**`}
-        />,
-        <GlossedText key="3" locale={locale} text={parents['advice1-item3']} />,
-      ],
+      name: contacts.cirt.name,
+      href: contacts.cirt.href,
+      phone: contacts.cirt.phone,
+      email: contacts.cirt.email,
     },
+    // Our own phone and email, as the contact page has them.
     {
-      title: parents['advice2-title'],
-      points: [
-        <GlossedText key="1" locale={locale} text={parents['advice2-item1']} />,
-        <GlossedText key="2" locale={locale} text={parents['advice2-item2']} />,
-        <GlossedText key="3" locale={locale} text={parents['advice2-item3']} />,
-        <GlossedText key="4" locale={locale} text={parents['advice2-item4']} />,
-      ],
+      name: contacts.team.name,
+      href: `/${locale}${sosPath}`,
+      phone: contact.phoneValueFormatted,
+      email: contact.emailValue,
     },
-    {
-      title: parents['advice3-title'],
-      points: [
-        <GlossedText key="1" locale={locale} text={parents['advice3-item1']} />,
-        <GlossedText key="2" locale={locale} text={parents['advice3-item2']} />,
-        <GlossedText key="3" locale={locale} text={parents['advice3-item3']} />,
-        <GlossedText key="4" locale={locale} text={parents['advice3-item4']} />,
-      ],
-    },
+    { name: contacts.school.name },
   ];
 
   return (
@@ -118,9 +105,6 @@ export default async function ParentsPage() {
               </Text>
             </HStack>
             <Heading level={1}>{sentenceCase(parents['hero-title'])}</Heading>
-            <Text color="secondary" as="p">
-              <GlossedText text={parents['hero-subtitle']} locale={locale} />
-            </Text>
             <VStack paddingBlockStart={2}>
               <JumpLinks
                 label={components.onThisPage}
@@ -143,33 +127,19 @@ export default async function ParentsPage() {
         </SplitArt>
       </Section>
 
-      {/* If it is happening now. Neutral ground: coral is the only colour. */}
-      <Section id={sections.emergency} variant="band-muted" paddingBlock={10} paddingInline={0}>
+      {/* If it is happening now: whom to contact, on the SOS button's coral. */}
+      <Section id={sections.emergency} variant="band-sos" paddingBlock={10} paddingInline={0}>
         <Section variant="split">
           <SplitText>
             <Heading level={2}>{emergencyTitle}</Heading>
             <Text color="secondary" as="p">
               <GlossedText text={parents['emergency-description']} locale={locale} />
             </Text>
-            <HStack paddingBlockStart={2}>
-              <Button
-                variant="sos"
-                size="lg"
-                href={`/${locale}${sosPath}`}
-                label={sentenceCase(parents['emergency-button'])}
-                icon={<WarningCircleIcon aria-hidden size="1.25em" />}
-              />
-            </HStack>
           </SplitText>
           <SplitArt>
-            <IconList
-              ordered
-              items={[
-                parents['emergency-item1'],
-                parents['emergency-item2'],
-                parents['emergency-item3'],
-                parents['emergency-item4'],
-              ].map((title, i) => ({ icon: `/images/parents/korak-${i + 1}.webp`, title }))}
+            <ContactList
+              contacts={emergency}
+              labels={{ phone: contacts.phoneLabel, email: contacts.emailLabel }}
             />
           </SplitArt>
         </Section>
@@ -195,19 +165,13 @@ export default async function ParentsPage() {
           <SplitArt>
             <AdviceList points={group.points} />
           </SplitArt>
-          <SplitBelow>
-            <VStack gap={5} paddingBlockStart={10}>
-              <Divider variant="fold" />
-              {i === advice.length - 1 ? (
-                <Text type="supporting" as="p">
-                  {parents['source-label']}{' '}
-                  <Link href={parents['source-href']} target="_blank" rel="noopener noreferrer">
-                    {parents['source-link']}
-                  </Link>
-                </Text>
-              ) : null}
-            </VStack>
-          </SplitBelow>
+          {i < advice.length - 1 ? (
+            <SplitBelow>
+              <VStack paddingBlockStart={10}>
+                <Divider variant="fold" />
+              </VStack>
+            </SplitBelow>
+          ) : null}
         </Section>
       ))}
 

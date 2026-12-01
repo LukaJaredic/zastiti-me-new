@@ -499,6 +499,17 @@ export const zastitiTheme = defineTheme({
         marginBlockStart: 'var(--spacing-10)',
         backgroundColor: 'var(--color-accent-muted)',
       },
+      // SOS coral, for what to do in an emergency (the parents' Hitne
+      // situacije): the SOS button's ground, its text in the button's own
+      // colour. Spaced like the muted band.
+      'variant:band-sos': {
+        marginBlockStart: 'var(--spacing-10)',
+        backgroundColor: 'var(--color-error)',
+        '--color-text-primary': 'var(--color-on-error)',
+        // Full strength: coral is too light behind a faded one (WCAG AA).
+        '--color-text-secondary': 'var(--color-on-error)',
+        '--color-icon-primary': 'var(--color-on-error)',
+      },
       // Brand green, closing a page: no space above (it follows a band) or
       // below (the footer). Text on it takes the on-accent colour.
       'variant:band-brand': {
@@ -593,6 +604,11 @@ export const zastitiTheme = defineTheme({
         borderRadius: 'var(--radius-container)',
         boxShadow: 'var(--shadow-cut)',
         overflow: 'hidden',
+        // A sheet is paper with its own ink, on any band: a band that
+        // recolours its text (band-sos) stops at the sheet's edge.
+        '--color-text-primary': `light-dark(${c.ink[0]}, ${c.ink[1]})`,
+        '--color-text-secondary': `light-dark(${c.inkMuted[0]}, ${c.inkMuted[1]})`,
+        '--color-icon-primary': `light-dark(${c.ink[0]}, ${c.ink[1]})`,
       },
     },
     'clickable-card': {
@@ -901,6 +917,7 @@ export const zastitiTheme = defineTheme({
               'variant:split-lead-hero-flip': { ...stacked, minHeight: '0' },
               'variant:band-muted': { marginBlockStart: 'var(--spacing-6)' },
               'variant:band-tint': { marginBlockStart: 'var(--spacing-6)' },
+              'variant:band-sos': { marginBlockStart: 'var(--spacing-6)' },
             },
             card: {
               'variant:sheet': { padding: 'var(--spacing-5)' },

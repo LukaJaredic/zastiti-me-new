@@ -393,7 +393,9 @@
     "hero-subtitle": "Your report is safe with us— we won’t share your information!",
     "hero-image-alt": "Dispatcher answering an abuse-report phone call",
     "form-title": "Emergency Report Form",
-    "form-description": "Please provide all necessary details below"
+    "form-description": "Please provide all necessary details below",
+    "call-intro": "If you have seen or suffered digital violence, call us or write to us so our team can help.",
+    "call-button": "Call 19833"
   },
   "kids": {
     "hero-title": "Digital Safety for Younger Kids",
@@ -508,7 +510,7 @@
     },
     "fileUpload": {
       "label": "Attach files – screenshots, images (optional)",
-      "limits": "Up to 5 images, 4 MB each.",
+      "limits": "Up to 5 pictures, 10 MB each.",
       "remove": "Remove",
       "button": "Choose files"
     },
@@ -576,7 +578,7 @@
       }
     },
     "reportForm": {
-      "descriptionLabel": "Describe the problem",
+      "descriptionLabel": "Describe the problem (optional)",
       "descriptionPlaceholder": "e.g. Someone keeps sending me threatening messages on Instagram.",
       "fileUploadLabel": "Attach files",
       "anonymousOption": {
@@ -593,7 +595,82 @@
       "submitButton": "Submit report",
       "submitErrorToast": "There was an error submitting your report. Please try again later.",
       "submitSuccessToast": "Thank you for your report, it has been successfully submitted.",
-      "descriptionRequired": "Please provide a description of the issue."
+      "intro": "Picking one thing or writing one sentence is enough. Everything else is optional.",
+      "emptyError": "Pick what is happening or describe the problem.",
+      "chooseAll": "Pick all that apply.",
+      "typesLabel": "What is happening?",
+      "platformsLabel": "Where is it happening?",
+      "detailsLabel": "Add more details (optional)",
+      "whoLabel": "Who is this happening to?",
+      "victimNameLabel": "That person’s full name (optional)",
+      "victimNamePlaceholder": "e.g. Ana Marković",
+      "victimAgeLabel": "How old are they? (optional)",
+      "victimAgePlaceholder": "e.g. 13",
+      "victimSchoolLabel": "School (optional)",
+      "victimSchoolPlaceholder": "e.g. Sutjeska Primary School, Podgorica",
+      "perpetratorLabel": "Who is doing it?",
+      "whenLabel": "When did it happen?",
+      "frequencyLabel": "How often?",
+      "anonymousNotice": "If you send this anonymously, we can’t reply to you. Leave an email or phone number if you want us to get in touch.",
+      "contactNotice": "Our team will get in touch to offer expert support and recommend what to do next.",
+      "emergencyNotice": "A report does not replace the authorities or emergency services. If you are in danger, call the police on 122.",
+      "options": {
+        "types": {
+          "harassment": "Harassment",
+          "insults": "Insults",
+          "threats": "Threats",
+          "intimate": "Sharing intimate messages or photos",
+          "theft": "Theft of personal data",
+          "exposure": "Revealing personal data",
+          "discrimination": "Discrimination",
+          "other": "Other"
+        },
+        "platforms": {
+          "instagram": "Instagram",
+          "tiktok": "TikTok",
+          "snapchat": "Snapchat",
+          "viber": "Viber",
+          "whatsapp": "WhatsApp",
+          "facebook": "Facebook",
+          "telegram": "Telegram",
+          "discord": "Discord",
+          "youtube": "YouTube",
+          "x": "X (Twitter)",
+          "games": "Games (Roblox, Fortnite, Minecraft…)",
+          "other": "Other"
+        },
+        "who": {
+          "me": "Me",
+          "child": "My child",
+          "student": "A student of mine",
+          "friend": "A friend",
+          "other": "Someone else"
+        },
+        "perpetrator": {
+          "classmate": "A schoolmate",
+          "friend": "A friend",
+          "adult": "An adult",
+          "online": "Someone from the internet",
+          "unknown": "I don’t know"
+        },
+        "when": {
+          "today": "Today",
+          "thisWeek": "This week",
+          "lastWeek": "Last week",
+          "earlier": "Earlier"
+        },
+        "frequency": {
+          "once": "Once",
+          "repeated": "More than once",
+          "ongoing": "Still going on"
+        }
+      },
+      "consentLabel": "I confirm that I want the Zaštiti.me team to use these details **only to provide support and advice**.",
+      "consentError": "To send a report with personal details, tick the confirmation.",
+      "ownAgeLabel": "How old are you? (optional)",
+      "ownSchoolLabel": "Your school (optional)",
+      "perpetratorNameLabel": "Full name of the person doing it (optional)",
+      "perpetratorNamePlaceholder": "e.g. Marko Marković"
     },
     "tips": {
       "ageGroups": {

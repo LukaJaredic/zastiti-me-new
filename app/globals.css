@@ -265,6 +265,18 @@
     scroll-margin-top: 73px;
   }
 
+  /* A split row's text that stays in view under the sticky header (73px)
+     while its taller half scrolls past (components/Split.tsx, `sticky`).
+     Desktop only, where the halves sit side by side: stacked, it would ride
+     over the half below it. */
+  @media (min-width: 1024px) {
+    [data-split-sticky] {
+      position: sticky;
+      top: calc(73px + var(--spacing-6));
+      align-self: start;
+    }
+  }
+
   /* What the search opens inside a list (a publication, a video, a book;
      one of the kids' questions, whose id is on its words): a little air
      above it, where a section has its own padding. */

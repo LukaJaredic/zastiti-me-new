@@ -6,13 +6,11 @@ import { VStack } from '@astryxdesign/core/VStack';
 import { PhoneIcon } from '@phosphor-icons/react/dist/ssr';
 import type { Metadata } from 'next';
 
-import { GlossedText } from '@/components/GlossedText';
 import { ReportForm } from '@/components/ReportForm';
 import { SplitArt, SplitText } from '@/components/Split';
 import { canSendMail } from '@/lib/email';
 import { pageMetadata } from '@/lib/metadata';
 import { reportLimits } from '@/lib/reports';
-import { withoutMarks } from '@/lib/text';
 
 import { getDictionary, getLocale } from '../dictionaries';
 import { sendReport } from './actions';
@@ -35,7 +33,6 @@ export async function generateMetadata(): Promise<Metadata> {
  * The page wears the SOS accent (AudienceTheme, by URL).
  */
 export default async function ReportPage() {
-  const locale = await getLocale();
   const { sos, contact, components } = await getDictionary();
   const { reportForm: form, fileUpload, contactForm } = components;
 
@@ -69,9 +66,6 @@ export default async function ReportPage() {
               fileBytes: reportLimits.fileBytes,
               fileTypes: reportLimits.fileTypes,
             }}
-            // Its key words are stressed here, on the server: the form gets
-            // the finished text.
-            consentLabel={<GlossedText text={form.consentLabel} locale={locale} />}
             messages={{
               title: sos['form-title'],
               intro: form.intro,
@@ -105,7 +99,7 @@ export default async function ReportPage() {
               contactHeader: form.contactInfoHeader,
               anonymousNotice: form.anonymousNotice,
               contactNotice: form.contactNotice,
-              consentLabel: withoutMarks(form.consentLabel),
+              consentLabel: form.consentLabel,
               consentError: form.consentError,
               emergencyNotice: form.emergencyNotice,
               anonymousLabel: form.anonymousOption.anonymousLabel,

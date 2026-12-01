@@ -18,9 +18,8 @@ export function SplitText({
 }: {
   centred?: boolean;
   /**
-   * Stays in view under the header while a taller half scrolls past (the
-   * report form). Desktop only, where the halves sit side by side: the
-   * switch is `--sticky-on-desktop` in app/globals.css.
+   * On desktop, stays in view under the header while a taller half scrolls
+   * past (the report form). The rule is in app/globals.css.
    */
   sticky?: boolean;
   children: ReactNode;
@@ -28,14 +27,8 @@ export function SplitText({
   return (
     <VStack
       gap={4}
-      style={{
-        gridArea: 'text',
-        alignSelf: centred ? 'center' : sticky ? 'start' : undefined,
-        ...(sticky && {
-          position: 'var(--sticky-on-desktop)' as 'sticky',
-          top: 'var(--sticky-under-header)',
-        }),
-      }}
+      data-split-sticky={sticky || undefined}
+      style={{ gridArea: 'text', alignSelf: centred ? 'center' : undefined }}
     >
       {children}
     </VStack>

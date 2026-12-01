@@ -25,7 +25,14 @@ import {
   XIcon,
   type Icon as PhosphorIcon,
 } from '@phosphor-icons/react';
-import { useActionState, useId, useState, type ReactNode } from 'react';
+import {
+  Fragment,
+  useActionState,
+  useId,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
 
 import {
   reportOptions,
@@ -34,6 +41,7 @@ import {
   type ReportOptionLabels,
 } from '@/lib/reportOptions';
 import type { ReportErrors, ReportState } from '@/lib/reports';
+import { strongMark } from '@/lib/text';
 
 export type ReportFormMessages = {
   title: string;
@@ -78,7 +86,7 @@ export type ReportFormMessages = {
   anonymousNotice: string;
   /** Under the contact fields: what we do with them. */
   contactNotice: string;
-  /** The confirmation a report that names anyone must carry (as plain text), and its error. */
+  /** The confirmation a report that names anyone must carry (its `**key words**` marked), and its error. */
   consentLabel: string;
   consentError: string;
   /** Above the button: a report is not an emergency call. */
@@ -132,23 +140,40 @@ function Notice({ icon, children }: { icon: PhosphorIcon; children: ReactNode })
   );
 }
 
-/** A question with one answer, its options side by side. Unanswered at first. */
-function OneOf<G extends ReportOptionGroup>({
-  group,
-  label,
-  labels,
-  value,
-  onChange,
-}: {
-  group: G;
+/** Copy with its `**key words**` stressed, as the pages' texts are. */
+function Stressed({ text }: { text: string }) {
+  return text.split(strongMark).map((part, index) =>
+    index % 2 === 1 ? (
+      <strong key={index} style={{ fontWeight: 'var(--font-weight-semibold)' }}>
+        {part}
+      </strong>
+    ) : (
+      <Fragment key={index}>{part}</Fragment>
+    ),
+  );
+}
+
+/** What every question about one group of choices is given. */
+type Choice<Value> = {
+  /** The group: its options, their labels, and the name the answer travels under. */
+  group: ReportOptionGroup;
   label: string;
   labels: ReportOptionLabels;
-  value: string;
-  onChange: (value: string) => void;
-}) {
+  value: Value;
+  onChange: (value: Value) => void;
+};
+
+/** A question with one answer, its options side by side. Unanswered at first. */
+function OneOf({ group, label, labels, value, onChange }: Choice<string>) {
   const names: Record<string, string> = labels[group];
   return (
-    <RadioList label={label} value={value} onChange={onChange} orientation="horizontal">
+    <RadioList
+      label={label}
+      htmlName={group}
+      value={value}
+      onChange={onChange}
+      orientation="horizontal"
+    >
       {reportOptions[group].map((option) => (
         <RadioListItem key={option} value={option} label={names[option]} />
       ))}
@@ -159,23 +184,17 @@ function OneOf<G extends ReportOptionGroup>({
 /**
  * A question with several answers: each a slip of paper that is ticked when
  * picked. The tick box changes shape with the state, so it never rests on
- * the slip's colour alone.
+ * the slip's colour alone. A slip has no form field of its own, so each
+ * picked one is sent by a hidden field.
  */
-function AnyOf<G extends ReportOptionGroup>({
+function AnyOf({
   group,
   label,
   description,
   labels,
   value,
   onChange,
-}: {
-  group: G;
-  label: string;
-  description: string;
-  labels: ReportOptionLabels;
-  value: string[];
-  onChange: (value: string[]) => void;
-}) {
+}: Choice<string[]> & { description: string }) {
   const id = useId();
   const names: Record<string, string> = labels[group];
   return (
@@ -203,6 +222,7 @@ function AnyOf<G extends ReportOptionGroup>({
                 <Icon icon={isSelected ? CheckSquareIcon : SquareIcon} />
                 <Text>{names[option]}</Text>
               </HStack>
+              {isSelected ? <input type="hidden" name={group} value={option} /> : null}
             </SelectableCard>
           );
         })}
@@ -211,28 +231,30 @@ function AnyOf<G extends ReportOptionGroup>({
   );
 }
 
+/** A one-line text field at the form's size. */
+function Line(props: ComponentProps<typeof TextInput>) {
+  return <TextInput size="lg" width="100%" autoComplete="off" {...props} />;
+}
+
 /**
  * The report's fields and what the visitor has entered. Kept apart from the
  * form so a delivered report can clear them: the form gives this a new
  * `key`, and a rejected one leaves every word and picture in place.
  *
- * The contact fields exist only while "leave contact" is picked, so an
- * anonymous report cannot carry them, and the confirmation only while the
- * report may name someone. The choices and the optional details
- * travel as hidden fields written from state, so folding the details away
- * keeps what was entered there; the victim's name is left out when the
- * reporter is the victim.
+ * Every field is sent under its own name. A field that doesn't apply is not
+ * in the page, so it can't be sent: the contact fields unless "leave
+ * contact" is picked, the victim's name when the reporter is the victim,
+ * the other person's name when the reporter doesn't know who it is. The
+ * folded details stay in the page while folded, so they are sent too.
  */
 function Fields({
   messages,
-  consentLabel,
   limits,
   errors,
   files,
   onFiles,
 }: {
   messages: ReportFormMessages;
-  consentLabel: ReactNode;
   limits: ReportFileLimits;
   errors: ReportErrors | undefined;
   files: Picked[];
@@ -263,46 +285,31 @@ function Fields({
 
   const isVictim = who === ('me' satisfies ReportOption<'who'>);
   const isUnknown = perpetrator === ('unknown' satisfies ReportOption<'perpetrator'>);
-  // The confirmation shows once the report may name someone: the reporter
-  // ("leave contact"), the victim by name or school, or whoever is doing it. The server asks for
-  // it by the same rule (lib/reports.ts).
+  const wantsContact = contact === 'contact';
+  // The confirmation shows once the report may name someone: the reporter,
+  // the victim by name or school, or whoever is doing it. The server asks
+  // for it when the report does name someone (lib/reports.ts).
   const namesSomeone =
-    contact === 'contact' ||
+    wantsContact ||
     (!isVictim && victimName.trim() !== '') ||
     victimSchool.trim() !== '' ||
     (!isUnknown && perpetratorName.trim() !== '');
-  const hidden: [name: string, value: string][] = [
-    ...types.map((type): [string, string] => ['types', type]),
-    ...platforms.map((platform): [string, string] => ['platforms', platform]),
-    ['who', who],
-    ['victimName', isVictim ? '' : victimName],
-    ['victimAge', victimAge],
-    ['victimSchool', victimSchool],
-    ['perpetrator', perpetrator],
-    ['perpetratorName', isUnknown ? '' : perpetratorName],
-    ['consent', namesSomeone && consent ? 'on' : ''],
-    ['when', when],
-    ['frequency', frequency],
-  ];
 
   return (
     <FormLayout>
-      {hidden.map(([name, value], index) =>
-        value ? <input key={`${name}-${index}`} type="hidden" name={name} value={value} /> : null,
-      )}
       <AnyOf
+        labels={messages.options}
         group="types"
         label={messages.typesLabel}
         description={messages.chooseAll}
-        labels={messages.options}
         value={types}
         onChange={setTypes}
       />
       <AnyOf
+        labels={messages.options}
         group="platforms"
         label={messages.platformsLabel}
         description={messages.chooseAll}
-        labels={messages.options}
         value={platforms}
         onChange={setPlatforms}
       />
@@ -377,71 +384,63 @@ function Fields({
         >
           <FormLayout>
             <OneOf
+              labels={messages.options}
               group="who"
               label={messages.whoLabel}
-              labels={messages.options}
               value={who}
               onChange={setWho}
             />
             {isVictim ? null : (
-              <TextInput
+              <Line
                 label={messages.victimNameLabel}
                 placeholder={messages.victimNamePlaceholder}
+                htmlName="victimName"
                 value={victimName}
                 onChange={setVictimName}
-                size="lg"
-                width="100%"
-                autoComplete="off"
               />
             )}
-            <TextInput
+            <Line
               label={isVictim ? messages.ownAgeLabel : messages.victimAgeLabel}
               placeholder={messages.victimAgePlaceholder}
+              htmlName="victimAge"
               value={victimAge}
               onChange={setVictimAge}
-              size="lg"
-              width="100%"
               inputMode="numeric"
-              autoComplete="off"
             />
-            <TextInput
+            <Line
               label={isVictim ? messages.ownSchoolLabel : messages.victimSchoolLabel}
               placeholder={messages.victimSchoolPlaceholder}
+              htmlName="victimSchool"
               value={victimSchool}
               onChange={setVictimSchool}
-              size="lg"
-              width="100%"
-              autoComplete="off"
             />
             <OneOf
+              labels={messages.options}
               group="perpetrator"
               label={messages.perpetratorLabel}
-              labels={messages.options}
               value={perpetrator}
               onChange={setPerpetrator}
             />
             {isUnknown ? null : (
-              <TextInput
+              <Line
                 label={messages.perpetratorNameLabel}
                 placeholder={messages.perpetratorNamePlaceholder}
+                htmlName="perpetratorName"
                 value={perpetratorName}
                 onChange={setPerpetratorName}
-                size="lg"
-                width="100%"
-                autoComplete="off"
               />
             )}
             <OneOf
+              labels={messages.options}
               group="when"
               label={messages.whenLabel}
-              labels={messages.options}
               value={when}
               onChange={setWhen}
             />
             <OneOf
+              labels={messages.options}
               group="frequency"
               label={messages.frequencyLabel}
-              labels={messages.options}
               value={frequency}
               onChange={setFrequency}
             />
@@ -453,49 +452,41 @@ function Fields({
         htmlName="contact"
         value={contact}
         onChange={setContact}
-        // Side by side where there is room; the theme lets an option that
-        // doesn't fit drop under the others rather than break its label.
         orientation="horizontal"
       >
         <RadioListItem value="anonymous" label={messages.anonymousLabel} />
         <RadioListItem value="contact" label={messages.contactLabel} />
       </RadioList>
-      {contact === 'contact' ? (
+      {wantsContact ? (
         <>
-          <TextInput
+          <Line
             label={messages.nameLabel}
             placeholder={messages.namePlaceholder}
             htmlName="name"
             value={name}
             onChange={setName}
-            size="lg"
-            width="100%"
             autoComplete="given-name"
           />
-          <TextInput
+          <Line
             type="email"
             label={messages.emailLabel}
             placeholder={messages.emailPlaceholder}
             htmlName="email"
             value={email}
             onChange={setEmail}
-            size="lg"
-            width="100%"
             autoComplete="email"
             autoCapitalize="off"
             hasAutoCorrect={false}
             status={failed(errors?.email ? messages.emailInvalidError : undefined)}
             statusVariant="detached"
           />
-          <TextInput
+          <Line
             type="tel"
             label={messages.phoneLabel}
             placeholder={messages.phonePlaceholder}
             htmlName="phone"
             value={phone}
             onChange={setPhone}
-            size="lg"
-            width="100%"
             autoComplete="tel"
           />
           <Text as="p" color="secondary">
@@ -506,20 +497,21 @@ function Fields({
         <Notice icon={ShieldCheckIcon}>{messages.anonymousNotice}</Notice>
       )}
       {namesSomeone ? (
-        // A list of one: its item takes a label with the key words stressed,
-        // which a lone checkbox's plain-text label can't.
+        // A list of one: its item's label can stress the key words, which a
+        // lone checkbox's plain-text label can't. The item has no form
+        // field, so a ticked one is sent by a hidden field.
         <CheckboxList
-          label={messages.consentLabel}
+          label={messages.consentLabel.replace(strongMark, '$1')}
           isLabelHidden
           status={failed(errors?.consent ? messages.consentError : undefined)}
         >
           <CheckboxListItem
-            label={consentLabel}
-            aria-label={messages.consentLabel}
+            label={<Stressed text={messages.consentLabel} />}
             isChecked={consent}
             onCheck={setConsent}
             align="first-line"
           />
+          {consent ? <input type="hidden" name="consent" value="on" /> : null}
         </CheckboxList>
       ) : null}
       <Notice icon={WarningCircleIcon}>{messages.emergencyNotice}</Notice>
@@ -546,14 +538,11 @@ export function ReportForm({
   isOpen,
   limits,
   messages,
-  consentLabel,
 }: {
   action: (state: ReportState, form: FormData) => Promise<ReportState>;
   isOpen: boolean;
   limits: ReportFileLimits;
   messages: ReportFormMessages;
-  /** The confirmation's text as shown, its key words stressed by the page. */
-  consentLabel: ReactNode;
 }) {
   // The pictures live here, not in the fields: FileInput keeps them in
   // state rather than in the form, so the submit adds them to what is sent.
@@ -571,6 +560,17 @@ export function ReportForm({
     idle,
   );
 
+  // What the form says back above its button. A field's own error shows at
+  // the field; having said nothing has no field, so it is answered here.
+  const answer =
+    state.status === 'sent'
+      ? ({ status: 'success', title: messages.success } as const)
+      : state.status === 'failed'
+        ? ({ status: 'error', title: messages.failure } as const)
+        : state.errors?.report
+          ? ({ status: 'error', title: messages.emptyError } as const)
+          : undefined;
+
   return (
     <Card variant="sheet" maxWidth={formWidth}>
       <form action={submit} noValidate>
@@ -585,7 +585,6 @@ export function ReportForm({
           <Fields
             key={state.sent}
             messages={messages}
-            consentLabel={consentLabel}
             limits={limits}
             errors={state.errors}
             files={files}
@@ -595,15 +594,9 @@ export function ReportForm({
             {/* Always in the page, so a screen reader hears the answer
                 arrive; empty, it takes no room. */}
             <VStack role="status">
-              {state.status === 'sent' || state.status === 'failed' || state.errors?.report ? (
+              {answer ? (
                 <VStack paddingBlockEnd={4}>
-                  {state.status === 'sent' ? (
-                    <Banner status="success" title={messages.success} />
-                  ) : state.status === 'invalid' ? (
-                    <Banner status="error" title={messages.emptyError} />
-                  ) : (
-                    <Banner status="error" title={messages.failure} />
-                  )}
+                  <Banner {...answer} />
                 </VStack>
               ) : null}
             </VStack>

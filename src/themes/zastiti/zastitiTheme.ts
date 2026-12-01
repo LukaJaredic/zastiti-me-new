@@ -697,9 +697,6 @@ export const zastitiTheme = defineTheme({
     // The same slip for a question with several answers.
     'selectable-card': {
       base: {
-        minHeight: '44px',
-        display: 'flex',
-        alignItems: 'center',
         borderWidth: '1px',
         borderStyle: 'solid',
         borderColor: 'var(--color-border-emphasized)',

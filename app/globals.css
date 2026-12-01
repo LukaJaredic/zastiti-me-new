@@ -265,17 +265,15 @@
     scroll-margin-top: 73px;
   }
 
-  /* Where something that sticks while the page scrolls comes to rest: under
-     the header, with a little air (components/Split.tsx, `sticky`). It
-     sticks only on desktop, where a split row's halves sit side by side;
-     stacked, it would ride over the half below it. */
-  body {
-    --sticky-under-header: calc(73px + var(--spacing-6));
-    --sticky-on-desktop: static;
-  }
+  /* A split row's text that stays in view under the sticky header (73px)
+     while its taller half scrolls past (components/Split.tsx, `sticky`).
+     Desktop only, where the halves sit side by side: stacked, it would ride
+     over the half below it. */
   @media (min-width: 1024px) {
-    body {
-      --sticky-on-desktop: sticky;
+    [data-split-sticky] {
+      position: sticky;
+      top: calc(73px + var(--spacing-6));
+      align-self: start;
     }
   }
 

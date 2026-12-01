@@ -136,16 +136,19 @@ export type ReportState = {
   errors?: ReportErrors;
 };
 
+/** A report as mailed. An optional answer that wasn't given is '' or absent. */
 export type Report = {
   types: ReportOption<'types'>[];
   platforms: ReportOption<'platforms'>[];
   /** May be empty when a type was picked. */
   description: string;
   who?: ReportOption<'who'>;
-  /** No name when the reporter is the victim: theirs is in `contact`, if anywhere. */
-  victim: { name: string; age: string; school: string };
+  /** Empty when the reporter is the victim: theirs is in `contact`, if anywhere. */
+  victimName: string;
+  victimAge: string;
+  victimSchool: string;
   perpetrator?: ReportOption<'perpetrator'>;
-  /** Optional, and never when the reporter says they don't know who it is. */
+  /** Empty when the reporter says they don't know who it is. */
   perpetratorName: string;
   when?: ReportOption<'when'>;
   frequency?: ReportOption<'frequency'>;
@@ -184,26 +187,31 @@ function picked<G extends ReportOptionGroup>(form: FormData, group: G): ReportOp
 /**
  * Three things can turn a report away: saying nothing at all, what could
  * not be mailed (too long a text, a broken reply address, pictures over
- * the limits), and naming someone without ticking the confirmation. The optional details never do: a choice we don't offer
- * or an age that isn't one is left out, and the report still goes.
+ * the limits), and naming someone without the confirmation. The optional
+ * details never do: a choice we don't offer or an age that isn't one is
+ * left out, and the report still goes.
  */
 export async function validateReport(
   form: FormData,
 ): Promise<{ ok: true; data: Report } | { ok: false; errors: ReportErrors }> {
   const types = picked(form, 'types');
-  const platforms = picked(form, 'platforms');
   const description = text(form.get('description'));
   const who = picked(form, 'who').at(0);
-  const age = text(form.get('victimAge'));
   const victimName = who === 'me' ? '' : line(form.get('victimName'), reportLimits.name);
+  const victimAge = text(form.get('victimAge'));
   const victimSchool = line(form.get('victimSchool'), reportLimits.school);
   const perpetrator = picked(form, 'perpetrator').at(0);
   const perpetratorName =
     perpetrator === 'unknown' ? '' : line(form.get('perpetratorName'), reportLimits.name);
-  const wantsContact = form.get('contact') === 'contact';
   const name = line(form.get('name'), reportLimits.name);
   const email = text(form.get('email'));
   const phone = line(form.get('phone'), reportLimits.phone);
+  // An anonymous report carries no name, email or phone, even if the fields
+  // were filled in before the visitor switched to anonymous.
+  const contact =
+    form.get('contact') === 'contact' && (name || email || phone)
+      ? { name, email, phone }
+      : undefined;
   // A browser sends one empty file when nothing was chosen.
   const uploads = form
     .getAll('files')
@@ -214,20 +222,16 @@ export async function validateReport(
   if (length(description) > reportLimits.description) errors.description = 'max';
   // Contact details are optional, but an email that is given must be one.
   if (
-    wantsContact &&
-    email &&
-    (email.length > contactRules.email.max || !emailPattern.test(email))
+    contact?.email &&
+    (contact.email.length > contactRules.email.max || !emailPattern.test(contact.email))
   ) {
     errors.email = 'invalid';
   }
   if (uploads.length > reportLimits.files || !uploads.every(isAllowedFile)) errors.files = 'limits';
-  // A report that names anyone (the reporter's own details, the victim's
-  // name or school, or who is doing it) is only taken with the confirmation
-  // ticked. An age alone
-  // names nobody, and a report with none of these needs no confirmation.
-  const namesSomeone =
-    (wantsContact && Boolean(name || email || phone)) ||
-    Boolean(victimName || victimSchool || perpetratorName);
+  // A report that names anyone (the reporter, the victim by name or school,
+  // or whoever is doing it) is only taken with the confirmation ticked. An
+  // age alone names nobody.
+  const namesSomeone = Boolean(contact || victimName || victimSchool || perpetratorName);
   if (namesSomeone && form.get('consent') !== 'on') errors.consent = 'required';
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
@@ -242,21 +246,17 @@ export async function validateReport(
     ok: true,
     data: {
       types,
-      platforms,
+      platforms: picked(form, 'platforms'),
       description,
       who,
-      victim: {
-        name: victimName,
-        age: /^\d{1,2}$/.test(age) ? age : '',
-        school: victimSchool,
-      },
+      victimName,
+      victimAge: /^\d{1,2}$/.test(victimAge) ? victimAge : '',
+      victimSchool,
       perpetrator,
       perpetratorName,
       when: picked(form, 'when').at(0),
       frequency: picked(form, 'frequency').at(0),
-      // An anonymous report carries no name, email or phone, even if the
-      // fields were filled in before the visitor switched to anonymous.
-      contact: wantsContact && (name || email || phone) ? { name, email, phone } : undefined,
+      contact,
       files,
     },
   };
@@ -265,43 +265,52 @@ export async function validateReport(
 /**
  * The email the team receives for a report, in Montenegrin whichever
  * language the form was in: the choices are named by `labels`, the
- * Montenegrin ones (the action reads them from the messages).
+ * Montenegrin ones (the action reads them from the messages). Who sent it
+ * comes first, then every answer that was given, one to a line, then the
+ * description.
  */
 export function reportMail(report: Report, labels: ReportOptionLabels): Mail {
-  const { contact, victim } = report;
-  const who = contact
-    ? [
-        contact.name && `Ime: ${contact.name}`,
-        contact.email && `E-pošta: ${contact.email}`,
-        contact.phone && `Telefon: ${contact.phone}`,
-      ]
+  const { contact } = report;
+  /** The Montenegrin names of a group's picked options. */
+  const named = (group: ReportOptionGroup, options: readonly string[] | string | undefined) => {
+    const names: Record<string, string> = labels[group];
+    return [options ?? []]
+      .flat()
+      .map((option) => names[option])
+      .join(', ');
+  };
+  /** The rows that have a value, each as a line. */
+  const given = (rows: [label: string, value: string][]) =>
+    rows.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`);
+  const sender = contact
+    ? given([
+        ['Ime', contact.name],
+        ['E-pošta', contact.email],
+        ['Telefon', contact.phone],
+      ])
     : ['Anonimna prijava'];
-  const many = <G extends 'types' | 'platforms'>(group: G) =>
-    report[group].map((option) => (labels[group] as Record<string, string>)[option]).join(', ');
-  const details = [
-    report.types.length > 0 && `Šta se dešava: ${many('types')}`,
-    report.platforms.length > 0 && `Gdje: ${many('platforms')}`,
-    report.who && `Kome se dešava: ${labels.who[report.who]}`,
-    victim.name && `Ime i prezime te osobe: ${victim.name}`,
-    victim.age && `Godine: ${victim.age}`,
-    victim.school && `Škola: ${victim.school}`,
-    report.perpetrator && `Ko to radi: ${labels.perpetrator[report.perpetrator]}`,
-    report.perpetratorName && `Ime i prezime osobe koja to radi: ${report.perpetratorName}`,
-    report.when && `Kada: ${labels.when[report.when]}`,
-    report.frequency && `Koliko često: ${labels.frequency[report.frequency]}`,
-  ];
-  const lines = (list: (string | false | undefined)[]) =>
-    list.filter((entry): entry is string => Boolean(entry));
-  const blocks = [lines(who), lines(details)].filter((block) => block.length > 0);
-  const description = report.description || 'Bez opisa.';
+  const answers = given([
+    ['Šta se dešava', named('types', report.types)],
+    ['Gdje', named('platforms', report.platforms)],
+    ['Kome se dešava', named('who', report.who)],
+    ['Ime i prezime te osobe', report.victimName],
+    ['Godine', report.victimAge],
+    ['Škola', report.victimSchool],
+    ['Ko to radi', named('perpetrator', report.perpetrator)],
+    ['Ime i prezime osobe koja to radi', report.perpetratorName],
+    ['Kada', named('when', report.when)],
+    ['Koliko često', named('frequency', report.frequency)],
+  ]);
+  const blocks = [sender, answers, [report.description || 'Bez opisa.']].filter(
+    (block) => block.length > 0,
+  );
   return {
     subject: contact?.name ? `Prijava nasilja: ${contact.name}` : 'Prijava nasilja',
     replyTo: contact?.email || undefined,
-    text: [...blocks.map((block) => block.join('\n')), description].join('\n\n'),
-    html: [
-      ...blocks.map((block) => `<p>${block.map(escapeHtml).join('<br>')}</p>`),
-      `<p style="white-space: pre-wrap">${escapeHtml(description)}</p>`,
-    ].join('\n'),
+    text: blocks.map((block) => block.join('\n')).join('\n\n'),
+    html: blocks
+      .map((block) => `<p style="white-space: pre-wrap">${block.map(escapeHtml).join('<br>')}</p>`)
+      .join('\n'),
     attachments: report.files,
   };
 }

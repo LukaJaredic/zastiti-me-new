@@ -668,11 +668,48 @@ export const zastitiTheme = defineTheme({
         paddingBlockEnd: 'var(--spacing-6)',
       },
     },
+    // Each option is a slip of paper with a control border, 44px to tap;
+    // the picked one takes the accent's border and tint (the report form).
     'radio-list': {
-      'orientation:horizontal': { flexWrap: 'wrap', rowGap: 'var(--spacing-2)' },
+      'orientation:horizontal': {
+        flexWrap: 'wrap',
+        rowGap: 'var(--spacing-2)',
+        columnGap: 'var(--spacing-2)',
+      },
     },
     'radio-list-item': {
-      base: { flexShrink: '0', maxWidth: '100%' },
+      base: {
+        flexShrink: '0',
+        maxWidth: '100%',
+        minHeight: '44px',
+        paddingInline: 'var(--spacing-3)',
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        borderColor: 'var(--color-border-emphasized)',
+        borderRadius: 'var(--radius-element)',
+        backgroundColor: 'var(--color-background-surface)',
+        ':has(input:checked)': {
+          borderColor: 'var(--color-accent)',
+          backgroundColor: 'var(--color-accent-muted)',
+        },
+      },
+    },
+    // The same slip for a question with several answers.
+    'selectable-card': {
+      base: {
+        minHeight: '44px',
+        display: 'flex',
+        alignItems: 'center',
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        borderColor: 'var(--color-border-emphasized)',
+        borderRadius: 'var(--radius-element)',
+        backgroundColor: 'var(--color-background-surface)',
+      },
+      'selected:true': {
+        borderColor: 'var(--color-accent)',
+        backgroundColor: 'var(--color-accent-muted)',
+      },
     },
     // The report form's upload: a dashed slot cut into the sheet, the way a
     // paper form marks where something is to be attached.

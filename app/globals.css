@@ -265,6 +265,20 @@
     scroll-margin-top: 73px;
   }
 
+  /* Where something that sticks while the page scrolls comes to rest: under
+     the header, with a little air (components/Split.tsx, `sticky`). It
+     sticks only on desktop, where a split row's halves sit side by side;
+     stacked, it would ride over the half below it. */
+  body {
+    --sticky-under-header: calc(73px + var(--spacing-6));
+    --sticky-on-desktop: static;
+  }
+  @media (min-width: 1024px) {
+    body {
+      --sticky-on-desktop: sticky;
+    }
+  }
+
   /* What the search opens inside a list (a publication, a video, a book;
      one of the kids' questions, whose id is on its words): a little air
      above it, where a section has its own padding. */

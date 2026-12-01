@@ -393,7 +393,9 @@
     "hero-subtitle": "Tvoja prijava je sigurna sa nama, nećemo dijeliti tvoje informacije!",
     "hero-image-alt": "Dispečer prima poziv za prijavu nasilja",
     "form-title": "Obrazac za hitnu prijavu",
-    "form-description": "Molimo te da navedeš sve potrebne detalje ispod"
+    "form-description": "Molimo te da navedeš sve potrebne detalje ispod",
+    "call-intro": "Ako si svjedok ili žrtva digitalnog nasilja, pozovi nas ili nam piši kako bi naš tim mogao da pruži podršku.",
+    "call-button": "Pozovi 19833"
   },
   "kids": {
     "hero-title": "Digitalna Sigurnost za Mlađe",
@@ -508,7 +510,7 @@
     },
     "fileUpload": {
       "label": "Priloži fajlove – screenshot, slike (opciono)",
-      "limits": "Najviše 5 slika, svaka do 4 MB.",
+      "limits": "Najviše 5 slika, svaka do 10 MB.",
       "remove": "Ukloni",
       "button": "Izaberi fajlove"
     },
@@ -576,7 +578,7 @@
       }
     },
     "reportForm": {
-      "descriptionLabel": "Opiši nam problem",
+      "descriptionLabel": "Opiši nam problem (opciono)",
       "descriptionPlaceholder": "npr. Neko mi šalje prijeteće poruke na Instagramu.",
       "fileUploadLabel": "Priloži fajlove",
       "anonymousOption": {
@@ -593,7 +595,82 @@
       "submitButton": "Pošalji prijavu",
       "submitErrorToast": "Došlo je do greške prilikom slanja prijave. Molimo pokušajte ponovo.",
       "submitSuccessToast": "Hvala što ste nas kontaktirali! Vaša prijava je uspješno poslata.",
-      "descriptionRequired": "Opis je obavezan."
+      "intro": "Dovoljno je da izabereš jednu stvar ili napišeš jednu rečenicu. Sve ostalo je opciono.",
+      "emptyError": "Izaberi šta se dešava ili opiši problem.",
+      "chooseAll": "Izaberi sve što važi.",
+      "typesLabel": "Šta se dešava?",
+      "platformsLabel": "Gdje se dešava?",
+      "detailsLabel": "Dodaj još detalja (opciono)",
+      "whoLabel": "Kome se ovo dešava?",
+      "victimNameLabel": "Ime i prezime te osobe (opciono)",
+      "victimNamePlaceholder": "npr. Ana Marković",
+      "victimAgeLabel": "Koliko ima godina? (opciono)",
+      "victimAgePlaceholder": "npr. 13",
+      "victimSchoolLabel": "Škola (opciono)",
+      "victimSchoolPlaceholder": "npr. OŠ „Sutjeska“, Podgorica",
+      "perpetratorLabel": "Ko to radi?",
+      "whenLabel": "Kada se desilo?",
+      "frequencyLabel": "Koliko često?",
+      "anonymousNotice": "Ako pošalješ anonimno, ne možemo ti odgovoriti. Ostavi e-poštu ili broj telefona ako želiš da ti se javimo.",
+      "contactNotice": "Naš tim će ti se javiti da pruži stručnu podršku i preporuči dalji postupak.",
+      "emergencyNotice": "Prijava nije zamjena za institucije ili službe za hitne intervencije. Ako si u opasnosti, pozovi policiju na 122.",
+      "options": {
+        "types": {
+          "harassment": "Uznemiravanje",
+          "insults": "Vrijeđanje",
+          "threats": "Prijetnje",
+          "intimate": "Dijeljenje intimnih poruka ili fotografija",
+          "theft": "Krađa ličnih podataka",
+          "exposure": "Otkrivanje ličnih podataka",
+          "discrimination": "Diskriminacija",
+          "other": "Drugo"
+        },
+        "platforms": {
+          "instagram": "Instagram",
+          "tiktok": "TikTok",
+          "snapchat": "Snapchat",
+          "viber": "Viber",
+          "whatsapp": "WhatsApp",
+          "facebook": "Facebook",
+          "telegram": "Telegram",
+          "discord": "Discord",
+          "youtube": "YouTube",
+          "x": "X (Twitter)",
+          "games": "Igrice (Roblox, Fortnite, Minecraft…)",
+          "other": "Drugo"
+        },
+        "who": {
+          "me": "Meni",
+          "child": "Mom djetetu",
+          "student": "Učeniku ili učenici",
+          "friend": "Prijatelju ili prijateljici",
+          "other": "Nekom drugom"
+        },
+        "perpetrator": {
+          "classmate": "Drug ili drugarica iz škole",
+          "friend": "Prijatelj ili prijateljica",
+          "adult": "Odrasla osoba",
+          "online": "Neko s interneta",
+          "unknown": "Ne znam"
+        },
+        "when": {
+          "today": "Danas",
+          "thisWeek": "Ove sedmice",
+          "lastWeek": "Prošle sedmice",
+          "earlier": "Ranije"
+        },
+        "frequency": {
+          "once": "Jednom",
+          "repeated": "Više puta",
+          "ongoing": "Još traje"
+        }
+      },
+      "consentLabel": "Potvrđujem da želim da članovi tima Zaštiti.me koriste podatke **isključivo za pružanje podrške i savjeta**.",
+      "consentError": "Za slanje prijave sa ličnim podacima potrebna je tvoja potvrda.",
+      "ownAgeLabel": "Koliko imaš godina? (opciono)",
+      "ownSchoolLabel": "Tvoja škola (opciono)",
+      "perpetratorNameLabel": "Ime i prezime osobe koja to radi (opciono)",
+      "perpetratorNamePlaceholder": "npr. Marko Marković"
     },
     "tips": {
       "ageGroups": {

@@ -13,13 +13,30 @@ import type { ReactNode } from 'react';
  */
 export function SplitText({
   centred = false,
+  sticky = false,
   children,
 }: {
   centred?: boolean;
+  /**
+   * Stays in view under the header while a taller half scrolls past (the
+   * report form). Desktop only, where the halves sit side by side: the
+   * switch is `--sticky-on-desktop` in app/globals.css.
+   */
+  sticky?: boolean;
   children: ReactNode;
 }) {
   return (
-    <VStack gap={4} style={{ gridArea: 'text', alignSelf: centred ? 'center' : undefined }}>
+    <VStack
+      gap={4}
+      style={{
+        gridArea: 'text',
+        alignSelf: centred ? 'center' : sticky ? 'start' : undefined,
+        ...(sticky && {
+          position: 'var(--sticky-on-desktop)' as 'sticky',
+          top: 'var(--sticky-under-header)',
+        }),
+      }}
+    >
       {children}
     </VStack>
   );

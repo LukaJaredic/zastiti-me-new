@@ -26,7 +26,7 @@ import {
   type Icon as PhosphorIcon,
 } from '@phosphor-icons/react';
 import {
-  Fragment,
+  startTransition,
   useActionState,
   useId,
   useState,
@@ -41,7 +41,6 @@ import {
   type ReportOptionLabels,
 } from '@/lib/reportOptions';
 import type { ReportErrors, ReportState } from '@/lib/reports';
-import { strongMark } from '@/lib/text';
 
 export type ReportFormMessages = {
   title: string;
@@ -86,8 +85,9 @@ export type ReportFormMessages = {
   anonymousNotice: string;
   /** Under the contact fields: what we do with them. */
   contactNotice: string;
-  /** The confirmation a report that names anyone must carry (its `**key words**` marked), and its error. */
+  /** The confirmation a report that names anyone must carry: as plain text, and as shown (its key words stressed by GlossedText on the page). */
   consentLabel: string;
+  consentText: ReactNode;
   consentError: string;
   /** Above the button: a report is not an emergency call. */
   emergencyNotice: string;
@@ -145,23 +145,10 @@ function Notice({ icon, children }: { icon: PhosphorIcon; children: ReactNode })
   );
 }
 
-/** Copy with its `**key words**` stressed, as the pages' texts are. */
-function Stressed({ text }: { text: string }) {
-  return text.split(strongMark).map((part, index) =>
-    index % 2 === 1 ? (
-      <strong key={index} style={{ fontWeight: 'var(--font-weight-semibold)' }}>
-        {part}
-      </strong>
-    ) : (
-      <Fragment key={index}>{part}</Fragment>
-    ),
-  );
-}
-
 /** What every question about one group of choices is given. */
 type Choice<Value> = {
-  /** The group: its options, their labels, and the name the answer travels under. */
-  group: ReportOptionGroup;
+  /** The group: its options, and the name the answer travels under. */
+  htmlName: ReportOptionGroup;
   label: string;
   labels: ReportOptionLabels;
   value: Value;
@@ -169,7 +156,7 @@ type Choice<Value> = {
 };
 
 /** A question with one answer, its options side by side. Unanswered at first. */
-function OneOf({ group, label, labels, value, onChange }: Choice<string>) {
+function OneOf({ htmlName: group, label, labels, value, onChange }: Choice<string>) {
   const names: Record<string, string> = labels[group];
   return (
     <RadioList
@@ -193,7 +180,7 @@ function OneOf({ group, label, labels, value, onChange }: Choice<string>) {
  * picked one is sent by a hidden field.
  */
 function AnyOf({
-  group,
+  htmlName: group,
   label,
   description,
   labels,
@@ -241,12 +228,52 @@ function Line(props: ComponentProps<typeof TextInput>) {
   return <TextInput size="lg" width="100%" autoComplete="off" {...props} />;
 }
 
+/** Everything the visitor can enter, as a new report starts. */
+const emptyDraft = {
+  types: [] as string[],
+  platforms: [] as string[],
+  description: '',
+  who: '',
+  victimName: '',
+  victimAge: '',
+  victimSchool: '',
+  perpetrator: '',
+  perpetratorName: '',
+  when: '',
+  frequency: '',
+  contact: 'anonymous',
+  name: '',
+  email: '',
+  phone: '',
+  consent: false,
+};
+
+type Draft = typeof emptyDraft;
+
+/**
+ * The report as it is being filled in: one object, and `field(name)` to
+ * bind a control to one of its keys, as react-hook-form's `register` does.
+ * A bound control is sent under that name too.
+ */
+function useDraft() {
+  const [draft, setDraft] = useState(emptyDraft);
+  const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
+    setDraft((previous) => ({ ...previous, [key]: value }));
+  const field = <K extends keyof Draft>(key: K) => ({
+    htmlName: key,
+    value: draft[key],
+    onChange: (value: Draft[K]) => set(key, value),
+  });
+  return { draft, set, field };
+}
+
 /**
  * The report's fields and what the visitor has entered. Kept apart from the
  * form so a delivered report can clear them: the form gives this a new
  * `key`, and a rejected one leaves every word and picture in place.
  *
- * Every field is sent under its own name. A field that doesn't apply is not
+ * Every field is bound to the draft by its name (`field`) and sent under it.
+ * A field that doesn't apply is not
  * in the page, so it can't be sent: the contact fields unless "leave
  * contact" is picked, the victim's name when the reporter is the victim,
  * the other person's name when the reporter doesn't know who it is. The
@@ -265,22 +292,7 @@ function Fields({
   files: Picked[];
   onFiles: (files: Picked[]) => void;
 }) {
-  const [types, setTypes] = useState<string[]>([]);
-  const [platforms, setPlatforms] = useState<string[]>([]);
-  const [description, setDescription] = useState('');
-  const [who, setWho] = useState('');
-  const [victimName, setVictimName] = useState('');
-  const [victimAge, setVictimAge] = useState('');
-  const [victimSchool, setVictimSchool] = useState('');
-  const [perpetrator, setPerpetrator] = useState('');
-  const [perpetratorName, setPerpetratorName] = useState('');
-  const [when, setWhen] = useState('');
-  const [frequency, setFrequency] = useState('');
-  const [contact, setContact] = useState('anonymous');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [consent, setConsent] = useState(false);
+  const { draft, set, field } = useDraft();
 
   const filesFit =
     files.length <= limits.files &&
@@ -289,42 +301,36 @@ function Fields({
       ({ file }) => limits.fileTypes.includes(file.type) && file.size <= limits.fileBytes,
     );
 
-  const isVictim = who === ('me' satisfies ReportOption<'who'>);
-  const isUnknown = perpetrator === ('unknown' satisfies ReportOption<'perpetrator'>);
-  const wantsContact = contact === 'contact';
+  const isVictim = draft.who === ('me' satisfies ReportOption<'who'>);
+  const isUnknown = draft.perpetrator === ('unknown' satisfies ReportOption<'perpetrator'>);
+  const wantsContact = draft.contact === 'contact';
   // The confirmation shows once the report may name someone: the reporter,
   // the victim by name or school, or whoever is doing it. The server asks
   // for it when the report does name someone (lib/reports.ts).
   const namesSomeone =
     wantsContact ||
-    (!isVictim && victimName.trim() !== '') ||
-    victimSchool.trim() !== '' ||
-    (!isUnknown && perpetratorName.trim() !== '');
+    (!isVictim && draft.victimName.trim() !== '') ||
+    draft.victimSchool.trim() !== '' ||
+    (!isUnknown && draft.perpetratorName.trim() !== '');
 
   return (
     <FormLayout>
       <AnyOf
         labels={messages.options}
-        group="types"
+        {...field('types')}
         label={messages.typesLabel}
         description={messages.chooseAll}
-        value={types}
-        onChange={setTypes}
       />
       <AnyOf
         labels={messages.options}
-        group="platforms"
+        {...field('platforms')}
         label={messages.platformsLabel}
         description={messages.chooseAll}
-        value={platforms}
-        onChange={setPlatforms}
       />
       <TextArea
         label={messages.descriptionLabel}
         placeholder={messages.descriptionPlaceholder}
-        htmlName="description"
-        value={description}
-        onChange={setDescription}
+        {...field('description')}
         size="lg"
         width="100%"
         rows={4}
@@ -389,77 +395,47 @@ function Fields({
           trigger={<Text weight="semibold">{messages.detailsLabel}</Text>}
         >
           <FormLayout>
-            <OneOf
-              labels={messages.options}
-              group="who"
-              label={messages.whoLabel}
-              value={who}
-              onChange={setWho}
-            />
+            <OneOf labels={messages.options} {...field('who')} label={messages.whoLabel} />
             {isVictim ? null : (
               <Line
                 label={messages.victimNameLabel}
                 placeholder={messages.victimNamePlaceholder}
-                htmlName="victimName"
-                value={victimName}
-                onChange={setVictimName}
+                {...field('victimName')}
               />
             )}
             <Line
               label={isVictim ? messages.ownAgeLabel : messages.victimAgeLabel}
               placeholder={messages.victimAgePlaceholder}
-              htmlName="victimAge"
-              value={victimAge}
-              onChange={setVictimAge}
+              {...field('victimAge')}
               inputMode="numeric"
             />
             <Line
               label={isVictim ? messages.ownSchoolLabel : messages.victimSchoolLabel}
               placeholder={messages.victimSchoolPlaceholder}
-              htmlName="victimSchool"
-              value={victimSchool}
-              onChange={setVictimSchool}
+              {...field('victimSchool')}
             />
             <OneOf
               labels={messages.options}
-              group="perpetrator"
+              {...field('perpetrator')}
               label={messages.perpetratorLabel}
-              value={perpetrator}
-              onChange={setPerpetrator}
             />
             {isUnknown ? null : (
               <Line
                 label={messages.perpetratorNameLabel}
                 placeholder={messages.perpetratorNamePlaceholder}
-                htmlName="perpetratorName"
-                value={perpetratorName}
-                onChange={setPerpetratorName}
+                {...field('perpetratorName')}
               />
             )}
+            <OneOf labels={messages.options} {...field('when')} label={messages.whenLabel} />
             <OneOf
               labels={messages.options}
-              group="when"
-              label={messages.whenLabel}
-              value={when}
-              onChange={setWhen}
-            />
-            <OneOf
-              labels={messages.options}
-              group="frequency"
+              {...field('frequency')}
               label={messages.frequencyLabel}
-              value={frequency}
-              onChange={setFrequency}
             />
           </FormLayout>
         </Collapsible>
       </Card>
-      <RadioList
-        label={messages.contactHeader}
-        htmlName="contact"
-        value={contact}
-        onChange={setContact}
-        orientation="horizontal"
-      >
+      <RadioList label={messages.contactHeader} {...field('contact')} orientation="horizontal">
         <RadioListItem value="anonymous" label={messages.anonymousLabel} />
         <RadioListItem value="contact" label={messages.contactLabel} />
       </RadioList>
@@ -468,18 +444,14 @@ function Fields({
           <Line
             label={messages.nameLabel}
             placeholder={messages.namePlaceholder}
-            htmlName="name"
-            value={name}
-            onChange={setName}
+            {...field('name')}
             autoComplete="given-name"
           />
           <Line
             type="email"
             label={messages.emailLabel}
             placeholder={messages.emailPlaceholder}
-            htmlName="email"
-            value={email}
-            onChange={setEmail}
+            {...field('email')}
             autoComplete="email"
             autoCapitalize="off"
             hasAutoCorrect={false}
@@ -490,9 +462,7 @@ function Fields({
             type="tel"
             label={messages.phoneLabel}
             placeholder={messages.phonePlaceholder}
-            htmlName="phone"
-            value={phone}
-            onChange={setPhone}
+            {...field('phone')}
             autoComplete="tel"
           />
           <Text as="p" color="secondary">
@@ -503,21 +473,21 @@ function Fields({
         <Notice icon={ShieldCheckIcon}>{messages.anonymousNotice}</Notice>
       )}
       {namesSomeone ? (
-        // A list of one: its item's label can stress the key words, which a
-        // lone checkbox's plain-text label can't. The item has no form
+        // A list of one: its item's label can carry the stressed words, which
+        // a lone checkbox's plain-text label can't. The item has no form
         // field, so a ticked one is sent by a hidden field.
         <CheckboxList
-          label={messages.consentLabel.replace(strongMark, '$1')}
+          label={messages.consentLabel}
           isLabelHidden
           status={failed(errors?.consent ? messages.consentError : undefined)}
         >
           <CheckboxListItem
-            label={<Stressed text={messages.consentLabel} />}
-            isChecked={consent}
-            onCheck={setConsent}
+            label={messages.consentText}
+            isChecked={draft.consent}
+            onCheck={(checked) => set('consent', checked)}
             align="first-line"
           />
-          {consent ? <input type="hidden" name="consent" value="on" /> : null}
+          {draft.consent ? <input type="hidden" name="consent" value="on" /> : null}
         </CheckboxList>
       ) : null}
       <Notice icon={WarningCircleIcon}>{messages.emergencyNotice}</Notice>
@@ -579,7 +549,18 @@ export function ReportForm({
 
   return (
     <Card variant="sheet" maxWidth={formWidth}>
-      <form action={submit} noValidate>
+      <form
+        // Sent by hand rather than through `action`: after an action React
+        // resets the form, which unticks the radio answers in the page
+        // while the fields still show them, so a resend would drop them.
+        // The fields clear themselves after a delivered report (`key`).
+        onSubmit={(event) => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          startTransition(() => submit(form));
+        }}
+        noValidate
+      >
         <VStack gap={6}>
           <VStack gap={2}>
             <Heading level={2}>{messages.title}</Heading>

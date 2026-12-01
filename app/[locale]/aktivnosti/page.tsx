@@ -1,17 +1,19 @@
-import type {Metadata} from 'next';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Banner} from '@astryxdesign/core/Banner';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {SplitArt, SplitText} from '@/components/Split';
-import {EntryList} from '@/components/EntryList';
-import {activities} from '@/content/activities';
-import {pageMetadata} from '@/lib/metadata';
-import {formatDate} from '@/lib/text';
-import {getDictionary, getLocale} from '../dictionaries';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import type { Metadata } from 'next';
+
+import { EntryList } from '@/components/EntryList';
+import { SplitArt, SplitText } from '@/components/Split';
+import { activities } from '@/content/activities';
+import { pageMetadata } from '@/lib/metadata';
+import { formatDate } from '@/lib/text';
+
+import { getDictionary, getLocale } from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/aktivnosti',
@@ -28,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function ActivitiesPage() {
   const locale = await getLocale();
-  const {activities: copy} = await getDictionary();
+  const { activities: copy } = await getDictionary();
   const hasDemo = activities.some((a) => a.demo);
 
   const rows = activities.map((a) => ({

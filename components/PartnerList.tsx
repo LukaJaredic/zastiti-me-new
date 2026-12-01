@@ -1,14 +1,15 @@
+import { Card } from '@astryxdesign/core/Card';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
 import Image from 'next/image';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Card} from '@astryxdesign/core/Card';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
-import {Text} from '@astryxdesign/core/Text';
-import {listGrid} from './listGrid';
+
+import { listGrid } from './listGrid';
 
 type Partner = {
   name: string;
   href: string;
-  logo?: {src: string; width: number; height: number};
+  logo?: { src: string; width: number; height: number };
   /** A tile colour for a logo drawn for a coloured ground. */
   ground?: string;
   /** Takes a whole row, with a larger logo. */
@@ -37,7 +38,7 @@ function logoWidth(width: number, height: number, area: number) {
  * an odd count, the last cell spans the row, so the sheet has no empty
  * corner. A partner without a logo shows its name.
  */
-export function PartnerList({partners}: {partners: Partner[]}) {
+export function PartnerList({ partners }: { partners: Partner[] }) {
   return (
     <Card variant="logo-wall" padding={0}>
       <VStack
@@ -59,7 +60,7 @@ export function PartnerList({partners}: {partners: Partner[]}) {
             key={partner.href}
             style={
               partner.featured || (index === partners.length - 1 && partners.length % 2 === 1)
-                ? {gridColumn: '1 / -1'}
+                ? { gridColumn: '1 / -1' }
                 : undefined
             }
           >
@@ -68,10 +69,12 @@ export function PartnerList({partners}: {partners: Partner[]}) {
               href={partner.href}
               label={partner.name}
               padding={6}
-              height={partner.featured ? 'calc(6 * var(--spacing-8))' : 'calc(5 * var(--spacing-8))'}
+              height={
+                partner.featured ? 'calc(6 * var(--spacing-8))' : 'calc(5 * var(--spacing-8))'
+              }
               style={
                 partner.ground
-                  ? ({'--logo-ground': partner.ground} as React.CSSProperties)
+                  ? ({ '--logo-ground': partner.ground } as React.CSSProperties)
                   : undefined
               }
             >
@@ -96,7 +99,7 @@ export function PartnerList({partners}: {partners: Partner[]}) {
                   }}
                 />
               ) : (
-                <Text type="large" weight="semibold" justify="center" style={{color: 'inherit'}}>
+                <Text type="large" weight="semibold" justify="center" style={{ color: 'inherit' }}>
                   {partner.name}
                 </Text>
               )}

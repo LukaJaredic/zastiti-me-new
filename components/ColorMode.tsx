@@ -1,7 +1,6 @@
 'use client';
 
-import {createContext, use, useCallback, useSyncExternalStore} from 'react';
-import type {ReactNode} from 'react';
+import { createContext, use, useCallback, useSyncExternalStore, type ReactNode } from 'react';
 
 /**
  * The reader's light/dark choice. "system" follows the OS until they pick
@@ -42,18 +41,10 @@ const ColorModeContext = createContext<{
   mode: ColorMode;
   resolved: 'light' | 'dark';
   setMode: (mode: ColorMode) => void;
-}>({mode: 'system', resolved: 'light', setMode: () => {}});
+}>({ mode: 'system', resolved: 'light', setMode: () => {} });
 
-export function ColorModeProvider({
-  children,
-}: {
-  children: (mode: ColorMode) => ReactNode;
-}) {
-  const mode = useSyncExternalStore<ColorMode>(
-    subscribeStored,
-    readStored,
-    () => 'system',
-  );
+export function ColorModeProvider({ children }: { children: (mode: ColorMode) => ReactNode }) {
+  const mode = useSyncExternalStore<ColorMode>(subscribeStored, readStored, () => 'system');
   const systemDark = useSyncExternalStore(
     subscribeSystem,
     () => window.matchMedia(darkQuery).matches,
@@ -66,11 +57,7 @@ export function ColorModeProvider({
   }, []);
   const resolved = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
 
-  return (
-    <ColorModeContext value={{mode, resolved, setMode}}>
-      {children(mode)}
-    </ColorModeContext>
-  );
+  return <ColorModeContext value={{ mode, resolved, setMode }}>{children(mode)}</ColorModeContext>;
 }
 
 export function useColorMode() {

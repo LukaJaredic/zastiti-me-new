@@ -1,5 +1,5 @@
-import type {ReactNode} from 'react';
-import {VStack} from '@astryxdesign/core/VStack';
+import { VStack } from '@astryxdesign/core/VStack';
+import type { ReactNode } from 'react';
 
 /**
  * The two halves of a split row (Section variants `split`, `split-lead`
@@ -19,7 +19,7 @@ export function SplitText({
   children: ReactNode;
 }) {
   return (
-    <VStack gap={4} style={{gridArea: 'text', alignSelf: centred ? 'center' : undefined}}>
+    <VStack gap={4} style={{ gridArea: 'text', alignSelf: centred ? 'center' : undefined }}>
       {children}
     </VStack>
   );
@@ -33,7 +33,7 @@ export function SplitArt({
   children: ReactNode;
 }) {
   return (
-    <VStack style={{gridArea: 'art', alignSelf: centred ? 'center' : undefined}}>
+    <VStack style={{ gridArea: 'art', alignSelf: centred ? 'center' : undefined }}>
       {children}
     </VStack>
   );
@@ -44,6 +44,6 @@ export function SplitArt({
  * the row's list. It spans every column on a row of its own, so it works
  * the same side by side and stacked.
  */
-export function SplitBelow({children}: {children: ReactNode}) {
-  return <VStack style={{gridColumn: '1 / -1'}}>{children}</VStack>;
+export function SplitBelow({ children }: { children: ReactNode }) {
+  return <VStack style={{ gridColumn: '1 / -1' }}>{children}</VStack>;
 }

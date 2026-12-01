@@ -1,6 +1,6 @@
-import {ViewTransition} from 'react';
+import { Card } from '@astryxdesign/core/Card';
 import Image from 'next/image';
-import {Card} from '@astryxdesign/core/Card';
+import { ViewTransition } from 'react';
 
 /**
  * One `sizes` for a door's art and for the same picture on its page, so
@@ -54,7 +54,7 @@ export function DoorPicture({
           fetchPriority="high"
           loading="eager"
           sizes={doorPictureSizes}
-          style={{objectFit: 'cover'}}
+          style={{ objectFit: 'cover' }}
         />
       </Card>
     </ViewTransition>

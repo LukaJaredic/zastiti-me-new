@@ -1,11 +1,13 @@
-import type {Metadata} from 'next';
-import {VisuallyHidden} from '@astryxdesign/core/VisuallyHidden';
-import {HomeDoors} from '@/components/HomeDoors';
-import {pageMetadata} from '@/lib/metadata';
-import {getDictionary, getLocale} from './dictionaries';
+import { VisuallyHidden } from '@astryxdesign/core/VisuallyHidden';
+import type { Metadata } from 'next';
+
+import { HomeDoors } from '@/components/HomeDoors';
+import { pageMetadata } from '@/lib/metadata';
+
+import { getDictionary, getLocale } from './dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '',
@@ -17,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const locale = await getLocale();
-  const {home, components} = await getDictionary();
+  const { home, components } = await getDictionary();
 
   return (
     <>

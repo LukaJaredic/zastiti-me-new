@@ -1,5 +1,8 @@
 'use client';
 
+import { Dialog } from '@astryxdesign/core/Dialog';
+import { VStack } from '@astryxdesign/core/Layout';
+import { Section } from '@astryxdesign/core/Section';
 import {
   useEffect,
   useLayoutEffect,
@@ -8,9 +11,6 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
-import {Dialog} from '@astryxdesign/core/Dialog';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/Layout';
 
 /**
  * The paper sheet the header's menu and search open in (design system,
@@ -113,16 +113,10 @@ export function TopSheet({
       // The paper sets its own height limit (the theme); the frame only
       // must not be the smaller of the two (Dialog's default is 75dvh).
       maxHeight="100dvh"
-      position={{top: 0, start: 0, end: 0}}
+      position={{ top: 0, start: 0, end: 0 }}
       padding={0}
     >
-      <Section
-        variant="menu-sheet"
-        padding={0}
-        paddingBlockEnd={8}
-        tabIndex={-1}
-        data-autofocus=""
-      >
+      <Section variant="menu-sheet" padding={0} paddingBlockEnd={8} tabIndex={-1} data-autofocus="">
         {children(requestClose)}
       </Section>
     </Dialog>
@@ -140,10 +134,10 @@ export function TopSheet({
  * `resetOn`: when this value changes, scroll back to the top (a new query
  * has new results).
  */
-export function SheetScroll({children, resetOn}: {children: ReactNode; resetOn?: unknown}) {
+export function SheetScroll({ children, resetOn }: { children: ReactNode; resetOn?: unknown }) {
   const scroller = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const [more, setMore] = useState({above: false, below: false});
+  const [more, setMore] = useState({ above: false, below: false });
 
   // Measured on scroll and whenever the room or the content changes size;
   // observing starts with a first measure.
@@ -153,12 +147,12 @@ export function SheetScroll({children, resetOn}: {children: ReactNode; resetOn?:
     const measure = () => {
       const above = box.scrollTop > 1;
       const below = box.scrollTop + box.clientHeight < box.scrollHeight - 1;
-      setMore((was) => (was.above === above && was.below === below ? was : {above, below}));
+      setMore((was) => (was.above === above && was.below === below ? was : { above, below }));
     };
     const observer = new ResizeObserver(measure);
     observer.observe(box);
     observer.observe(content.current);
-    box.addEventListener('scroll', measure, {passive: true});
+    box.addEventListener('scroll', measure, { passive: true });
     return () => {
       observer.disconnect();
       box.removeEventListener('scroll', measure);
@@ -166,7 +160,7 @@ export function SheetScroll({children, resetOn}: {children: ReactNode; resetOn?:
   }, []);
 
   useEffect(() => {
-    scroller.current?.scrollTo({top: 0});
+    scroller.current?.scrollTo({ top: 0 });
   }, [resetOn]);
 
   return (
@@ -174,9 +168,9 @@ export function SheetScroll({children, resetOn}: {children: ReactNode; resetOn?:
       data-sheet-scroll=""
       data-more-above={more.above ? '' : undefined}
       data-more-below={more.below ? '' : undefined}
-      style={{position: 'relative', minHeight: 0}}
+      style={{ position: 'relative', minHeight: 0 }}
     >
-      <VStack ref={scroller} style={{overflowY: 'auto', minHeight: 0}}>
+      <VStack ref={scroller} style={{ overflowY: 'auto', minHeight: 0 }}>
         <VStack ref={content}>{children}</VStack>
       </VStack>
     </VStack>

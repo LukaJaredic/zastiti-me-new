@@ -1,13 +1,14 @@
 'use client';
 
-import {useState, useSyncExternalStore} from 'react';
-import {MagnifyingGlassIcon} from '@phosphor-icons/react';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {TextInput} from '@astryxdesign/core/TextInput';
-import {fold} from '@/lib/search';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { VStack } from '@astryxdesign/core/VStack';
+import { MagnifyingGlassIcon } from '@phosphor-icons/react';
+import { useState, useSyncExternalStore } from 'react';
 
-export type GlossaryItem = {slug: string; term: string; definition: string};
+import { fold } from '@/lib/search';
+
+export type GlossaryItem = { slug: string; term: string; definition: string };
 
 /** "Blokiranje (block)" → ["Blokiranje", "(block)"]. */
 function splitTerm(term: string): [string, string | null] {
@@ -85,7 +86,7 @@ export function GlossaryBrowser({
 
   return (
     <>
-      <VStack gap={6} style={{gridArea: 'text'}} data-glossary-aside="">
+      <VStack gap={6} style={{ gridArea: 'text' }} data-glossary-aside="">
         <Heading level={1}>{messages.title}</Heading>
         {/* On phones only this part sticks under the header (globals.css). */}
         <VStack gap={2} data-glossary-search="">
@@ -109,7 +110,7 @@ export function GlossaryBrowser({
         </VStack>
       </VStack>
 
-      <VStack gap={10} style={{gridArea: 'art'}} data-glossary-list="">
+      <VStack gap={10} style={{ gridArea: 'art' }} data-glossary-list="">
         {visible.length === 0 ? (
           <Text type="large" color="secondary">
             {messages.empty.replace('{query}', query.trim())}

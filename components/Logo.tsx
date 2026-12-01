@@ -1,12 +1,12 @@
 'use client';
 
+import { Link } from '@astryxdesign/core/Link';
 import Image from 'next/image';
-import {Link} from '@astryxdesign/core/Link';
 
 // public/images/logo.png is 1073×567: the old site's shield with
 // "Zaštiti.me NVO", on a transparent ground.
 const ratio = 1073 / 567;
-const heights = {xl: 44, '3xl': 88} as const;
+const heights = { xl: 44, '3xl': 88 } as const;
 
 /**
  * The Zaštiti.me logo, linked home. `xl` sits in the header at the height of

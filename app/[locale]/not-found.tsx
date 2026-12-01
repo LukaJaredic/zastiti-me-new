@@ -1,13 +1,15 @@
-import type {Metadata} from 'next';
-import {VStack} from '@astryxdesign/core/VStack';
-import {NotFound} from '@/components/NotFound';
-import {sentenceCase} from '@/lib/text';
-import {getDictionary, getLocale} from './dictionaries';
+import { VStack } from '@astryxdesign/core/VStack';
+import type { Metadata } from 'next';
+
+import { NotFound } from '@/components/NotFound';
+import { sentenceCase } from '@/lib/text';
+
+import { getDictionary, getLocale } from './dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
   const messages = await getDictionary();
-  const {title} = messages['not-found'];
-  return {title: `${sentenceCase(title)} – ${messages.components.header.siteName}`};
+  const { title } = messages['not-found'];
+  return { title: `${sentenceCase(title)} – ${messages.components.header.siteName}` };
 }
 
 /**
@@ -22,7 +24,7 @@ export default async function LocaleNotFound() {
   return (
     <VStack as="article">
       <NotFound
-        copy={{...messages['not-found'], home: messages.components.header.menu.home}}
+        copy={{ ...messages['not-found'], home: messages.components.header.menu.home }}
         homeHref={`/${locale}`}
       />
     </VStack>

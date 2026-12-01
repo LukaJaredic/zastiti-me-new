@@ -1,11 +1,11 @@
 'use client';
 
-import {useState} from 'react';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { PlayIcon } from '@phosphor-icons/react';
 import Image from 'next/image';
-import {PlayIcon} from '@phosphor-icons/react';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Text} from '@astryxdesign/core/Text';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
+import { useState } from 'react';
 
 /** A video frame: 16:9, the sheet's radius. */
 const frame = {
@@ -32,7 +32,7 @@ export function VideoCard({
   youtubeId: string;
   title: string;
   source: string;
-  thumbnail?: {src: string; width: number; height: number};
+  thumbnail?: { src: string; width: number; height: number };
   /** "Pusti video: {title}", already filled in. */
   playLabel: string;
   demoLabel?: string;
@@ -51,7 +51,7 @@ export function VideoCard({
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
-            style={{width: '100%', height: '100%', border: 0}}
+            style={{ width: '100%', height: '100%', border: 0 }}
           />
         </VStack>
       ) : (
@@ -59,7 +59,11 @@ export function VideoCard({
           variant="answer"
           label={playLabel}
           onClick={() => setIsPlaying(true)}
-          style={{...frame, position: 'relative', backgroundColor: 'var(--color-background-muted)'}}
+          style={{
+            ...frame,
+            position: 'relative',
+            backgroundColor: 'var(--color-background-muted)',
+          }}
         >
           {thumbnail ? (
             <Image
@@ -67,13 +71,13 @@ export function VideoCard({
               alt=""
               fill
               sizes="(min-width: 1024px) 360px, (min-width: 600px) 50vw, 100vw"
-              style={{objectFit: 'cover'}}
+              style={{ objectFit: 'cover' }}
             />
           ) : null}
           <VStack
             hAlign="center"
             vAlign="center"
-            style={{position: 'relative', width: '100%', height: '100%'}}
+            style={{ position: 'relative', width: '100%', height: '100%' }}
           >
             <VStack
               hAlign="center"
@@ -98,7 +102,7 @@ export function VideoCard({
         </Text>
         <Text type="supporting">
           {demoLabel ? (
-            <Text type="inherit" weight="semibold" style={{color: 'var(--color-text-accent)'}}>
+            <Text type="inherit" weight="semibold" style={{ color: 'var(--color-text-accent)' }}>
               {`${demoLabel} · `}
             </Text>
           ) : null}

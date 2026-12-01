@@ -1,13 +1,14 @@
 'use client';
 
-import type {ReactNode} from 'react';
+import { LinkProvider } from '@astryxdesign/core/Link';
+import { Theme } from '@astryxdesign/core/theme';
 import Link from 'next/link';
-import {Theme} from '@astryxdesign/core/theme';
-import {LinkProvider} from '@astryxdesign/core/Link';
-import {themes, defaultThemeSlug} from '@/src/astryx-themes';
-import {ColorModeProvider} from '@/components/ColorMode';
+import type { ReactNode } from 'react';
 
-export function Providers({children}: {children: ReactNode}) {
+import { ColorModeProvider } from '@/components/ColorMode';
+import { defaultThemeSlug, themes } from '@/src/astryx-themes';
+
+export function Providers({ children }: { children: ReactNode }) {
   return (
     <ColorModeProvider>
       {(mode) => (

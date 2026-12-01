@@ -1,4 +1,4 @@
-import type {Locale} from './i18n';
+import type { Locale } from './i18n';
 
 /*
  * The two marks the copy may carry, written by hand in the messages. Both

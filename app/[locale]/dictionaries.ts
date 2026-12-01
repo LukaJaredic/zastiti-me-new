@@ -1,9 +1,10 @@
-import {redirect} from 'next/navigation';
-import {locale} from 'next/root-params';
-import {defaultLocale, hasLocale, type Locale} from '@/lib/i18n';
-import {getMessages, type Messages} from '@/lib/messages';
+import { redirect } from 'next/navigation';
+import { locale } from 'next/root-params';
 
-export type {Messages};
+import { defaultLocale, hasLocale, type Locale } from '@/lib/i18n';
+import { getMessages, type Messages } from '@/lib/messages';
+
+export type { Messages };
 
 /**
  * The current request's locale, read from the [locale] root segment. An

@@ -1,15 +1,16 @@
-import {activities} from '@/content/activities';
-import type {Block} from '@/content/article';
-import {glossary, hasGlossary} from '@/content/glossary';
-import {books, guides, publications, videos, videosFor} from '@/content/library';
-import {partners} from '@/content/partners';
-import {team} from '@/content/team';
-import {glossaryPath, sosPath} from '@/components/siteNav';
-import type {Locale} from './i18n';
-import type {Messages} from './messages';
-import type {SearchEntry} from './search';
-import {sections} from './sections';
-import {sentenceCase, withoutMarks} from './text';
+import { glossaryPath, sosPath } from '@/components/siteNav';
+import { activities } from '@/content/activities';
+import type { Block } from '@/content/article';
+import { glossary, hasGlossary } from '@/content/glossary';
+import { books, guides, publications, videos, videosFor } from '@/content/library';
+import { partners } from '@/content/partners';
+import { team } from '@/content/team';
+
+import type { Locale } from './i18n';
+import type { Messages } from './messages';
+import type { SearchEntry } from './search';
+import { sections } from './sections';
+import { sentenceCase, withoutMarks } from './text';
 
 /**
  * Everything the search can find, in one language: the pages and their
@@ -29,7 +30,11 @@ type Source = (locale: Locale, m: Messages) => SearchEntry[];
 /* ---- Reading the copy as plain text ---------------------------------- */
 
 /** The kids' answers arrive as a little HTML. */
-const withoutTags = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const withoutTags = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 /** An article's text (content/article.ts). */
 const article = (body: Block[]) =>
@@ -44,14 +49,14 @@ const kindOf = (kind: string, m: Messages, isDemo?: boolean) =>
 
 /* ---- Pages and their sections ---------------------------------------- */
 
-type Part = {id: string; title: string; text: string; more?: string};
-type Page = {path: string; title: string; text: string; more?: string; parts?: Part[]};
+type Part = { id: string; title: string; text: string; more?: string };
+type Page = { path: string; title: string; text: string; more?: string; parts?: Part[] };
 
 function pages(locale: Locale, m: Messages): Page[] {
-  const {parents, kids, app, about, contact, library, metadata, collaborators} = m;
-  const {keywords} = m.search;
-  const {menu} = m.components.header;
-  const {tips, quiz} = m.components;
+  const { parents, kids, app, about, contact, library, metadata, collaborators } = m;
+  const { keywords } = m.search;
+  const { menu } = m.components.header;
+  const { tips, quiz } = m.components;
   const violence = m['digital-violence'];
   const networks = list(Object.values(violence.reportLinks).map((link) => link.name));
   const advice = [
@@ -172,9 +177,12 @@ function pages(locale: Locale, m: Messages): Page[] {
           text: app.purpose.para1,
           more: all(
             app.purpose.para2,
-            ...[app.purpose.social, app.purpose.messaging, app.purpose.email, app.purpose.games].flatMap(
-              (item) => [item.title, item.description],
-            ),
+            ...[
+              app.purpose.social,
+              app.purpose.messaging,
+              app.purpose.email,
+              app.purpose.games,
+            ].flatMap((item) => [item.title, item.description]),
           ),
         },
         {
@@ -225,10 +233,9 @@ function pages(locale: Locale, m: Messages): Page[] {
           title: app.privacy.title,
           text: app.privacy.intro,
           more: all(
-            ...[app.privacy.encrypted, app.privacy.automated, app.privacy.deleted].flatMap((item) => [
-              item.title,
-              item.description,
-            ]),
+            ...[app.privacy.encrypted, app.privacy.automated, app.privacy.deleted].flatMap(
+              (item) => [item.title, item.description],
+            ),
           ),
         },
         {
@@ -425,7 +432,10 @@ const videoEntries: Source = (locale, m) =>
     title: v.title,
     text: v.source,
     // The shelf it is on, so "video za roditelje" finds the parents' ones.
-    more: v.audience === 'parents' ? m.library.shelves.parentVideos : sentenceCase(m.kids['videos-title']),
+    more:
+      v.audience === 'parents'
+        ? m.library.shelves.parentVideos
+        : sentenceCase(m.kids['videos-title']),
   }));
 
 const bookEntries: Source = (locale, m) =>

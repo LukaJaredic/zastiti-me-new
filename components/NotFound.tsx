@@ -1,12 +1,14 @@
-import {HouseIcon} from '@phosphor-icons/react/dist/ssr';
-import {Section} from '@astryxdesign/core/Section';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {Button} from '@astryxdesign/core/Button';
-import {BackButton} from './BackButton';
-import {Illustration} from './Illustration';
-import {SplitArt, SplitText} from './Split';
-import {sentenceCase} from '@/lib/text';
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { HouseIcon } from '@phosphor-icons/react/dist/ssr';
+
+import { sentenceCase } from '@/lib/text';
+
+import { BackButton } from './BackButton';
+import { Illustration } from './Illustration';
+import { SplitArt, SplitText } from './Split';
 
 /**
  * The 404 page's content (design canvas: 404), in one language: an inner
@@ -19,7 +21,7 @@ export function NotFound({
   homeHref,
 }: {
   /** `home`: the menu's own label for the home page ("Početna", "Home"). */
-  copy: {title: string; description: string; home: string; back: string};
+  copy: { title: string; description: string; home: string; back: string };
   homeHref: string;
 }) {
   return (

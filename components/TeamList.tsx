@@ -1,11 +1,12 @@
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Text} from '@astryxdesign/core/Text';
-import {listGrid} from './listGrid';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+
+import { listGrid } from './listGrid';
 
 type Field = {
   label: string;
-  members: {name: string; role: string}[];
+  members: { name: string; role: string }[];
 };
 
 /** "Balša Savić" → "BS"; "Danka Đerić Ivanović" → "DĐ". */
@@ -24,7 +25,7 @@ function initials(name: string) {
  * decorative and comes after the name in the markup, drawn first by
  * `order`.
  */
-export function TeamList({fields}: {fields: Field[]}) {
+export function TeamList({ fields }: { fields: Field[] }) {
   return (
     <VStack gap={8}>
       {fields.map((field) => (

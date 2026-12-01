@@ -1,6 +1,7 @@
-import {defineTheme} from '@astryxdesign/core/theme';
-import {zastitiTheme} from '../zastiti/zastitiTheme';
-import {accentTokens, accents} from '../zastiti/audience';
+import { defineTheme } from '@astryxdesign/core/theme';
+
+import { accents, accentTokens } from '../zastiti/audience';
+import { zastitiTheme } from '../zastiti/zastitiTheme';
 
 /** "Za djecu" pages: the brand theme with the kids sun as accent. */
 export const zastitiDjecaTheme = defineTheme({

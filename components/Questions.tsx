@@ -1,9 +1,9 @@
 'use client';
 
-import type {ReactNode} from 'react';
-import {Card} from '@astryxdesign/core/Card';
-import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
-import {Text} from '@astryxdesign/core/Text';
+import { Card } from '@astryxdesign/core/Card';
+import { Collapsible, CollapsibleGroup } from '@astryxdesign/core/Collapsible';
+import { Text } from '@astryxdesign/core/Text';
+import type { ReactNode } from 'react';
 
 /**
  * Questions and answers on one white sheet, one answer open at a time, the
@@ -13,7 +13,11 @@ import {Text} from '@astryxdesign/core/Text';
  * the hairlines between questions run from edge to edge. Each question
  * carries its id, which is where the search opens it (lib/searchIndex.ts).
  */
-export function Questions({items}: {items: {id: string; question: string; answer: ReactNode}[]}) {
+export function Questions({
+  items,
+}: {
+  items: { id: string; question: string; answer: ReactNode }[];
+}) {
   return (
     <Card variant="sheet-rows" padding={0}>
       <CollapsibleGroup type="single" hasDividers density="spacious" defaultValue={items[0]?.id}>

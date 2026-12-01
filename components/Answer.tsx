@@ -1,7 +1,7 @@
-import {Fragment, type ReactNode} from 'react';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Text} from '@astryxdesign/core/Text';
-import {List, ListItem} from '@astryxdesign/core/List';
+import { List, ListItem } from '@astryxdesign/core/List';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { Fragment, type ReactNode } from 'react';
 
 /**
  * An answer from the approved copy, which arrives as a little HTML:
@@ -9,7 +9,7 @@ import {List, ListItem} from '@astryxdesign/core/List';
  * the site's own text components rather than injected as markup, so it
  * takes the theme and can carry nothing but those three things.
  */
-export function Answer({html}: {html: string}) {
+export function Answer({ html }: { html: string }) {
   const blocks = [...html.matchAll(/<(p|ul)\b[^>]*>([\s\S]*?)<\/\1>/g)];
   return (
     <VStack gap={2}>

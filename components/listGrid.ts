@@ -1,4 +1,4 @@
-import type {CSSProperties} from 'react';
+import type { CSSProperties } from 'react';
 
 /**
  * A list (`ul`/`ol`) laid out as a grid: as many columns as fit at

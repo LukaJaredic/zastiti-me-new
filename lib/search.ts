@@ -33,7 +33,9 @@ export function fold(text: string): string {
 
 /** Folded words with single spaces between them, punctuation gone. */
 function words(text: string): string {
-  return fold(text).replace(/[^a-z0-9]+/g, ' ').trim();
+  return fold(text)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 }
 
 /**
@@ -46,7 +48,7 @@ function stem(word: string): string {
 }
 
 /** How much one query word counts, by where it was found. */
-const points = {titleWord: 8, title: 6, text: 3, more: 1};
+const points = { titleWord: 8, title: 6, text: 3, more: 1 };
 
 function score(entry: SearchEntry, query: string[]): number {
   // The leading space lets " word" mean "a word that starts with".
@@ -76,7 +78,7 @@ export function findEntries(entries: SearchEntry[], query: string): SearchEntry[
     .map(stem);
   if (wanted.length === 0) return [];
   return entries
-    .map((entry) => ({entry, score: score(entry, wanted)}))
+    .map((entry) => ({ entry, score: score(entry, wanted) }))
     .filter((found) => found.score > 0)
     .sort((a, b) => b.score - a.score)
     .map((found) => found.entry);

@@ -1,16 +1,17 @@
 'use client';
 
-import {ViewTransition} from 'react';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { MediaTheme } from '@astryxdesign/core/theme';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowRightIcon } from '@phosphor-icons/react';
 import Image from 'next/image';
-import {ArrowRightIcon} from '@phosphor-icons/react';
-import {Section} from '@astryxdesign/core/Section';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
-import {MediaTheme} from '@astryxdesign/core/theme';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {Icon} from '@astryxdesign/core/Icon';
-import {doorPictureSizes} from './DoorPicture';
+import { ViewTransition } from 'react';
+
+import { doorPictureSizes } from './DoorPicture';
 
 export type Door = {
   audience: 'kids' | 'parents';
@@ -21,7 +22,7 @@ export type Door = {
   image: string;
 };
 
-const variant = {kids: 'door-kids', parents: 'door-parents'} as const;
+const variant = { kids: 'door-kids', parents: 'door-parents' } as const;
 
 /**
  * The home page's two doors: Za djecu and Za roditelje. Side by side as
@@ -32,11 +33,11 @@ const variant = {kids: 'door-kids', parents: 'door-parents'} as const;
  * art sit side by side, the parents' door the other way round from the
  * kids', so the text never lands on the drawing.
  */
-export function HomeDoors({doors}: {doors: Door[]}) {
+export function HomeDoors({ doors }: { doors: Door[] }) {
   return (
     // The doors are one piece of the door transition: they step back as a
     // door opens and forward again on return (app/globals.css).
-    <Section variant="doors" style={{viewTransitionName: 'home-doors'}}>
+    <Section variant="doors" style={{ viewTransitionName: 'home-doors' }}>
       {doors.map((d, i) => (
         <ClickableCard
           key={d.audience}
@@ -113,12 +114,7 @@ export function HomeDoors({doors}: {doors: Door[]}) {
               {/* Door titles never wrap ("Za / roditelje" splits the name);
                   a long title overflows instead. In the parents' right-aligned
                   block it overflows to the left, into the empty sky. */}
-              <Heading
-                level={2}
-                type="display-2"
-                weight="bold"
-                style={{whiteSpace: 'nowrap'}}
-              >
+              <Heading level={2} type="display-2" weight="bold" style={{ whiteSpace: 'nowrap' }}>
                 {d.title}
               </Heading>
               {/* Over the art, the running text stays in the illustration's
@@ -126,12 +122,12 @@ export function HomeDoors({doors}: {doors: Door[]}) {
               <VStack
                 gap={3}
                 maxWidth="var(--door-text-max)"
-                style={{alignItems: 'var(--door-text-items)'}}
+                style={{ alignItems: 'var(--door-text-items)' }}
               >
                 {/* Short blurbs balance their lines: the theme's site-wide
                     "pretty" wins over the textWrap prop (a later CSS layer),
                     so this is set inline. */}
-                <Text style={{textWrap: 'balance'}}>{d.description}</Text>
+                <Text style={{ textWrap: 'balance' }}>{d.description}</Text>
                 <HStack gap={2} vAlign="center">
                   <Text weight="semibold">{d.action}</Text>
                   <Icon icon={ArrowRightIcon} />

@@ -1,5 +1,5 @@
-import {HStack} from '@astryxdesign/core/HStack';
-import {Button} from '@astryxdesign/core/Button';
+import { Button } from '@astryxdesign/core/Button';
+import { HStack } from '@astryxdesign/core/HStack';
 
 /**
  * The way to each part of a long page, under its title: one link per
@@ -12,7 +12,7 @@ export function JumpLinks({
 }: {
   label: string;
   /** `id` is the section's id, without the #. */
-  links: {id: string; label: string}[];
+  links: { id: string; label: string }[];
 }) {
   return (
     <HStack as="nav" aria-label={label} gap={2} wrap="wrap">

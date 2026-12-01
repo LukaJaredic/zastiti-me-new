@@ -1,5 +1,6 @@
-import type {Locale} from '@/lib/i18n';
-import type {Block} from './article';
+import type { Locale } from '@/lib/i18n';
+
+import type { Block } from './article';
 
 /**
  * What the organisation did (Aktivnosti), newest first. Each entry has its
@@ -12,7 +13,6 @@ import type {Block} from './article';
  */
 
 type Localized = Record<Locale, string>;
-
 
 export type Activity = {
   slug: string;
@@ -28,7 +28,7 @@ export type Activity = {
    * Optional: without one the list shows a plain paper slip and the page
    * goes straight to the text.
    */
-  image?: {src: string; width: number; height: number; alt: Localized};
+  image?: { src: string; width: number; height: number; alt: Localized };
   demo?: boolean;
 };
 
@@ -65,7 +65,7 @@ export const activities: Activity[] = [
           type: 'p',
           text: 'Učenici su u malim grupama osmišljavali odgovore na situacije koje su im poznate, od ružnih komentara do lažnih profila.',
         },
-        {type: 'h2', text: 'Šta smo naučili'},
+        { type: 'h2', text: 'Šta smo naučili' },
         {
           type: 'ul',
           items: [
@@ -84,7 +84,7 @@ export const activities: Activity[] = [
           type: 'p',
           text: 'In small groups, the students worked out answers to situations they know, from nasty comments to fake profiles.',
         },
-        {type: 'h2', text: 'What we learned'},
+        { type: 'h2', text: 'What we learned' },
         {
           type: 'ul',
           items: [

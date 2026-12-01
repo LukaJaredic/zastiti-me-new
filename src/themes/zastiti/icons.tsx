@@ -6,14 +6,12 @@
  * Weight: "regular" at md/lg, "bold" at sm/xsm so small glyphs stay legible.
  */
 
-import React, {type ComponentType} from 'react';
-import type {IconEntry, IconName, IconRequest} from '@astryxdesign/core/Icon';
-import type {IconProps as PhosphorProps} from '@phosphor-icons/react';
+import type { IconEntry, IconName, IconRequest } from '@astryxdesign/core/Icon';
 import {
   ArrowDownIcon,
+  ArrowsDownUpIcon,
   ArrowSquareOutIcon,
   ArrowUpIcon,
-  ArrowsDownUpIcon,
   CalendarBlankIcon,
   CaretDoubleLeftIcon,
   CaretDoubleRightIcon,
@@ -39,16 +37,14 @@ import {
   WrenchIcon,
   XCircleIcon,
   XIcon,
+  type IconProps as PhosphorProps,
 } from '@phosphor-icons/react';
+import React, { type ComponentType } from 'react';
 
 function glyph(Glyph: ComponentType<PhosphorProps>): IconEntry {
-  return function PhosphorGlyph({size}: IconRequest) {
+  return function PhosphorGlyph({ size }: IconRequest) {
     return (
-      <Glyph
-        size="1em"
-        weight={size === 'sm' || size === 'xsm' ? 'bold' : 'regular'}
-        aria-hidden
-      />
+      <Glyph size="1em" weight={size === 'sm' || size === 'xsm' ? 'bold' : 'regular'} aria-hidden />
     );
   };
 }

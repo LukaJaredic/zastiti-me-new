@@ -9,7 +9,9 @@
     "prebuild": "npm run themes",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astryxdesign/core": "0.7.15",
@@ -22,12 +24,14 @@
   },
   "devDependencies": {
     "@astryxdesign/cli": "0.7.15",
+    "@ianvs/prettier-plugin-sort-imports": "4.7.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "prettier": "3.10.1",
     "typescript": "^5"
   },
   "allowScripts": {

@@ -1,17 +1,18 @@
 'use client';
 
-import {TranslateIcon, WarningCircleIcon} from '@phosphor-icons/react';
-import {TopNav} from '@astryxdesign/core/TopNav';
-import {VStack, HStack} from '@astryxdesign/core/Layout';
-import {Divider} from '@astryxdesign/core/Divider';
-import {SideNavItem} from '@astryxdesign/core/SideNav';
-import {Button} from '@astryxdesign/core/Button';
-import {Icon} from '@astryxdesign/core/Icon';
-import {Logo} from './Logo';
-import {ThemeToggle} from './ThemeToggle';
-import {SheetScroll, TopSheet} from './TopSheet';
-import {sheetState} from './sheetState';
-import {glyphOnEdge, underlineSeed} from './siteNav';
+import { Button } from '@astryxdesign/core/Button';
+import { Divider } from '@astryxdesign/core/Divider';
+import { Icon } from '@astryxdesign/core/Icon';
+import { HStack, VStack } from '@astryxdesign/core/Layout';
+import { SideNavItem } from '@astryxdesign/core/SideNav';
+import { TopNav } from '@astryxdesign/core/TopNav';
+import { TranslateIcon, WarningCircleIcon } from '@phosphor-icons/react';
+
+import { Logo } from './Logo';
+import { sheetState } from './sheetState';
+import { glyphOnEdge, underlineSeed } from './siteNav';
+import { ThemeToggle } from './ThemeToggle';
+import { SheetScroll, TopSheet } from './TopSheet';
 
 export type MobileMenuContent = {
   siteName: string;
@@ -54,7 +55,7 @@ export function MobileMenu({
   home: string;
   sosHref: string;
   languageHref: string;
-  links: {label: string; href: string; isCurrent: boolean}[];
+  links: { label: string; href: string; isCurrent: boolean }[];
   content: MobileMenuContent;
 }) {
   return (
@@ -69,7 +70,7 @@ export function MobileMenu({
         <>
           <TopNav
             label={content.siteName}
-            style={{flex: 'none'}}
+            style={{ flex: 'none' }}
             heading={<Logo name={content.siteName} href={home} onClick={close} />}
             endContent={
               // The same spacing as the header's phone bar (SiteHeader).
@@ -93,7 +94,7 @@ export function MobileMenu({
               </HStack>
             }
           />
-          <Divider variant="fold" style={{flex: 'none'}} />
+          <Divider variant="fold" style={{ flex: 'none' }} />
           <SheetScroll>
             <VStack
               as="nav"

@@ -63,7 +63,7 @@ These are the rules the code relies on. Breaking one needs a discussion and an u
 
 1. **Every page is static.** Pages render at build time from `content/`. No request-time data fetching and no `fetch` to external content APIs. The only dynamic code is form Server Actions. If a page shows up as dynamic in `next build` output, that's a bug. The one `fetch` in the browser is the search reading its own index, `/<locale>/search.json`, a file built with the site.
 2. **Content lives in `content/`, never in components.** Components take content as props or read it through `getDictionary()`. A string hard-coded in JSX is a bug, unless it is a brand name.
-3. **Both locales always have the same keys.** `Messages` is `typeof me.json`, and `en.json` must satisfy it, so a key missing from English fails `tsc`. An *extra* English key doesn't fail, so delete keys from both files together. Collections type every user-facing field as `{me: string; en: string}`.
+3. **Both locales always have the same keys.** `Messages` is `typeof me.json`, and `en.json` must satisfy it, so a key missing from English fails `tsc`. An _extra_ English key doesn't fail, so delete keys from both files together. Collections type every user-facing field as `{me: string; en: string}`.
 4. **Approved copy is used verbatim.** Copy from `old-site-reference/zastiti-me/messages/*.json` is approved by the client. Moving it is fine. Rewording it needs the client's OK. Sentence-casing title-cased headings is the one allowed edit (see the design system).
 5. **URLs stay compatible with the live site.** `/me/…` and `/en/…` with the existing Montenegrin slugs (`/sos`, `/roditelji`, `/djeca/video-vodici`, …). Removing or renaming a route needs a redirect in `next.config.ts`.
 6. **Report data never touches the browser's network tab beyond our own origin.** Forms post to Server Actions. Recipients, API keys and the email HTML are built server-side from env vars. No `NEXT_PUBLIC_*` secret, no client-side calls to email or ticket APIs. (The old site did all three. Don't port that code.)
@@ -118,11 +118,11 @@ Target WCAG 2.2 AA. The design system already guarantees contrast and focus ring
 
 ### Testing and checks
 
-Before every PR: `npm run lint`, `npx tsc --noEmit`, and `npm run build`. Check the build output: every route must be static (○), except routes that only host forms. Before merging layout changes, also check `npx astryx doctor`. Content-only PRs need a preview-deploy look in both locales.
+Format with `npm run format` (Prettier, `.prettierrc.json`: imports sorted into packages, `@/` and relative groups). Before every PR: `npm run format:check`, `npm run lint`, `npx tsc --noEmit`, and `npm run build`. Check the build output: every route must be static (○), except routes that only host forms. Before merging layout changes, also check `npx astryx doctor`. Content-only PRs need a preview-deploy look in both locales.
 
 ## How to…
 
-- **Change copy:** edit the key in `content/messages/me.json` *and* `en.json`. `tsc` fails if you only do one.
+- **Change copy:** edit the key in `content/messages/me.json` _and_ `en.json`. `tsc` fails if you only do one.
 - **Add an activity, guide or book:** append an item to the collection in `content/`, add its image under `public/images/<collection>/`, then build. The detail page appears automatically.
 - **Explain a term:** mark it by hand in the message, `[[digitalnog nasilja|digitalno-nasilje]]` (the words as they stand in the sentence, then the slug from `content/glossary.ts`), and render that text through `components/GlossedText.tsx`. The words get a dotted underline and open the definition in a popover. Mark a term once per page, the first time it appears in running text, never in headings, buttons or the report flow. A slug with no definition in the page's language stays plain text, so English texts stay unmarked until the client sends English definitions. The popover links to the term on the glossary page, `/sta-znaci` (`components/GlossaryBrowser.tsx`: search as you type, accents optional, a term reached by its anchor glows once), which exists, with its footer link, only in languages the glossary is complete in. When you add a page, scan its texts for glossary terms.
 - **Stress key words:** wrap them in the message, `Uvijek **pitaj roditelja ili staratelja** prije…`, and render that text through `components/GlossedText.tsx`: they become a `<strong>`, semibold in ink. Glossary marks work inside them. This is the only markdown the copy uses; search drops the asterisks
@@ -136,6 +136,7 @@ Before every PR: `npm run lint`, `npx tsc --noEmit`, and `npm run build`. Check 
 ## Status
 
 Built so far:
+
 - the Astryx setup, the `zastiti` theme with Phosphor icons, fonts and providers
 - locale routing: `[locale]` root segment, `proxy.ts`, `lib/i18n.ts` and typed dictionaries
 - `content/messages/`, copied verbatim from `old-site-reference/`
@@ -154,6 +155,7 @@ Built so far:
 - audience colours: `components/AudienceTheme.tsx` wraps the header and page in a nested Astryx theme by URL (`/roditelji` teal, `/djeca` sun, `/sos` coral; shared pages keep brand green). The three themes in `src/themes/zastiti-{roditelji,djeca,sos}/` extend `zastiti` and swap only the accent family
 
 Not built yet:
+
 - `content/` collections other than the team, the partners, the library's publications and videos and the (demo) activities
 - real guides and books for the library (the current ones are demo)
 - real activities (the current ones are demo), and the legal pages
@@ -164,6 +166,7 @@ Not built yet:
 - Montenegrin strings for Astryx's own labels ("Skip to content", "Open navigation"); they fall back to English
 
 Open decisions:
+
 - the email provider
 - whether to keep the Starko ticketing and chat widget
 - the hosting platform
@@ -172,5 +175,5 @@ Open decisions:
 ## Further reading
 
 - The Zaštiti.me design system (brand book, tokens and component guidelines). The link is in `AGENTS.md`.
-- [Bulletproof React](https://github.com/alan2207/bulletproof-react/tree/master/docs): project structure, components and error-handling guides for React apps. Most of it is aimed at bigger SPAs, but the *project-structure* and *project-standards* docs fit here.
+- [Bulletproof React](https://github.com/alan2207/bulletproof-react/tree/master/docs): project structure, components and error-handling guides for React apps. Most of it is aimed at bigger SPAs, but the _project-structure_ and _project-standards_ docs fit here.
 - [rust-analyzer's architecture.md](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md): the best-known example of this document's format.

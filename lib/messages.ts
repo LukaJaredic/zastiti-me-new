@@ -1,5 +1,6 @@
-import type {Locale} from './i18n';
 import type me from '@/content/messages/me.json';
+
+import type { Locale } from './i18n';
 
 /**
  * The shape every locale must match: Montenegrin is the source of truth.
@@ -9,10 +10,7 @@ export type Messages = typeof me;
 
 const messages: Record<Locale, () => Promise<Messages>> = {
   me: () => import('@/content/messages/me.json').then((m) => m.default),
-  en: () =>
-    import('@/content/messages/en.json').then(
-      (m) => m.default satisfies Messages,
-    ),
+  en: () => import('@/content/messages/en.json').then((m) => m.default satisfies Messages),
 };
 
 /**

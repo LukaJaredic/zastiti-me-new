@@ -1,23 +1,25 @@
-import type {Metadata} from 'next';
-import type {ReactNode} from 'react';
-import {DownloadSimpleIcon} from '@phosphor-icons/react/dist/ssr';
-import {Section} from '@astryxdesign/core/Section';
-import {VStack} from '@astryxdesign/core/VStack';
-import {HStack} from '@astryxdesign/core/HStack';
-import {Button} from '@astryxdesign/core/Button';
-import {Divider} from '@astryxdesign/core/Divider';
-import {Heading, Text} from '@astryxdesign/core/Text';
-import {SplitArt, SplitBelow, SplitText} from '@/components/Split';
-import {GlossedText} from '@/components/GlossedText';
-import {Illustration} from '@/components/Illustration';
-import {IconList} from '@/components/IconList';
-import {listGrid} from '@/components/listGrid';
-import {pageMetadata} from '@/lib/metadata';
-import {sections} from '@/lib/sections';
-import {getDictionary, getLocale} from '../dictionaries';
+import { Button } from '@astryxdesign/core/Button';
+import { Divider } from '@astryxdesign/core/Divider';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Section } from '@astryxdesign/core/Section';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { DownloadSimpleIcon } from '@phosphor-icons/react/dist/ssr';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+
+import { GlossedText } from '@/components/GlossedText';
+import { IconList } from '@/components/IconList';
+import { Illustration } from '@/components/Illustration';
+import { listGrid } from '@/components/listGrid';
+import { SplitArt, SplitBelow, SplitText } from '@/components/Split';
+import { pageMetadata } from '@/lib/metadata';
+import { sections } from '@/lib/sections';
+
+import { getDictionary, getLocale } from '../dictionaries';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const {metadata, components} = await getDictionary();
+  const { metadata, components } = await getDictionary();
   return pageMetadata({
     locale: await getLocale(),
     path: '/aplikacija',
@@ -30,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const icon = (name: string) => `/images/app/${name}.webp`;
 
 /** A paragraph of a row's text: body size (16px). */
-function Para({children}: {children: ReactNode}) {
+function Para({ children }: { children: ReactNode }) {
   return (
     <Text color="secondary" as="p">
       {children}
@@ -42,7 +44,7 @@ function Para({children}: {children: ReactNode}) {
  * A note under a row, below a fold in the paper, across both columns: the
  * smaller size (13px), the text as wide as the row.
  */
-function FinePrint({children}: {children: ReactNode}) {
+function FinePrint({ children }: { children: ReactNode }) {
   return (
     <SplitBelow>
       <VStack gap={5} paddingBlockStart={8}>
@@ -65,8 +67,8 @@ function FinePrint({children}: {children: ReactNode}) {
  */
 export default async function AppPage() {
   const locale = await getLocale();
-  const {app} = await getDictionary();
-  const {purpose, detects, shows, warns, stats, sos, privacy, install, close} = app;
+  const { app } = await getDictionary();
+  const { purpose, detects, shows, warns, stats, sos, privacy, install, close } = app;
 
   return (
     <VStack as="article">
@@ -109,10 +111,10 @@ export default async function AppPage() {
         <SplitArt>
           <IconList
             items={[
-              {icon: icon('platforma-mreze'), ...purpose.social},
-              {icon: icon('platforma-poruke'), ...purpose.messaging},
-              {icon: icon('platforma-email'), ...purpose.email},
-              {icon: icon('platforma-igre'), ...purpose.games},
+              { icon: icon('platforma-mreze'), ...purpose.social },
+              { icon: icon('platforma-poruke'), ...purpose.messaging },
+              { icon: icon('platforma-email'), ...purpose.email },
+              { icon: icon('platforma-igre'), ...purpose.games },
             ]}
           />
         </SplitArt>
@@ -126,10 +128,10 @@ export default async function AppPage() {
         <SplitArt>
           <IconList
             items={[
-              {icon: icon('rizik-grooming'), ...detects.grooming},
-              {icon: icon('rizik-seksting'), ...detects.sexting},
-              {icon: icon('rizik-nasilje'), ...detects.abuse},
-              {icon: icon('rizik-drugo'), ...detects.other},
+              { icon: icon('rizik-grooming'), ...detects.grooming },
+              { icon: icon('rizik-seksting'), ...detects.sexting },
+              { icon: icon('rizik-nasilje'), ...detects.abuse },
+              { icon: icon('rizik-drugo'), ...detects.other },
             ]}
           />
         </SplitArt>
@@ -161,9 +163,9 @@ export default async function AppPage() {
         <SplitArt>
           <IconList
             items={[
-              {icon: icon('statistika-telefon'), title: stats.phoneTime},
-              {icon: icon('statistika-aplikacije'), title: stats.appTime},
-              {icon: icon('statistika-poruke'), title: stats.messages},
+              { icon: icon('statistika-telefon'), title: stats.phoneTime },
+              { icon: icon('statistika-aplikacije'), title: stats.appTime },
+              { icon: icon('statistika-poruke'), title: stats.messages },
             ]}
           />
         </SplitArt>
@@ -181,9 +183,9 @@ export default async function AppPage() {
           <SplitArt>
             <IconList
               items={[
-                {icon: icon('sos-psiholog'), ...sos.psychologist},
-                {icon: icon('sos-forenzicar'), ...sos.forensics},
-                {icon: icon('sos-pravnik'), ...sos.lawyer},
+                { icon: icon('sos-psiholog'), ...sos.psychologist },
+                { icon: icon('sos-forenzicar'), ...sos.forensics },
+                { icon: icon('sos-pravnik'), ...sos.lawyer },
               ]}
             />
           </SplitArt>
@@ -197,7 +199,7 @@ export default async function AppPage() {
           <Para>{privacy.intro}</Para>
         </SplitText>
         <SplitArt>
-          <VStack as="ul" gap={8} style={{listStyle: 'none', margin: 0, padding: 0}}>
+          <VStack as="ul" gap={8} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {[privacy.encrypted, privacy.automated, privacy.deleted].map((item) => (
               <VStack as="li" key={item.title} gap={1}>
                 <Heading level={3}>{item.title}</Heading>
@@ -227,10 +229,8 @@ export default async function AppPage() {
                 <VStack as="dt">
                   <Text type="supporting">{device.label}</Text>
                 </VStack>
-                <VStack as="dd" style={{margin: 0}}>
-                  <Text weight="semibold">
-                    {device.value}
-                  </Text>
+                <VStack as="dd" style={{ margin: 0 }}>
+                  <Text weight="semibold">{device.value}</Text>
                 </VStack>
               </VStack>
             ))}

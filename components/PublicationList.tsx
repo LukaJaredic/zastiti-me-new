@@ -1,11 +1,11 @@
-import type {ReactNode} from 'react';
+import { Card } from '@astryxdesign/core/Card';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/VStack';
+import { ArrowUpRightIcon, BookOpenTextIcon } from '@phosphor-icons/react/dist/ssr';
 import Image from 'next/image';
-import {ArrowUpRightIcon, BookOpenTextIcon} from '@phosphor-icons/react/dist/ssr';
-import {Card} from '@astryxdesign/core/Card';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
-import {HStack} from '@astryxdesign/core/HStack';
-import {VStack} from '@astryxdesign/core/VStack';
-import {Text} from '@astryxdesign/core/Text';
+import type { ReactNode } from 'react';
 
 export type PublicationRow = {
   slug: string;
@@ -13,7 +13,7 @@ export type PublicationRow = {
   /** "Author · publisher, year", or the publisher alone */
   byline: string;
   description?: string;
-  cover?: {src: string; width: number; height: number};
+  cover?: { src: string; width: number; height: number };
   file?: string;
 };
 
@@ -31,13 +31,17 @@ const coverSize = {
  * sits whole on the slip instead. Either way it is decoration: the title
  * beside it says the same.
  */
-function Cover({cover}: {cover?: PublicationRow['cover']}) {
+function Cover({ cover }: { cover?: PublicationRow['cover'] }) {
   if (cover && cover.width > cover.height) {
     return (
       <VStack
         aria-hidden
         vAlign="center"
-        style={{...coverSize, backgroundColor: 'var(--color-background-muted)', overflow: 'hidden'}}
+        style={{
+          ...coverSize,
+          backgroundColor: 'var(--color-background-muted)',
+          overflow: 'hidden',
+        }}
       >
         <Image
           src={cover.src}
@@ -45,7 +49,7 @@ function Cover({cover}: {cover?: PublicationRow['cover']}) {
           width={cover.width}
           height={cover.height}
           sizes="72px"
-          style={{width: '100%', height: 'auto', boxShadow: 'var(--shadow-low)'}}
+          style={{ width: '100%', height: 'auto', boxShadow: 'var(--shadow-low)' }}
         />
       </VStack>
     );
@@ -58,7 +62,7 @@ function Cover({cover}: {cover?: PublicationRow['cover']}) {
         width={cover.width}
         height={cover.height}
         sizes="72px"
-        style={{...coverSize, objectFit: 'cover', boxShadow: 'var(--shadow-low)'}}
+        style={{ ...coverSize, objectFit: 'cover', boxShadow: 'var(--shadow-low)' }}
       />
     );
   }
@@ -78,15 +82,15 @@ function Cover({cover}: {cover?: PublicationRow['cover']}) {
   );
 }
 
-function RowBody({item, action}: {item: PublicationRow; action?: ReactNode}) {
+function RowBody({ item, action }: { item: PublicationRow; action?: ReactNode }) {
   return (
     <HStack gap={5} vAlign="start" width="100%">
       <Cover cover={item.cover} />
       {/* The action sits beside the text while there's room (at least 12rem
           of text), and wraps under it on a narrow row. */}
-      <HStack gap={3} wrap="wrap" vAlign="start" style={{flex: '1 1 auto', minWidth: 0}}>
-        <VStack gap={1} style={{flex: '1 1 12rem', minWidth: 0}}>
-          <Text type="large" weight="semibold" style={{color: 'inherit'}}>
+      <HStack gap={3} wrap="wrap" vAlign="start" style={{ flex: '1 1 auto', minWidth: 0 }}>
+        <VStack gap={1} style={{ flex: '1 1 12rem', minWidth: 0 }}>
+          <Text type="large" weight="semibold" style={{ color: 'inherit' }}>
             {item.title}
           </Text>
           <Text type="supporting">{item.byline}</Text>
@@ -111,10 +115,16 @@ function RowBody({item, action}: {item: PublicationRow; action?: ReactNode}) {
  * an arrow that says it leaves the page); one without is a plain row until
  * its file arrives.
  */
-export function PublicationList({items, readLabel}: {items: PublicationRow[]; readLabel: string}) {
+export function PublicationList({
+  items,
+  readLabel,
+}: {
+  items: PublicationRow[];
+  readLabel: string;
+}) {
   return (
     <Card variant="sheet-rows" padding={0}>
-      <VStack as="ul" style={{margin: '-1px 0 0 0'}}>
+      <VStack as="ul" style={{ margin: '-1px 0 0 0' }}>
         {items.map((item) => (
           <VStack as="li" key={item.slug} id={item.slug}>
             {item.file ? (
@@ -128,8 +138,12 @@ export function PublicationList({items, readLabel}: {items: PublicationRow[]; re
                 <RowBody
                   item={item}
                   action={
-                    <HStack gap={2} vAlign="center" style={{flex: 'none', color: 'var(--color-text-accent)'}}>
-                      <Text weight="semibold" style={{color: 'inherit'}}>
+                    <HStack
+                      gap={2}
+                      vAlign="center"
+                      style={{ flex: 'none', color: 'var(--color-text-accent)' }}
+                    >
+                      <Text weight="semibold" style={{ color: 'inherit' }}>
                         {readLabel}
                       </Text>
                       <ArrowUpRightIcon aria-hidden size="1.25em" />
@@ -138,10 +152,7 @@ export function PublicationList({items, readLabel}: {items: PublicationRow[]; re
                 />
               </ClickableCard>
             ) : (
-              <HStack
-                padding={5}
-                style={{boxShadow: 'inset 0 1px 0 var(--color-border)'}}
-              >
+              <HStack padding={5} style={{ boxShadow: 'inset 0 1px 0 var(--color-border)' }}>
                 <RowBody item={item} />
               </HStack>
             )}

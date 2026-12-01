@@ -126,46 +126,81 @@
     }
   },
   "parents": {
-    "hero-title": "Zaštita Djece na Internetu",
+    "hero-title": "Savjeti i alati za roditelje i staratelje",
     "hero-image-alt": "Majka i sin sjede na kauču i zajedno gledaju u telefon",
-    "hero-subtitle": "Savjeti i alati za roditelje u borbi protiv [[digitalnog nasilja|digitalno-nasilje]]",
     "key-advice-title": "Ključni Savjeti",
-    "advice1-title": "Ne shvatajte digitalno nasilje olako",
-    "advice1-item1": "Problem na mreži nijesu **\"dječija posla\"** već problem koji zahtijeva uključivanje cijele porodice",
-    "advice1-item2-intro": "Edukujte se o platformama:",
-    "platform": {
-      "Snapchat": "Snapchat",
-      "Facebook": "Facebook",
-      "Instagram": "Instagram",
-      "Twitter": "Twitter"
-    },
-    "advice1-item3": "**Držite računare** u zajedničkim prostorima, ne u dječijim sobama",
-    "advice2-title": "Kontrola uređaja i naloga",
-    "advice2-item1": "Postavite **vremenska ograničenja** uz objašnjenje razloga i razgovor o pravilima sigurnosti",
-    "advice2-item2": "**Redovni razgovori** o konkretnim problemima na mreži",
-    "advice2-item3": "**Sačuvajte sve dokaze** ([[screenshots|screenshot]], poruke, profile) za eventualne prijave",
-    "advice2-item4": "Podučite djecu da **ne reaguju** na prijetnje, ali da nikad ne brišu poruke",
-    "advice3-title": "Podrška djetetu žrtvi",
-    "advice3-item1": "**Nikako ne krivite dijete** - ponovite im da nisu krivi što su žrtve",
-    "advice3-item2": "Izbjegavajte **prijetnje oduzimanjem uređaja** koje mogu dovesti do skrivanja problema",
-    "advice3-item3": "**Saradnja sa školom** - obavijestite učitelje i nastavnike o situaciji",
-    "advice3-item4": "Zapamtite - **emotivna bol je stvarna** i može imati dugotrajne posljedice",
+    "advice": [
+      {
+        "title": "Praktični savjeti",
+        "points": [
+          "Napravite **poseban nalog** za dijete",
+          "Aktivirajte **roditeljsku zaštitu** na uređaju ili preko aplikacija",
+          "Postavite početnu stranicu i **pretraživače prilagođene djeci**",
+          "**Podesite privatnost** na društvenim mrežama i u igricama",
+          "Dogovorite **vrijeme korišćenja** i redovne pauze",
+          "**Razgovarajte o rizicima**, problemima u komunikaciji na mreži i lažnim vijestima",
+          "Ohrabrite dijete **da se javi** čim naiđe na bilo kakav problem",
+          "**Budite uzor** – pokažite zdrav odnos prema internetu"
+        ]
+      },
+      {
+        "title": "Ne shvatajte digitalno nasilje olako",
+        "points": [
+          "Problem na mreži nijesu **\"dječija posla\"** već problem koji zahtijeva uključivanje cijele porodice",
+          "**Držite računare** u zajedničkim prostorima, ne u dječijim sobama",
+          "Upozorite djecu da **ne budu saučesnici** u prosljeđivanju poruka sumnjivog ili uvredljivog sadržaja",
+          "**Redovno razgovarajte** o konkretnim problemima na mreži"
+        ]
+      },
+      {
+        "title": "Kontrola uređaja i naloga",
+        "points": [
+          "Postavite **vremenska ograničenja** uz objašnjenje razloga i razgovor o pravilima sigurnosti",
+          "**Sačuvajte sve dokaze** ([[screenshots|screenshot]], poruke, profile) za eventualne prijave",
+          "Podučite djecu da **ne reaguju** na prijetnje, ali da nikad ne brišu poruke",
+          "Edukujte se o platformama: **Snapchat, Facebook, Instagram, Twitter**"
+        ]
+      },
+      {
+        "title": "Podrška djetetu žrtvi",
+        "points": [
+          "**Nikako ne krivite dijete** - ponovite im da nisu krivi što su žrtve",
+          "Izbjegavajte **prijetnje oduzimanjem uređaja** koje mogu dovesti do skrivanja problema",
+          "**Saradnja sa školom** - obavijestite učitelje i nastavnike o situaciji",
+          "Zapamtite - **emotivna bol je stvarna** i može imati dugotrajne posljedice",
+          "**Ne brišite sadržaj** koji može poslužiti kao dokaz digitalnog nasilja"
+        ]
+      }
+    ],
     "emergency-title": "Hitne Situacije",
-    "emergency-description": "Ukoliko postoje **prijetnje fizičkim nasiljem** ili nasilje eskalira:",
-    "emergency-item1": "Kontaktirajte policiju",
-    "emergency-item2": "Prijavite na Zaštiti.me",
-    "emergency-item3": "Zatražite psihološku pomoć",
-    "emergency-item4": "Obavijestite školske službe",
+    "emergency-description": "Ukoliko postoje **prijetnje fizičkim nasiljem** ili nasilje eskalira, kontaktirajte:",
+    "emergency-contacts": {
+      "phoneLabel": "Telefon",
+      "emailLabel": "E-mail",
+      "police": {
+        "name": "Policija",
+        "phone": "112"
+      },
+      "cirt": {
+        "name": "CIRT.ME",
+        "href": "https://www.gov.me/cirt",
+        "phone": "+382 20 247 863",
+        "email": "kontakt@cirt.me"
+      },
+      "team": {
+        "name": "Zaštiti.me"
+      },
+      "school": {
+        "name": "Školske službe"
+      }
+    },
     "emergency-button": "Hitna Prijava",
     "resources-tech-title": "Tehnička Upustva",
     "resources-tech-desc": "Vodiči za postavljanje parental kontrola i **sigurnosnih postavki**",
     "resources-legal-title": "Pravni Savjeti",
     "resources-legal-desc": "Vaša prava i **zakonske odredbe** protiv cyber nasilja",
     "resources-psych-title": "Psihološka Podrška",
-    "resources-psych-desc": "Savjeti za **emocionalnu podršku** djeci žrtvama",
-    "source-label": "Izvor:",
-    "source-href": "https://cuvamte.gov.rs/sr/vest/18-prakticnih-saveta-za-roditelje-i-decu-kako-zaustaviti-digitalno-nasilje/3777.php",
-    "source-link": "Ministarstvo za IT i telekomunikacije"
+    "resources-psych-desc": "Savjeti za **emocionalnu podršku** djeci žrtvama"
   },
   "contact": {
     "heroTitle": "Kontaktirajte nas",

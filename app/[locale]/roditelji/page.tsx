@@ -16,7 +16,7 @@ import type { ReactNode } from 'react';
 import { AdviceList } from '@/components/AdviceList';
 import { DoorPicture } from '@/components/DoorPicture';
 import { GlossedText } from '@/components/GlossedText';
-import { IconList } from '@/components/IconList';
+import { IconList, type IconItem } from '@/components/IconList';
 import { Illustration } from '@/components/Illustration';
 import { JumpLinks } from '@/components/JumpLinks';
 import {
@@ -66,37 +66,52 @@ export default async function ParentsPage() {
   const emergencyTitle = sentenceCase(parents['emergency-title']);
   const adviceTitle = sentenceCase(parents['key-advice-title']);
 
-  const advice: { title: string; points: ReactNode[] }[] = [
+  const advice: { title: string; points: ReactNode[] }[] = parents.advice.map((group) => ({
+    title: group.title,
+    points: group.points.map((point, i) => <GlossedText key={i} locale={locale} text={point} />),
+  }));
+
+  // Who to call when it escalates: a name, a link where there is one, and
+  // the number or address under it.
+  const contacts = parents['emergency-contacts'];
+  const { cirt } = contacts;
+  const tel = (phone: string) => `tel:${phone.replace(/\s/g, '')}`;
+  const emergency: IconItem[] = [
     {
-      title: parents['advice1-title'],
-      points: [
-        <GlossedText key="1" locale={locale} text={parents['advice1-item1']} />,
-        <GlossedText
-          key="2"
-          locale={locale}
-          text={`${parents['advice1-item2-intro']} **${Object.values(parents.platform).join(', ')}**`}
-        />,
-        <GlossedText key="3" locale={locale} text={parents['advice1-item3']} />,
+      icon: '/images/parents/korak-1.webp',
+      title: contacts.police.name,
+      details: [
+        <>
+          {contacts.phoneLabel}:{' '}
+          <Link href={tel(contacts.police.phone)}>{contacts.police.phone}</Link>
+        </>,
       ],
     },
     {
-      title: parents['advice2-title'],
-      points: [
-        <GlossedText key="1" locale={locale} text={parents['advice2-item1']} />,
-        <GlossedText key="2" locale={locale} text={parents['advice2-item2']} />,
-        <GlossedText key="3" locale={locale} text={parents['advice2-item3']} />,
-        <GlossedText key="4" locale={locale} text={parents['advice2-item4']} />,
+      icon: '/images/parents/korak-2.webp',
+      title: (
+        <Link href={cirt.href} target="_blank" rel="noopener noreferrer" weight="semibold">
+          {cirt.name}
+        </Link>
+      ),
+      details: [
+        <>
+          {contacts.phoneLabel}: <Link href={tel(cirt.phone)}>{cirt.phone}</Link>
+        </>,
+        <>
+          {contacts.emailLabel}: <Link href={`mailto:${cirt.email}`}>{cirt.email}</Link>
+        </>,
       ],
     },
     {
-      title: parents['advice3-title'],
-      points: [
-        <GlossedText key="1" locale={locale} text={parents['advice3-item1']} />,
-        <GlossedText key="2" locale={locale} text={parents['advice3-item2']} />,
-        <GlossedText key="3" locale={locale} text={parents['advice3-item3']} />,
-        <GlossedText key="4" locale={locale} text={parents['advice3-item4']} />,
-      ],
+      icon: '/images/parents/korak-3.webp',
+      title: (
+        <Link href={`/${locale}${sosPath}`} weight="semibold">
+          {contacts.team.name}
+        </Link>
+      ),
     },
+    { icon: '/images/parents/korak-4.webp', title: contacts.school.name },
   ];
 
   return (
@@ -118,9 +133,6 @@ export default async function ParentsPage() {
               </Text>
             </HStack>
             <Heading level={1}>{sentenceCase(parents['hero-title'])}</Heading>
-            <Text color="secondary" as="p">
-              <GlossedText text={parents['hero-subtitle']} locale={locale} />
-            </Text>
             <VStack paddingBlockStart={2}>
               <JumpLinks
                 label={components.onThisPage}
@@ -162,15 +174,7 @@ export default async function ParentsPage() {
             </HStack>
           </SplitText>
           <SplitArt>
-            <IconList
-              ordered
-              items={[
-                parents['emergency-item1'],
-                parents['emergency-item2'],
-                parents['emergency-item3'],
-                parents['emergency-item4'],
-              ].map((title, i) => ({ icon: `/images/parents/korak-${i + 1}.webp`, title }))}
-            />
+            <IconList ordered items={emergency} />
           </SplitArt>
         </Section>
       </Section>
@@ -195,19 +199,13 @@ export default async function ParentsPage() {
           <SplitArt>
             <AdviceList points={group.points} />
           </SplitArt>
-          <SplitBelow>
-            <VStack gap={5} paddingBlockStart={10}>
-              <Divider variant="fold" />
-              {i === advice.length - 1 ? (
-                <Text type="supporting" as="p">
-                  {parents['source-label']}{' '}
-                  <Link href={parents['source-href']} target="_blank" rel="noopener noreferrer">
-                    {parents['source-link']}
-                  </Link>
-                </Text>
-              ) : null}
-            </VStack>
-          </SplitBelow>
+          {i < advice.length - 1 ? (
+            <SplitBelow>
+              <VStack paddingBlockStart={10}>
+                <Divider variant="fold" />
+              </VStack>
+            </SplitBelow>
+          ) : null}
         </Section>
       ))}
 

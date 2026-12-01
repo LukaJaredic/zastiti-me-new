@@ -59,34 +59,7 @@ function pages(locale: Locale, m: Messages): Page[] {
   const { tips, quiz } = m.components;
   const violence = m['digital-violence'];
   const networks = list(Object.values(violence.reportLinks).map((link) => link.name));
-  const advice = [
-    {
-      title: parents['advice1-title'],
-      points: [
-        parents['advice1-item1'],
-        all(parents['advice1-item2-intro'], list(Object.values(parents.platform))),
-        parents['advice1-item3'],
-      ],
-    },
-    {
-      title: parents['advice2-title'],
-      points: [
-        parents['advice2-item1'],
-        parents['advice2-item2'],
-        parents['advice2-item3'],
-        parents['advice2-item4'],
-      ],
-    },
-    {
-      title: parents['advice3-title'],
-      points: [
-        parents['advice3-item1'],
-        parents['advice3-item2'],
-        parents['advice3-item3'],
-        parents['advice3-item4'],
-      ],
-    },
-  ];
+  const advice = parents.advice;
 
   return [
     {
@@ -98,18 +71,17 @@ function pages(locale: Locale, m: Messages): Page[] {
     {
       path: '/roditelji',
       title: m.home.parentsTitle,
-      text: parents['hero-subtitle'],
+      text: metadata['parents-description'],
       more: keywords.parents,
       parts: [
         {
           id: sections.parents.emergency,
           title: sentenceCase(parents['emergency-title']),
-          text: list([
-            parents['emergency-item1'],
-            parents['emergency-item2'],
-            parents['emergency-item3'],
-            parents['emergency-item4'],
-          ]),
+          text: list(
+            (['police', 'cirt', 'team', 'school'] as const).map(
+              (who) => parents['emergency-contacts'][who].name,
+            ),
+          ),
           more: all(parents['emergency-description'], keywords.emergency),
         },
         {

@@ -347,46 +347,81 @@
     }
   },
   "parents": {
-    "hero-title": "Protecting Children Online",
+    "hero-title": "Tips and tools for parents and guardians",
     "hero-image-alt": "A mother and her son sit on a sofa, looking at a phone together",
-    "hero-subtitle": "Tips & tools for parents in the fight against digital abuse",
     "key-advice-title": "Key Advice",
-    "advice1-title": "Don’t take digital abuse lightly",
-    "advice1-item1": "The issue online isn’t \"kids’ stuff\" **“kids’ stuff”** but a problem requiring the whole family’s involvement",
-    "advice1-item2-intro": "Educate yourself about platforms:",
-    "platform": {
-      "Snapchat": "Snapchat",
-      "Facebook": "Facebook",
-      "Instagram": "Instagram",
-      "Twitter": "Twitter"
-    },
-    "advice1-item3": "**Keep computers** in shared spaces, not bedrooms",
-    "advice2-title": "Control devices & accounts",
-    "advice2-item1": "Set **time limits** with explanations and safety-rule discussions",
-    "advice2-item2": "**Regular conversations** about specific online issues",
-    "advice2-item3": "**Save all evidence** (screenshots, messages, profiles) for any reports",
-    "advice2-item4": "Teach children to **not respond** to threats, but never delete messages",
-    "advice3-title": "Support the child victim",
-    "advice3-item1": "**Never blame the child** - reassure them it’s not their fault",
-    "advice3-item2": "**Avoid threats of taking devices away** which may lead to hiding the problem",
-    "advice3-item3": "**Collaborate with the school** - inform teachers and staff about the situation",
-    "advice3-item4": "Remember - **emotional pain is real** and can have long-term effects",
+    "advice": [
+      {
+        "title": "Practical tips",
+        "points": [
+          "Create a **separate account** for your child",
+          "Turn on **parental controls** on the device or through apps",
+          "Set a child-friendly home page and **child-friendly search engines**",
+          "**Adjust privacy settings** on social networks and in games",
+          "Agree on **screen time** and regular breaks",
+          "**Talk about the risks**, about problems in online communication and about fake news",
+          "Encourage your child **to come to you** as soon as they run into any problem",
+          "**Be a role model** – show a healthy attitude towards the internet"
+        ]
+      },
+      {
+        "title": "Don’t take digital abuse lightly",
+        "points": [
+          "Online problems aren’t **“kids’ stuff”** but a problem requiring the whole family’s involvement",
+          "**Keep computers** in shared spaces, not bedrooms",
+          "Warn children **not to take part** in forwarding suspicious or offensive messages",
+          "**Talk regularly** about specific online problems"
+        ]
+      },
+      {
+        "title": "Control devices & accounts",
+        "points": [
+          "Set **time limits** with explanations and safety-rule discussions",
+          "**Save all evidence** (screenshots, messages, profiles) for any reports",
+          "Teach children to **not respond** to threats, but never delete messages",
+          "Educate yourself about platforms: **Snapchat, Facebook, Instagram, Twitter**"
+        ]
+      },
+      {
+        "title": "Support the child victim",
+        "points": [
+          "**Never blame the child** - reassure them it’s not their fault",
+          "**Avoid threats of taking devices away** which may lead to hiding the problem",
+          "**Collaborate with the school** - inform teachers and staff about the situation",
+          "Remember - **emotional pain is real** and can have long-term effects",
+          "**Don’t delete content** that could serve as evidence of digital violence"
+        ]
+      }
+    ],
     "emergency-title": "Emergency Situations",
-    "emergency-description": "If there are **threats of physical violence** or violence escalates:",
-    "emergency-item1": "Contact the police",
-    "emergency-item2": "Report on Protect.me",
-    "emergency-item3": "Seek psychological help",
-    "emergency-item4": "Notify school authorities",
+    "emergency-description": "If there are **threats of physical violence** or violence escalates, contact:",
+    "emergency-contacts": {
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "police": {
+        "name": "Police",
+        "phone": "112"
+      },
+      "cirt": {
+        "name": "CIRT.ME",
+        "href": "https://www.gov.me/cirt",
+        "phone": "+382 20 247 863",
+        "email": "kontakt@cirt.me"
+      },
+      "team": {
+        "name": "Protect.me"
+      },
+      "school": {
+        "name": "School staff"
+      }
+    },
     "emergency-button": "Emergency Report",
     "resources-tech-title": "Technical Guides",
     "resources-tech-desc": "Guides for setting up parental controls and **safety settings**",
     "resources-legal-title": "Legal Advice",
     "resources-legal-desc": "Your rights and **legal provisions** against cyberbullying",
     "resources-psych-title": "Psychological Support",
-    "resources-psych-desc": "Tips for **emotional support** for child victims",
-    "source-label": "Source:",
-    "source-href": "https://cuvamte.gov.rs/sr/vest/18-prakticnih-saveta-za-roditelje-i-decu-kako-zaustaviti-digitalno-nasilje/3777.php",
-    "source-link": "Ministry of IT & Telecommunications"
+    "resources-psych-desc": "Tips for **emotional support** for child victims"
   },
   "sos": {
     "hero-title": "Report Abuse",

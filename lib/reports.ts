@@ -116,6 +116,11 @@ export const reportLimits = {
   school: 150,
   files: 5,
   fileBytes: 10 * 1024 * 1024,
+  /**
+   * All pictures together. Resend takes a mail of at most 40 MB, and an
+   * attachment grows by a third on the way, so 25 MB leaves room.
+   */
+  totalBytes: 25 * 1024 * 1024,
   /** Pictures only: screenshots and photos. */
   fileTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'],
 } as const;
@@ -227,7 +232,13 @@ export async function validateReport(
   ) {
     errors.email = 'invalid';
   }
-  if (uploads.length > reportLimits.files || !uploads.every(isAllowedFile)) errors.files = 'limits';
+  if (
+    uploads.length > reportLimits.files ||
+    !uploads.every(isAllowedFile) ||
+    uploads.reduce((total, file) => total + file.size, 0) > reportLimits.totalBytes
+  ) {
+    errors.files = 'limits';
+  }
   // A report that names anyone (the reporter, the victim by name or school,
   // or whoever is doing it) is only taken with the confirmation ticked. An
   // age alone names nobody.

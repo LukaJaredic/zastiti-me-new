@@ -108,7 +108,12 @@ export type ReportFormMessages = {
 };
 
 /** What a report's pictures may be (lib/reports.ts, passed by the page). */
-export type ReportFileLimits = { files: number; fileBytes: number; fileTypes: readonly string[] };
+export type ReportFileLimits = {
+  files: number;
+  fileBytes: number;
+  totalBytes: number;
+  fileTypes: readonly string[];
+};
 
 /** A picked picture and the address of its preview in this browser. */
 type Picked = { file: File; preview: string | undefined };
@@ -279,6 +284,7 @@ function Fields({
 
   const filesFit =
     files.length <= limits.files &&
+    files.reduce((total, { file }) => total + file.size, 0) <= limits.totalBytes &&
     files.every(
       ({ file }) => limits.fileTypes.includes(file.type) && file.size <= limits.fileBytes,
     );

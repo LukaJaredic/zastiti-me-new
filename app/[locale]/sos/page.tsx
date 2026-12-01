@@ -64,6 +64,7 @@ export default async function ReportPage() {
             limits={{
               files: reportLimits.files,
               fileBytes: reportLimits.fileBytes,
+              totalBytes: reportLimits.totalBytes,
               fileTypes: reportLimits.fileTypes,
             }}
             messages={{

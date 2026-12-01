@@ -510,7 +510,7 @@
     },
     "fileUpload": {
       "label": "Attach files – screenshots, images (optional)",
-      "limits": "Up to 5 pictures, 10 MB each.",
+      "limits": "Up to 5 pictures, 10 MB each, 25 MB in all.",
       "remove": "Remove",
       "button": "Choose files"
     },

@@ -510,7 +510,7 @@
     },
     "fileUpload": {
       "label": "Priloži fajlove – screenshot, slike (opciono)",
-      "limits": "Najviše 5 slika, svaka do 10 MB.",
+      "limits": "Najviše 5 slika, svaka do 10 MB, ukupno do 25 MB.",
       "remove": "Ukloni",
       "button": "Izaberi fajlove"
     },

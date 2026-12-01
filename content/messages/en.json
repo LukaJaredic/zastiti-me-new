@@ -61,7 +61,7 @@
       },
       "faq3": {
         "question": "Who should I talk to if I’m a victim of online violence?",
-        "answer": "<p>The first step is trust: a parent, school psychologist, or counselor.</p><p>If you don’t want to talk to someone in your circle, contact <a href=\"https://www.gov.me/cirt/prijavi-incident\">Montenegro’s cyber incident response team</a> or <a href=\"/sos\">the Zaštiti.me team</a>.</p>"
+        "answer": "<p>The first step is trust: a parent, school psychologist, or counselor.</p><p>If you don’t want to talk to someone in your circle, contact <a href=\"https://www.gov.me/asb/prijavi-incident\">Montenegro’s cyber incident response team</a> or <a href=\"/sos\">the Zaštiti.me team</a>.</p>"
       },
       "faq4": {
         "question": "I’m experiencing violence but I’m afraid to talk to my parents. How do I start the conversation?",
@@ -77,7 +77,7 @@
       },
       "faq7": {
         "question": "How do I prevent someone from misusing my personal data online?",
-        "answer": "<p>Think carefully before sharing information like your address or phone number.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Set your account privacy so only approved followers can message or comment.</li><li>Report and remove harmful comments or photos.</li><li>Block people who misuse your data.</li><li>Hide or delete posts that contain sensitive information.</li></ul><p>Remember: anything you post may remain permanently accessible to search engines.</p><p>More on protecting your digital data: <a href=\"https://www.gov.me/cirt/biblioteka\">the CIRT library</a>.</p>"
+        "answer": "<p>Think carefully before sharing information like your address or phone number.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Set your account privacy so only approved followers can message or comment.</li><li>Report and remove harmful comments or photos.</li><li>Block people who misuse your data.</li><li>Hide or delete posts that contain sensitive information.</li></ul><p>Remember: anything you post may remain permanently accessible to search engines.</p><p>More on protecting your digital data: <a href=\"https://www.gov.me/asb/biblioteka\">the CIRT library</a>.</p>"
       },
       "faq8": {
         "question": "Is there a punishment for digital violence?",

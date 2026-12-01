@@ -61,7 +61,7 @@
       },
       "faq3": {
         "question": "Sa kim bi trebalo da razgovaram ako sam žrtva nasilja na internetu?",
-        "answer": "<p>Prvi korak je povjerenje: roditelj, školski psiholog ili pedagog.</p><p>Ako ne želiš razgovor sa ljudima iz svog okruženja, kontaktiraj <a href=\"https://www.gov.me/cirt/prijavi-incident\">tim za odgovor na sajber incidente u Crnoj Gori</a> ili <a href=\"/sos\">tim Zaštiti.me</a>.</p>"
+        "answer": "<p>Prvi korak je povjerenje: roditelj, školski psiholog ili pedagog.</p><p>Ako ne želiš razgovor sa ljudima iz svog okruženja, kontaktiraj <a href=\"https://www.gov.me/asb/prijavi-incident\">tim za odgovor na sajber incidente u Crnoj Gori</a> ili <a href=\"/sos\">tim Zaštiti.me</a>.</p>"
       },
       "faq4": {
         "question": "Doživljavam nasilje, ali se bojim da pričam s roditeljima. Kako da započnem razgovor?",
@@ -77,7 +77,7 @@
       },
       "faq7": {
         "question": "Kako da spriječim da neko zloupotrijebi moje lične podatke na internetu?",
-        "answer": "<p>Pažljivo razmisli prije nego što podijeliš informacije kao što su adresa ili broj telefona.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Podesi privatnost naloga tako da samo provjereni pratioci mogu slati poruke ili komentarisati.</li><li>Prijavi i ukloni štetne komentare ili fotografije.</li><li>Blokiraj osobe koje zloupotrebljavaju tvoje podatke.</li><li>Sakrij ili izbriši postove koji sadrže osjetljive informacije.</li></ul><p>Zapamti, sve što postaviš može ostati trajno dostupno internet pretraživačima.</p><p>Više o zaštiti digitalnih podataka: <a href=\"https://www.gov.me/cirt/biblioteka\">biblioteka CIRT-a</a>.</p>"
+        "answer": "<p>Pažljivo razmisli prije nego što podijeliš informacije kao što su adresa ili broj telefona.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Podesi privatnost naloga tako da samo provjereni pratioci mogu slati poruke ili komentarisati.</li><li>Prijavi i ukloni štetne komentare ili fotografije.</li><li>Blokiraj osobe koje zloupotrebljavaju tvoje podatke.</li><li>Sakrij ili izbriši postove koji sadrže osjetljive informacije.</li></ul><p>Zapamti, sve što postaviš može ostati trajno dostupno internet pretraživačima.</p><p>Više o zaštiti digitalnih podataka: <a href=\"https://www.gov.me/asb/biblioteka\">biblioteka CIRT-a</a>.</p>"
       },
       "faq8": {
         "question": "Da li postoji kazna za digitalno nasilje?",

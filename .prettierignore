@@ -1,0 +1,12 @@
+# Everything in .gitignore is skipped too (Prettier reads it).
+
+package-lock.json
+
+# Written by Astryx (`astryx theme add` / `astryx theme build`), committed as generated.
+src/astryx-themes.ts
+src/themes/*/*.doc.mjs
+
+# Their blocks are written by Astryx and `next dev`, which rewrite them as they were.
+AGENTS.md
+GEMINI.md
+CLAUDE.md

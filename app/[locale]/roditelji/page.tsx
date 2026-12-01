@@ -4,11 +4,7 @@ import { HStack } from '@astryxdesign/core/HStack';
 import { Section } from '@astryxdesign/core/Section';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
-import {
-  ArrowRightIcon,
-  BookOpenTextIcon,
-  WarningCircleIcon,
-} from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, BookOpenTextIcon } from '@phosphor-icons/react/dist/ssr';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
@@ -58,7 +54,7 @@ const shelf = siteSections.library;
 export default async function ParentsPage() {
   const locale = await getLocale();
   const dictionary = await getDictionary();
-  const { parents, home, app, components, library, rest } = dictionary;
+  const { parents, home, app, components, library, rest, contact } = dictionary;
   const libraryTitle = sentenceCase(library.heading);
   const report = dictionary['digital-violence'];
 
@@ -73,14 +69,20 @@ export default async function ParentsPage() {
   // Whom to contact when it escalates, in the client's order.
   const contacts = parents['emergency-contacts'];
   const emergency: Contact[] = [
-    { name: contacts.police.name, phone: contacts.police.phone },
+    { name: contacts.police.name, href: contacts.police.href, phone: contacts.police.phone },
     {
       name: contacts.cirt.name,
       href: contacts.cirt.href,
       phone: contacts.cirt.phone,
       email: contacts.cirt.email,
     },
-    { name: contacts.team.name, href: `/${locale}${sosPath}` },
+    // Our own phone and email, as the contact page has them.
+    {
+      name: contacts.team.name,
+      href: `/${locale}${sosPath}`,
+      phone: contact.phoneValueFormatted,
+      email: contact.emailValue,
+    },
     { name: contacts.school.name },
   ];
 
@@ -133,15 +135,6 @@ export default async function ParentsPage() {
             <Text color="secondary" as="p">
               <GlossedText text={parents['emergency-description']} locale={locale} />
             </Text>
-            <HStack paddingBlockStart={2}>
-              <Button
-                variant="sos"
-                size="lg"
-                href={`/${locale}${sosPath}`}
-                label={sentenceCase(parents['emergency-button'])}
-                icon={<WarningCircleIcon aria-hidden size="1.25em" />}
-              />
-            </HStack>
           </SplitText>
           <SplitArt>
             <ContactList

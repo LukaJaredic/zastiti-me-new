@@ -400,6 +400,7 @@
       "emailLabel": "Email",
       "police": {
         "name": "Police",
+        "href": "https://www.gov.me/mup",
         "phone": "112"
       },
       "cirt": {
@@ -415,7 +416,6 @@
         "name": "School staff"
       }
     },
-    "emergency-button": "Emergency Report",
     "resources-tech-title": "Technical Guides",
     "resources-tech-desc": "Guides for setting up parental controls and **safety settings**",
     "resources-legal-title": "Legal Advice",

@@ -27,6 +27,16 @@ Podaci koje sajt prikazuje, a koje klijent treba da potvrdi. Kad se stavka potvr
   - Pitanje: da li je broj i dalje ispravan?
 - [ ] **Naziv "CIRT.ME"** u listi kontakata. Stranice CIRT-a sada pripadaju Agenciji za sajber bezbjednost, a stranica za prijavu tim i dalje zove "CIRT ME".
   - Pitanje: da li ostaje "CIRT.ME" ili da pišemo naziv Agencije?
+- [ ] **Broj policije 112** u listi kontakata.
+  - Odakle je: iz korekcija klijenta ("Policija (telefon: 112)").
+  - Šta smo provjerili: 112 je opšti broj za hitne slučajeve; policija ima svoj broj, 122 (isto pitanje stoji i za stranicu "Prijavi nasilje").
+  - Pitanje: ostaje 112, ide 122, ili oba?
+- [ ] **Sajt policije** `https://www.gov.me/mup`, na koji vodi naslov "Policija".
+  - Odakle je: dodali smo ga mi. Stari sajtovi policije (`upravapolicije.com`, `up.gov.me`, `mup.gov.me`) više ne rade, a `policija.me` je prazan. Uprava policije sada je dio stranice Ministarstva unutrašnjih poslova na `gov.me`.
+  - Pitanje: da li je to prava adresa ili postoji bolja?
+- [ ] **E-pošta policije.** Na zvaničnim stranicama nema opšte adrese, samo lične adrese zaposlenih, pa policija u listi nema e-poštu.
+  - Pitanje: da li postoji opšta adresa koju možemo navesti?
+- [ ] **Zaštiti.me u listi kontakata** pored linka na obrazac za prijavu prikazuje i telefon +382 20 198 33 i e-poštu nvu.zastiti.me@gmail.com, kao stranica "Kontakt". Kad se ti podaci promijene (vidi tabelu ispod), mijenjaju se i ovdje.
 
 ## Podaci na stranici "Kontakt"
 

@@ -179,6 +179,7 @@
       "emailLabel": "E-mail",
       "police": {
         "name": "Policija",
+        "href": "https://www.gov.me/mup",
         "phone": "112"
       },
       "cirt": {
@@ -194,7 +195,6 @@
         "name": "Školske službe"
       }
     },
-    "emergency-button": "Hitna Prijava",
     "resources-tech-title": "Tehnička Upustva",
     "resources-tech-desc": "Vodiči za postavljanje parental kontrola i **sigurnosnih postavki**",
     "resources-legal-title": "Pravni Savjeti",

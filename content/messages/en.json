@@ -197,23 +197,22 @@
       }
     },
     "support": {
-      "title": "Support Our Work",
+      "title": "Support our mission",
       "donate": {
         "title": "Donate",
-        "description": "Your donation directly supports our programs",
+        "description": "Your donation directly supports the Protect.me programs",
         "imageAlt": "Woman putting money into a donation box"
       },
       "volunteer": {
         "title": "Volunteer",
-        "description": "Join our team of experts and enthusiasts",
+        "description": "Become part of a team of experts and enthusiasts",
         "imageAlt": "Determined woman rolling up her sleeves"
       },
       "spread": {
         "title": "Spread the Word",
-        "description": "Share our resources within your community",
+        "description": "Share our experience and resources in your community",
         "imageAlt": "Person shouting through a megaphone"
       },
-      "ctaText": "Become Part of the Change",
       "ctaHref": "/kontakt"
     },
     "images": {

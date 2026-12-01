@@ -662,10 +662,102 @@
         "13-plus": "Teens 13+"
       },
       "advice": {
-        "title": "Safe Browsing",
-        "under8": "Always ask a parent before clicking unknown links!",
-        "8-12": "Check with an adult before sharing any personal information",
-        "13-plus": "Use two-factor authentication for all important accounts"
+        "title": "Key advice",
+        "under8": [
+          {
+            "part1": "Always",
+            "highlight": "ask a parent or carer",
+            "part2": "before you click anything online."
+          },
+          {
+            "highlight": "Don’t share your name, school, address or photos",
+            "part2": "without a grown-up’s permission."
+          },
+          {
+            "part1": "If something online scares or confuses you,",
+            "highlight": "tell a parent or carer straight away."
+          },
+          {
+            "highlight": "Don’t accept messages or requests",
+            "part2": "from people you don’t know."
+          },
+          {
+            "part1": "Only play games and watch things",
+            "highlight": "your parents have said are OK."
+          },
+          {
+            "part1": "Only play games and watch things",
+            "highlight": "made for children your age."
+          },
+          {
+            "highlight": "You can always write to us",
+            "part2": "– we can help you feel safer online."
+          }
+        ],
+        "8-12": [
+          {
+            "highlight": "Don’t accept friend requests",
+            "part2": "from people you don’t know in real life."
+          },
+          {
+            "highlight": "Think before you post",
+            "part2": "– someone could misuse what you share."
+          },
+          {
+            "highlight": "Use strong passwords",
+            "part2": "and don’t share them with anyone except your parents."
+          },
+          {
+            "part1": "If someone is unpleasant online,",
+            "highlight": "block them and report them."
+          },
+          {
+            "part1": "Ask your parents, carers or teachers",
+            "highlight": "what digital violence is."
+          },
+          {
+            "highlight": "Check with your parents",
+            "part2": "which apps and games you install."
+          },
+          {
+            "part1": "If you are being harassed online,",
+            "highlight": "you can write to us",
+            "part2": "– we help children your age."
+          }
+        ],
+        "13-plus": [
+          {
+            "highlight": "Set your privacy",
+            "part2": "on social media and control who sees your posts."
+          },
+          {
+            "highlight": "Don’t send personal details, photos or your location",
+            "part2": "to people you don’t know."
+          },
+          {
+            "part1": "Use",
+            "highlight": "two-step sign-in",
+            "part2": "to keep your accounts safer."
+          },
+          {
+            "part1": "Think about your",
+            "highlight": "digital footprint",
+            "part2": "– what you post can stay forever."
+          },
+          {
+            "highlight": "Find out what digital violence is",
+            "part2": "and what forms of violence there are online."
+          },
+          {
+            "part1": "If you experience digital violence,",
+            "highlight": "save the evidence",
+            "part2": "and get help from adults or your school."
+          },
+          {
+            "part1": "If you feel unsafe online,",
+            "highlight": "you can always contact us."
+          }
+        ]
       }
     },
     "quiz": {

@@ -658,14 +658,106 @@
     "tips": {
       "ageGroups": {
         "under8": "Djeca do 8 godina",
-        "8-12": "Djeca 9-12 godina",
+        "8-12": "Djeca 9–12 godina",
         "13-plus": "Tinejdžeri 13+"
       },
       "advice": {
-        "title": "Sigurno Surfanje",
-        "under8": "Uvijek pitaj roditelje prije klika na nepoznate linkove!",
-        "8-12": "Provjeri sa odraslima prije dijeljenja bilo kakvih podataka",
-        "13-plus": "Koristi [[dvofaktorsku autentifikaciju|dvofaktorska-autentifikacija]] za sve važne naloge (dodatni sloj zaštite pored lozinke)"
+        "title": "Ključni savjeti",
+        "under8": [
+          {
+            "part1": "Uvijek",
+            "highlight": "pitaj roditelja ili staratelja",
+            "part2": "prije nego što klikneš nešto na internetu."
+          },
+          {
+            "highlight": "Ne dijeli svoje ime, školu, adresu ili fotografije",
+            "part2": "bez dozvole odraslih."
+          },
+          {
+            "part1": "Ako te nešto na internetu uplaši ili zbuni –",
+            "highlight": "odmah reci roditelju ili staratelju."
+          },
+          {
+            "highlight": "Ne prihvataj poruke ili zahtjeve",
+            "part2": "od nepoznatih osoba."
+          },
+          {
+            "part1": "Igraj samo igrice i gledaj sadržaje koji su",
+            "highlight": "roditelji odobrili."
+          },
+          {
+            "part1": "Igraj samo igrice i gledaj sadržaje koji su",
+            "highlight": "namijenjeni djeci tvog uzrasta."
+          },
+          {
+            "highlight": "Uvijek možeš da nam pišeš",
+            "part2": "– možemo da ti pomognemo da se osjećaš sigurnije na internetu."
+          }
+        ],
+        "8-12": [
+          {
+            "highlight": "Ne prihvataj zahtjeve za prijateljstvo",
+            "part2": "od ljudi koje ne poznaješ u stvarnom životu."
+          },
+          {
+            "highlight": "Razmisli prije nego što nešto objaviš",
+            "part2": "– ono što objaviš neko može da zloupotrijebi."
+          },
+          {
+            "highlight": "Koristi jake lozinke",
+            "part2": "i ne dijeli ih ni sa kim osim s roditeljima."
+          },
+          {
+            "part1": "Ako neko bude neprijatan online,",
+            "highlight": "[[blokiraj|blokiranje]] ga i prijavi."
+          },
+          {
+            "part1": "Pitaj roditelje, staratelje ili nastavnike u školi",
+            "highlight": "šta je to digitalno nasilje."
+          },
+          {
+            "highlight": "Provjeravaj s roditeljima",
+            "part2": "koje aplikacije i igrice instaliraš."
+          },
+          {
+            "part1": "Ako trpiš uznemiravanje na internetu,",
+            "highlight": "možeš da nam pišeš",
+            "part2": "– mi pomažemo djeci tvog uzrasta."
+          }
+        ],
+        "13-plus": [
+          {
+            "highlight": "Podesi privatnost",
+            "part2": "na društvenim mrežama i kontroliši ko vidi tvoje objave."
+          },
+          {
+            "highlight": "Ne šalji lične podatke, fotografije ili lokaciju",
+            "part2": "nepoznatim osobama."
+          },
+          {
+            "part1": "Koristi",
+            "highlight": "[[prijavu u dva koraka|dvofaktorska-autentifikacija]]",
+            "part2": "kako bi tvoji nalozi bili sigurniji."
+          },
+          {
+            "part1": "Razmišljaj o",
+            "highlight": "digitalnom tragu",
+            "part2": "– ono što objaviš može ostati trajno."
+          },
+          {
+            "highlight": "Istraži šta je to digitalno nasilje",
+            "part2": "i koji oblici nasilja na internetu postoje."
+          },
+          {
+            "part1": "Ako doživiš digitalno nasilje,",
+            "highlight": "sačuvaj dokaze",
+            "part2": "i potraži pomoć odraslih ili škole."
+          },
+          {
+            "part1": "Ako se osjećaš ugroženo na internetu,",
+            "highlight": "možeš uvijek da nas kontaktiraš."
+          }
+        ]
       }
     },
     "quiz": {

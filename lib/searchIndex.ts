@@ -158,9 +158,7 @@ function pages(locale: Locale, m: Messages): Page[] {
           title: sentenceCase(tips.advice.title),
           text: list(Object.values(tips.ageGroups)),
           more: all(
-            tips.advice.under8,
-            tips.advice['8-12'],
-            tips.advice['13-plus'],
+            ...[tips.advice.under8, tips.advice['8-12'], tips.advice['13-plus']].flat().map((tip) => plain(marked(tip))),
             keywords.tips,
           ),
         },

@@ -9,7 +9,7 @@ import type {Locale} from './i18n';
 import type {Messages} from './messages';
 import type {SearchEntry} from './search';
 import {sections} from './sections';
-import {sentenceCase} from './text';
+import {sentenceCase, withoutMarks} from './text';
 
 /**
  * Everything the search can find, in one language: the pages and their
@@ -27,14 +27,6 @@ import {sentenceCase} from './text';
 type Source = (locale: Locale, m: Messages) => SearchEntry[];
 
 /* ---- Reading the copy as plain text ---------------------------------- */
-
-/**
- * Running text without its marks: "[[words|slug]]" is "words", and
- * "**key words**" is "key words". searchIndex() does this to every entry,
- * so the sources don't have to.
- */
-const plain = (text: string) =>
-  text.replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1');
 
 /** The kids' answers arrive as a little HTML. */
 const withoutTags = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -478,6 +470,10 @@ const sources: Source[] = [
   termEntries,
 ];
 
+/**
+ * Every entry, its text without the copy's marks, so the sources don't
+ * have to strip them.
+ */
 export function searchIndex(locale: Locale, m: Messages): SearchEntry[] {
   return sources
     .flatMap((source) => source(locale, m))
@@ -485,7 +481,7 @@ export function searchIndex(locale: Locale, m: Messages): SearchEntry[] {
       href: `/${locale}${entry.href}`,
       kind: entry.kind,
       title: entry.title,
-      text: plain(entry.text),
-      more: entry.more && plain(entry.more),
+      text: withoutMarks(entry.text),
+      more: entry.more && withoutMarks(entry.more),
     }));
 }

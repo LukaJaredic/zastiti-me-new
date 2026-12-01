@@ -5,12 +5,7 @@ import {getDictionary} from '@/app/[locale]/dictionaries';
 import {glossaryEntry, hasGlossary} from '@/content/glossary';
 import {GlossaryTerm} from './GlossaryTerm';
 import {glossaryPath} from './siteNav';
-
-/** `[[words as they stand|slug]]`: see content/glossary.ts. */
-const MARK = /\[\[([^\]|]+)\|([a-z0-9-]+)\]\]/g;
-
-/** `**key words**`: the words a sentence stresses. */
-const STRONG = /\*\*(.+?)\*\*/g;
+import {glossaryMark, strongMark} from '@/lib/text';
 
 /**
  * The key words of a sentence: semibold, in ink rather than the running
@@ -39,7 +34,7 @@ export async function GlossedText({text, locale}: {text: string; locale: Locale}
   const glossed = (run: string, keyBase: number): ReactNode[] => {
     const parts: ReactNode[] = [];
     let last = 0;
-    for (const match of run.matchAll(MARK)) {
+    for (const match of run.matchAll(glossaryMark)) {
       const [mark, words, slug] = match;
       parts.push(run.slice(last, match.index));
       last = match.index + mark.length;
@@ -68,7 +63,7 @@ export async function GlossedText({text, locale}: {text: string; locale: Locale}
 
   const parts: ReactNode[] = [];
   let last = 0;
-  for (const match of text.matchAll(STRONG)) {
+  for (const match of text.matchAll(strongMark)) {
     parts.push(...glossed(text.slice(last, match.index), last));
     parts.push(
       <strong key={`strong-${match.index}`} style={strongStyle}>

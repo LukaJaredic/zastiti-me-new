@@ -61,7 +61,7 @@
       },
       "faq3": {
         "question": "Who should I talk to if I’m a victim of online violence?",
-        "answer": "<p>The first step is trust: a parent, school psychologist, or counselor.</p><p>If you don’t want to talk to someone in your circle, call 19833 – the free National Child Internet Safety Hotline.</p>"
+        "answer": "<p>The first step is trust: a parent, school psychologist, or counselor.</p><p>If you don’t want to talk to someone in your circle, contact <a href=\"https://www.gov.me/asb/prijavi-incident\">Montenegro’s cyber incident response team</a> or <a href=\"/sos\">the Zaštiti.me team</a>.</p>"
       },
       "faq4": {
         "question": "I’m experiencing violence but I’m afraid to talk to my parents. How do I start the conversation?",
@@ -77,11 +77,11 @@
       },
       "faq7": {
         "question": "How do I prevent someone from misusing my personal data online?",
-        "answer": "<p>Think carefully before sharing information like your address or phone number.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Set your account privacy so only approved followers can message or comment.</li><li>Report and remove harmful comments or photos.</li><li>Block people who misuse your data.</li><li>Hide or delete posts that contain sensitive information.</li></ul><p>Remember: anything you post may remain permanently accessible to search engines.</p>"
+        "answer": "<p>Think carefully before sharing information like your address or phone number.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Set your account privacy so only approved followers can message or comment.</li><li>Report and remove harmful comments or photos.</li><li>Block people who misuse your data.</li><li>Hide or delete posts that contain sensitive information.</li></ul><p>Remember: anything you post may remain permanently accessible to search engines.</p><p>More on protecting your digital data: <a href=\"https://www.gov.me/asb/biblioteka\">the Cyber Security Agency’s library</a>.</p>"
       },
       "faq8": {
         "question": "Is there a punishment for digital violence?",
-        "answer": "<p>Schools often launch disciplinary actions against students who engage in online violence.</p><p>Victims have a right to justice: the perpetrator may face criminal charges or device bans.</p><p>Legislation on digital violence is evolving; many countries use harassment laws to penalize online violence.</p><p>Penalties include communication bans, fines, or other protective measures.</p>"
+        "answer": "<p>Digital violence can be punished in several ways, from sanctions set by schools to penalties set by national law.</p><p>Penalties include communication bans, fines, or other protective measures.</p>"
       },
       "faq9": {
         "question": "Can tech companies be held responsible for digital violence?",
@@ -89,7 +89,7 @@
       },
       "faq10": {
         "question": "Are there online tools to protect children and youth from digital violence?",
-        "answer": "<p>Social networks offer options to limit who can interact or view posts.</p><p>Platforms provide educational guides and guidelines for parents, teachers, and children.</p><p>Active advocacy and community support help build a safer internet.</p><p>If you’re worried, talk to an adult right away or call 19833.</p>"
+        "answer": "<p>Social networks offer options to limit who can interact or view posts.</p><p>Platforms provide educational guides and guidelines for parents, teachers, and children.</p><p>Social networks offer <a href=\"/djeca#prijava\">links</a> where you can report inappropriate content and violent behavior that happened on that network.</p>"
       }
     },
     "reportLinks": {

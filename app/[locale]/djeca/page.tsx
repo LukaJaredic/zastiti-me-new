@@ -155,7 +155,7 @@ export default async function KidsPage() {
             items={Object.entries(violence.faqs).map(([id, faq]) => ({
               id,
               question: faq.question,
-              answer: <Answer html={faq.answer} />,
+              answer: <Answer html={faq.answer} locale={locale} />,
             }))}
           />
         </SplitArt>

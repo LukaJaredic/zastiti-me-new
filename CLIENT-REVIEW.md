@@ -12,6 +12,13 @@ Podaci koje sajt prikazuje, a koje klijent treba da potvrdi. Kad se stavka potvr
   - Odakle je: dodali smo ga mi. Rečenica klijenta pominje samo "službe za hitne intervencije", bez broja.
   - Pitanje: da li broj ostaje ili se vraća rečenica bez njega?
 
+## Deset pitanja na stranici "Za djecu"
+
+- [ ] **Link na biblioteku Agencije za sajber bezbjednost** na kraju odgovora "Kako da spriječim da neko zloupotrijebi moje lične podatke na internetu?".
+  - Odakle je: iz korekcija klijenta. Adresa `gov.me/cirt/biblioteka` sada vodi na `gov.me/asb/biblioteka`, pa link vodi tamo.
+  - Šta je na stranici: sedam brošura za odrasle, uglavnom na druge teme (kupovina preko interneta, rezervne kopije, PEGI). Uz pitanje se uklapaju samo brošure o lozinkama i dvofaktorskoj autentifikaciji.
+  - Pitanje: da li da linkujemo samo brošuru o lozinkama, naš rječnik "Šta znači" (privatnost naloga, dvofaktorska autentifikacija), ili da izostavimo link?
+
 ## Podaci na stranici "Kontakt"
 
 Ovako stoje u sajtu (`content/messages/me.json`, dio `contact`).

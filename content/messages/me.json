@@ -61,7 +61,7 @@
       },
       "faq3": {
         "question": "Sa kim bi trebalo da razgovaram ako sam žrtva nasilja na internetu?",
-        "answer": "<p>Prvi korak je povjerenje: roditelj, školski psiholog ili pedagog.</p><p>Ako ne želiš razgovor sa ljudima iz svog okruženja, nazovi 19833 – besplatni Nacionalni kontakt centar za bezbjednost djece na internetu.</p>"
+        "answer": "<p>Prvi korak je povjerenje: roditelj, školski psiholog ili pedagog.</p><p>Ako ne želiš razgovor sa ljudima iz svog okruženja, kontaktiraj <a href=\"https://www.gov.me/cirt/prijavi-incident\">tim za odgovor na sajber incidente u Crnoj Gori</a> ili <a href=\"/sos\">tim Zaštiti.me</a>.</p>"
       },
       "faq4": {
         "question": "Doživljavam nasilje, ali se bojim da pričam s roditeljima. Kako da započnem razgovor?",
@@ -73,15 +73,15 @@
       },
       "faq6": {
         "question": "Internet mi omogućava pristup raznim informacijama, ali me i izlaže mogućem nasilju. Kako da zaustavimo nasilje, a da nastavimo da koristimo digitalne tehnologije?",
-        "answer": "<p>Biti umrežen pruža brojne prednosti, ali i rizike koje treba prepoznati.</p><p>Izlazak s interneta može pomoći na kratko, ali nije trajno rešenje; prijavljivanje nasilja i podrška zajednice ključni su za promjenu.</p><p>Moramo biti pažljivi o onome što dijelimo, jer naše riječi mogu naštetiti drugima.</p><p>Održavanje ljubaznosti online i offline doprinosi sigurnijem digitalnom prostoru za sve.</p>"
+        "answer": "<p>Biti umrežen pruža brojne prednosti, ali i rizike koje treba prepoznati.</p><p>Izlazak s interneta može pomoći na kratko, ali nije trajno rješenje; prijavljivanje nasilja i podrška zajednice ključni su za promjenu.</p><p>Moramo biti pažljivi o onome što dijelimo, jer naše riječi mogu naštetiti drugima.</p><p>Održavanje ljubaznosti online i offline doprinosi sigurnijem digitalnom prostoru za sve.</p>"
       },
       "faq7": {
-        "question": "Kako da sprečim da neko zloupotrebi moje lične podatke na internetu?",
-        "answer": "<p>Pažljivo razmisli prije nego što podijeliš informacije kao što su adresa ili broj telefona.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Podesi privatnost naloga tako da samo provjereni pratioci mogu slati poruke ili komentarisati.</li><li>Prijavi i ukloni štetne komentare ili fotografije.</li><li>Blokiraj osobe koje zloupotrebljavaju tvoje podatke.</li><li>Sakrij ili izbriši postove koji sadrže osjetljive informacije.</li></ul><p>Zapamti, sve što postaviš može ostati trajno dostupno internet pretraživačima.</p>"
+        "question": "Kako da spriječim da neko zloupotrijebi moje lične podatke na internetu?",
+        "answer": "<p>Pažljivo razmisli prije nego što podijeliš informacije kao što su adresa ili broj telefona.</p><ul class=\"list-disc pl-5 space-y-1\"><li>Podesi privatnost naloga tako da samo provjereni pratioci mogu slati poruke ili komentarisati.</li><li>Prijavi i ukloni štetne komentare ili fotografije.</li><li>Blokiraj osobe koje zloupotrebljavaju tvoje podatke.</li><li>Sakrij ili izbriši postove koji sadrže osjetljive informacije.</li></ul><p>Zapamti, sve što postaviš može ostati trajno dostupno internet pretraživačima.</p><p>Više o zaštiti digitalnih podataka: <a href=\"https://www.gov.me/cirt/biblioteka\">biblioteka CIRT-a</a>.</p>"
       },
       "faq8": {
         "question": "Da li postoji kazna za digitalno nasilje?",
-        "answer": "<p>Škole često pokreću disciplinske postupke protiv učenika koji se služe nasiljem na mreži.</p><p>Nasilnik može odgovarati krivično ili kroz zabrane korišćenja uređaja.</p><p>Zakonodavstvo o digitalnom nasilju se razvija; mnoge države koriste zakone protiv uznemiravanja za sankcionisanje online nasilja.</p><p>Kazne uključuju zabrane komunikacije, novčane ili druge mjere zaštite.</p>"
+        "answer": "<p>Postoji više oblika kažnjavanja digitalnog nasilja, od sankcija koje donose škole do kazni koje propisuje nacionalno zakonodavstvo.</p><p>Kazne uključuju zabrane komunikacije, novčane ili druge mjere zaštite.</p>"
       },
       "faq9": {
         "question": "Da li se tehnološke kompanije mogu smatrati odgovornim za digitalno nasilje?",
@@ -89,7 +89,7 @@
       },
       "faq10": {
         "question": "Da li postoje onlajn alati za zaštitu djece i mladih od digitalnog nasilja?",
-        "answer": "<p>Društvene mreže nude opcije ograničavanja, npr. ko može komunicirati ili gledati objave.</p><p>Platforme nude edukativne vodiče i smjernice za roditelje, nastavnike i djecu.</p><p>Aktivno zagovaranje i podrška lokalne zajednice pomažu u izgradnji sigurnijeg interneta.</p><p>Ako si zabrinut/a, odmah razgovaraj s odraslom osobom ili nazovi 19833.</p>"
+        "answer": "<p>Društvene mreže nude opcije ograničavanja, npr. ko može komunicirati ili gledati objave.</p><p>Platforme nude edukativne vodiče i smjernice za roditelje, nastavnike i djecu.</p><p>Društvene mreže nude <a href=\"/djeca#prijava\">linkove</a> na koje možeš prijaviti neprikladan sadržaj i nasilno ponašanje koje je nastalo na toj konkretnoj mreži.</p>"
       }
     },
     "reportSectionTitle": "Gdje prijaviti?",
